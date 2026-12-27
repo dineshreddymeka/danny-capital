@@ -6,79 +6,134 @@
   <title>Investing with Danny</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f5f5f7;
-      --border: #e5e5ea;
-      --border-strong: #d2d2d7;
+      --canvas: #f5f5f7;
+      --card: #ffffff;
+      --card-muted: #fafafa;
       --ink: #1d1d1f;
-      --muted: #6e6e73;
-      --subtle: #86868b;
-      --link: #0066cc;
-      --radius: 14px;
+      --ink-2: #424245;
+      --muted: #86868b;
+      --hairline: rgba(0, 0, 0, 0.06);
+      --hairline-strong: rgba(0, 0, 0, 0.12);
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --green: #1e7e34;
+      --green-soft: rgba(30, 126, 52, 0.09);
+      --amber: #9a6700;
+      --amber-soft: rgba(154, 103, 0, 0.09);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.035);
+      --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.04), 0 14px 36px rgba(0, 0, 0, 0.055);
+      --radius: 22px;
+      --radius-sm: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+      background: var(--canvas);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      line-height: 1.5;
+      line-height: 1.45;
+      padding-bottom: 72px;
     }
 
-    /* Top bar */
-    nav {
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: saturate(180%) blur(20px);
+    /* Floating Apple glass nav */
+    .nav-wrap {
       position: sticky;
-      top: 0;
-      z-index: 20;
+      top: 14px;
+      z-index: 30;
+      padding: 0 20px;
+      margin-bottom: 28px;
     }
 
-    .nav-inner {
-      max-width: 1040px;
+    nav {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 24px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+      border-radius: 999px;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.02em;
     }
 
     .brand {
       font-size: 15px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       color: var(--ink);
       user-select: none;
       cursor: default;
     }
 
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: rgba(0, 0, 0, 0.045);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
     .dot-indicator {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: var(--ink);
+      background: var(--accent);
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       cursor: pointer;
     }
 
-    body.owner-unlocked .dot-indicator { opacity: 0.28; }
-    body.owner-unlocked .dot-indicator:hover { opacity: 0.7; }
+    body.owner-unlocked .dot-indicator { opacity: 0.75; }
+    body.owner-unlocked .dot-indicator:hover { opacity: 1; transform: scale(1.25); }
 
-    /* Main */
+    /* Main container */
     main {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 56px 24px 80px;
+      padding: 0 20px;
     }
 
-    header {
-      max-width: 640px;
-      margin-bottom: 44px;
+    /* Hero section */
+    .hero {
+      padding: 14px 4px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
     }
 
     .eyebrow {
@@ -86,69 +141,235 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-size: clamp(32px, 4.5vw, 44px);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+      font-size: clamp(32px, 4.6vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: var(--ink);
     }
 
     .lead {
-      margin-top: 14px;
-      font-size: 17px;
+      margin-top: 10px;
+      font-size: 16px;
       color: var(--muted);
-      font-weight: 400;
-      line-height: 1.52;
+      max-width: 560px;
+      line-height: 1.5;
     }
 
-    /* Clean summary strip */
-    .summary {
+    /* Bento Grid */
+    .bento {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      padding: 24px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 36px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
-    .stat-label {
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-sm);
+      padding: 26px 28px;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    .card-kicker {
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-amount {
+      font-size: clamp(34px, 4vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      margin-top: 6px;
+      line-height: 1.1;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Budget presets & slider */
+    .budget-panel {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .preset-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset {
+      border: 1px solid var(--hairline-strong);
+      background: var(--card);
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset:hover { border-color: var(--ink); color: var(--ink); }
+    .preset.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    .budget-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--canvas);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .budget-input-wrap input {
+      width: 96px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--ink);
+      height: 4px;
+      cursor: pointer;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-stat {
+      background: var(--canvas);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .mini-label { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .mini-val { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    /* Donut chart card */
+    .donut-layout {
+      display: grid;
+      grid-template-columns: 158px 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 158px;
+      height: 158px;
+    }
+
+    .donut-box svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 16px;
+    }
+
+    .donut-pct { font-size: 21px; font-weight: 700; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+    .donut-lbl { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; line-height: 1.2; }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .legend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 3px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .legend-item:hover { background: var(--canvas); }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-2);
       font-weight: 500;
     }
 
-    .stat-value {
-      font-size: 26px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
     }
 
-    .stat-sub {
-      font-size: 12px;
-      color: var(--subtle);
-      margin-top: 3px;
-    }
+    .legend-pct { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-    /* Controls */
-    .controls {
+    /* Toolbar */
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .tabs {
       display: inline-flex;
-      background: var(--surface);
+      background: rgba(0, 0, 0, 0.055);
       padding: 3px;
       border-radius: 999px;
       gap: 2px;
@@ -157,192 +378,285 @@
     .tab {
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: var(--ink-2);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
       padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: color 0.15s ease, background 0.15s ease;
+      transition: all 0.16s ease;
     }
-
-    .tab:hover { color: var(--ink); }
 
     .tab.active {
       background: #ffffff;
       color: var(--ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      font-weight: 600;
     }
 
-    .budget {
-      display: inline-flex;
+    .toolbar-right {
+      display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
+      flex-wrap: wrap;
     }
 
-    .budget input {
-      width: 116px;
+    .search {
+      background: var(--card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      padding: 7px 14px;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
       color: var(--ink);
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 6px 10px;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
+      width: 200px;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .budget input:focus { border-color: var(--ink); }
-
-    /* Table */
-    .table-wrap {
-      overflow-x: auto;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 48px;
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
+
+    .view-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.055);
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .v-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .v-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+    }
+
+    /* Modern Table Card */
+    .table-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .table-scroll { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 780px;
-      font-size: 14px;
+      min-width: 820px;
+      font-size: 13.5px;
     }
 
     th {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
       text-align: left;
-      padding: 13px 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--card-muted);
       cursor: pointer;
       user-select: none;
       white-space: nowrap;
     }
 
-    th:first-child, td:first-child { padding-left: 4px; }
-    th:last-child, td:last-child { padding-right: 4px; }
     th:hover { color: var(--ink); }
 
     td {
-      padding: 15px 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
       vertical-align: middle;
     }
 
+    tbody tr { transition: background 0.14s ease; }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #fafafa; }
+    tbody tr:hover { background: #f8f9fb; }
 
-    th.num, td.num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
     tfoot td {
-      padding: 14px 12px;
+      padding: 15px 16px;
       font-weight: 600;
-      border-top: 1px solid var(--border-strong);
+      background: var(--card-muted);
+      border-top: 1px solid var(--hairline-strong);
       border-bottom: none;
-      background: var(--surface);
     }
 
-    .rank { color: var(--subtle); font-size: 13px; }
-    .ticker { font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
-    .name { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
-
-    .cap-text {
-      font-size: 12.5px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .private-col { display: none; }
-    body.owner-unlocked .private-col { display: table-cell; }
-
-    .private-badge {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink);
-      background: var(--surface);
-      padding: 3px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    /* Two-column lower section */
-    .lower {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-    }
-
-    h2 {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      margin-bottom: 18px;
-    }
-
-    .sector-row { margin-bottom: 14px; }
-    .sector-row:last-child { margin-bottom: 0; }
-
-    .sector-top {
+    .stock-cell {
       display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 6px;
+      align-items: center;
+      gap: 12px;
     }
 
-    .sector-pct { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
 
-    .track {
-      height: 4px;
-      background: var(--surface);
+    .ticker { font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .comp-name { display: block; font-size: 12px; color: var(--muted); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .chip-cap { background: var(--canvas); color: var(--ink-2); }
+    .chip-val { background: var(--green-soft); color: var(--green); }
+    .chip-mid { background: var(--canvas); color: var(--ink-2); }
+    .chip-hi  { background: var(--amber-soft); color: var(--amber); }
+    .chip-prv { background: var(--accent-soft); color: var(--accent); }
+
+    .wt-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .wt-track {
+      width: 54px;
+      height: 5px;
+      background: var(--canvas);
       border-radius: 999px;
       overflow: hidden;
     }
 
-    .fill {
+    .wt-fill {
       height: 100%;
       background: var(--ink);
       border-radius: 999px;
     }
 
-    .framework p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.62;
+    .private-col { display: none; }
+    body.owner-unlocked .private-col { display: table-cell; }
+    .private-only { display: none; }
+    body.owner-unlocked .private-only { display: inline-flex; }
+
+    /* Modern Cards Grid View */
+    .cards-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
-    .framework strong { color: var(--ink); font-weight: 600; }
+    .cards-grid.active { display: grid; }
+    .table-card.hidden { display: none; }
+
+    .stock-card {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .stock-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+    .sc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sc-price { text-align: right; }
+    .sc-ltp { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sc-qty { font-size: 12px; color: var(--muted); }
+
+    .sc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .sc-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+    }
+
+    .sc-amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sc-wt { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Research Philosophy Strip */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .p-card {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .p-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .p-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 
     footer {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px;
-      border-top: 1px solid var(--border);
+      padding: 18px 24px 0;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
       font-size: 12px;
-      color: var(--subtle);
+      color: var(--muted);
     }
 
-    /* Modal */
+    /* Stealth Modal */
     .backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -354,15 +668,14 @@
 
     .modal {
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       width: 100%;
-      max-width: 360px;
+      max-width: 340px;
       padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
     }
 
-    .modal h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+    .modal h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
     .modal p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 
     .modal input {
@@ -370,160 +683,184 @@
       font-family: inherit;
       font-size: 14px;
       padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 11px;
       outline: none;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .modal input:focus { border-color: var(--ink); }
+    .modal input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .err { font-size: 12px; color: #c9342b; min-height: 18px; margin-bottom: 10px; }
 
-    .err {
-      font-size: 12px;
-      color: #c9342b;
-      min-height: 18px;
-      margin-bottom: 10px;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
     .m-btn {
       font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       padding: 8px 16px;
       border-radius: 999px;
       cursor: pointer;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--hairline-strong);
       background: #ffffff;
       color: var(--ink);
     }
 
-    .m-btn.primary {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
+    .m-btn.primary { background: var(--ink); color: #ffffff; border-color: var(--ink); }
 
-    @media (max-width: 780px) {
-      .summary { grid-template-columns: repeat(2, 1fr); }
-      .lower { grid-template-columns: 1fr; gap: 32px; }
-      main { padding: 36px 18px 56px; }
+    @media (max-width: 860px) {
+      .bento { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: 1fr; }
+      .donut-layout { grid-template-columns: 1fr; justify-items: center; }
+      .legend { width: 100%; }
+      .search { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="nav-inner">
-      <span class="brand" id="brandTrigger">Investing with Danny</span>
-      <span class="dot-indicator" id="lockDot" title="Lock"></span>
-    </div>
-  </nav>
+  <div class="nav-wrap">
+    <nav>
+      <div class="brand-group">
+        <div class="brand-mark">ID</div>
+        <span class="brand" id="brandTrigger">Investing with Danny</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-pill">Nifty 500 · 15 Stocks</span>
+        <span class="dot-indicator" id="lockDot" title="Lock"></span>
+      </div>
+    </nav>
+  </div>
 
   <main>
-    <header>
-      <div class="eyebrow">Nifty 500 · Intelligent Research</div>
-      <h1>Investing with Danny</h1>
-      <p class="lead">
-        A minimalist 15-stock portfolio built from intelligent research across the Nifty 500 —
-        screened for 6-quarter quality persistence, valuation discipline, and large-cap durability.
-      </p>
-    </header>
-
-    <section class="summary">
+    <section class="hero">
       <div>
-        <div class="stat-label">Allocated Capital</div>
-        <div class="stat-value" id="kpi-deployed">₹99,783</div>
-        <div class="stat-sub" id="kpi-cash">₹217 unallocated cash</div>
-      </div>
-      <div>
-        <div class="stat-label">Holdings</div>
-        <div class="stat-value">15 Stocks</div>
-        <div class="stat-sub">100% Large Cap</div>
-      </div>
-      <div>
-        <div class="stat-label">Weighted P/E</div>
-        <div class="stat-value" id="kpi-pe">20.1x</div>
-        <div class="stat-sub" id="kpi-hpe">Earnings-yield P/E 16.6x</div>
-      </div>
-      <div>
-        <div class="stat-label">Consistency</div>
-        <div class="stat-value">6 Quarters</div>
-        <div class="stat-sub">Continuous Nifty 500 screen</div>
+        <div class="eyebrow">Nifty 500 · Intelligent Research</div>
+        <h1>Investing with Danny</h1>
+        <p class="lead">
+          15 high-conviction Indian large-cap businesses selected through intelligent Nifty 500 research
+          for six-quarter quality persistence and valuation discipline.
+        </p>
       </div>
     </section>
 
-    <section class="controls">
+    <section class="bento">
+      <div class="card">
+        <div class="card-kicker">Allocated Portfolio Capital</div>
+        <div class="hero-amount" id="kpi-deployed">₹99,783</div>
+        <div class="hero-sub" id="kpi-cash">₹217 unallocated cash · 131 total NSE shares</div>
+
+        <div class="budget-panel">
+          <div class="budget-row">
+            <div class="preset-group">
+              <button class="preset" data-budget="50000">₹50K</button>
+              <button class="preset active" data-budget="100000">₹1L</button>
+              <button class="preset" data-budget="200000">₹2L</button>
+              <button class="preset" data-budget="500000">₹5L</button>
+            </div>
+            <label class="budget-input-wrap">
+              ₹ <input id="budget" type="number" min="25000" step="5000" value="100000" />
+            </label>
+          </div>
+          <input id="budgetSlider" type="range" min="50000" max="500000" step="10000" value="100000" />
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="mini-label">Market Cap</div>
+            <div class="mini-val">100% Large</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">Weighted P/E</div>
+            <div class="mini-val" id="kpi-pe">20.1x</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-label">Earnings P/E</div>
+            <div class="mini-val" id="kpi-hpe">16.6x</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-kicker">Sector Allocation</div>
+        <div class="donut-layout">
+          <div class="donut-box">
+            <svg viewBox="0 0 160 160" id="donutSvg"></svg>
+            <div class="donut-center">
+              <div class="donut-pct" id="donutPct">15</div>
+              <div class="donut-lbl" id="donutLbl">Companies</div>
+            </div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
       <div class="tabs" role="tablist">
         <button class="tab active" data-filter="all">All</button>
         <button class="tab" data-filter="Core">Core</button>
         <button class="tab" data-filter="Growth">Growth &amp; Value</button>
         <button class="tab" data-filter="Select">Select</button>
       </div>
-      <div class="budget">
-        <label for="budget">Budget (₹)</label>
-        <input id="budget" type="number" min="25000" step="10000" value="100000" />
+      <div class="toolbar-right">
+        <input class="search" id="searchInput" type="search" placeholder="Filter company or sector..." />
+        <div class="view-toggle">
+          <button class="v-btn active" data-view="table">Table</button>
+          <button class="v-btn" data-view="cards">Cards</button>
+        </div>
       </div>
     </section>
 
-    <section class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-sort="rank">#</th>
-            <th data-sort="symbol">Company</th>
-            <th data-sort="sector">Sector</th>
-            <th data-sort="cap">Market Cap</th>
-            <th class="private-col" data-sort="source">Picked By (Private)</th>
-            <th class="num" data-sort="pe">P/E</th>
-            <th class="num" data-sort="ltp">Price (₹)</th>
-            <th class="num" data-sort="qty">Qty</th>
-            <th class="num" data-sort="amount">Amount (₹)</th>
-            <th class="num" data-sort="weight">Weight</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-        <tfoot id="tfoot"></tfoot>
-      </table>
+    <section class="table-card" id="tableView">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="rank">#</th>
+              <th data-sort="symbol">Company</th>
+              <th data-sort="sector">Sector</th>
+              <th data-sort="cap">Market Cap</th>
+              <th class="private-col" data-sort="source">Picked By</th>
+              <th class="num" data-sort="pe">P/E</th>
+              <th class="num" data-sort="ltp">Price (₹)</th>
+              <th class="num" data-sort="qty">Qty</th>
+              <th class="num" data-sort="amount">Amount (₹)</th>
+              <th class="num" data-sort="weight">Weight</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+          <tfoot id="tfoot"></tfoot>
+        </table>
+      </div>
     </section>
 
-    <section class="lower">
-      <div>
-        <h2>Sector Allocation</h2>
-        <div id="sectors"></div>
+    <section class="cards-grid" id="cardsView"></section>
+
+    <section class="principles">
+      <div class="p-card">
+        <h3>Nifty 500 Screen</h3>
+        <p>Filtered from the Nifty 500 for durable earnings quality, strong return ratios, and resilient large-cap balance sheets.</p>
       </div>
-      <div class="framework">
-        <h2>Research Principles</h2>
-        <p>
-          <strong>Intelligent Nifty 500 Screening:</strong> Businesses are filtered across the Nifty 500 for
-          earnings consistency, capital efficiency, and six consecutive quarters of sustained conviction.
-        </p>
-        <p>
-          <strong>Simple Position Sizing:</strong> Higher-conviction businesses receive larger weights, sized into
-          whole NSE shares to stay cleanly within the chosen budget.
-        </p>
-        <p>
-          <strong>Disclaimer:</strong> Published by <strong>Investing with Danny</strong> for educational and
-          informational purposes only. Not investment advice.
-        </p>
+      <div class="p-card">
+        <h3>6-Quarter Persistence</h3>
+        <p>Every holding maintained continuous high-conviction qualification across six consecutive quarters — filtering out short-term noise.</p>
+      </div>
+      <div class="p-card">
+        <h3>Valuation Discipline</h3>
+        <p>Blended earnings-yield P/E of 16.6x combining cash-generative value anchors with steady long-term compounders.</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>Investing with Danny</span>
-    <span>Nifty 500 Intelligent Research · Prices in INR</span>
+    <span>Investing with Danny · Nifty 500 Intelligent Research</span>
+    <span>Educational &amp; informational use only · Not investment advice</span>
   </footer>
 
-  <!-- Owner Login Modal -->
+  <!-- Stealth Passphrase Modal -->
   <div class="backdrop" id="modalBackdrop" aria-hidden="true">
     <div class="modal" role="dialog" aria-labelledby="modalTitle">
-      <h3 id="modalTitle">Owner Access</h3>
-      <p>Enter your passphrase to decrypt private research notes locally in your browser.</p>
+      <h3 id="modalTitle">Private View</h3>
+      <p>Enter passphrase to unlock private research notes locally.</p>
       <form id="loginForm">
         <input type="password" id="passphraseInput" placeholder="Passphrase" autocomplete="current-password" required />
         <div class="err" id="loginErr"></div>
@@ -546,26 +883,30 @@
     };
 
     const STOCKS = [
-      { rank: 1,  symbol: "HDFCBANK",   name: "HDFC Bank",             sector: "Banking",            cap: "Large Cap", tier: "Core",   pe: 16.7, ltp: 859.80,   baseQty: 14 },
-      { rank: 2,  symbol: "ICICIBANK",  name: "ICICI Bank",            sector: "Banking",            cap: "Large Cap", tier: "Core",   pe: 20.6, ltp: 1630.00,  baseQty: 7  },
-      { rank: 3,  symbol: "POWERGRID",  name: "Power Grid Corp",       sector: "Utilities",          cap: "Large Cap", tier: "Core",   pe: 14.1, ltp: 267.80,   baseQty: 30 },
-      { rank: 4,  symbol: "ITC",        name: "ITC",                   sector: "Consumer Staples",   cap: "Large Cap", tier: "Core",   pe: 19.7, ltp: 296.50,   baseQty: 26 },
-      { rank: 5,  symbol: "HCLTECH",    name: "HCL Technologies",      sector: "IT Services",        cap: "Large Cap", tier: "Core",   pe: 20.7, ltp: 1394.00,  baseQty: 5  },
-      { rank: 6,  symbol: "KOTAKBANK",  name: "Kotak Mahindra Bank",   sector: "Banking",            cap: "Large Cap", tier: "Core",   pe: 24.0, ltp: 510.00,   baseQty: 13 },
-      { rank: 7,  symbol: "BAJAJHLDNG", name: "Bajaj Holdings & Inv.", sector: "Financial Services", cap: "Large Cap", tier: "Growth", pe: 13.8, ltp: 11376.00, baseQty: 1  },
-      { rank: 8,  symbol: "M&M",        name: "Mahindra & Mahindra",   sector: "Automobiles",        cap: "Large Cap", tier: "Growth", pe: 20.8, ltp: 3442.00,  baseQty: 2  },
-      { rank: 9,  symbol: "COALINDIA",  name: "Coal India",            sector: "Energy & Mining",    cap: "Large Cap", tier: "Growth", pe: 7.2,  ltp: 383.00,   baseQty: 17 },
-      { rank: 10, symbol: "INFY",       name: "Infosys",               sector: "IT Services",        cap: "Large Cap", tier: "Growth", pe: 14.3, ltp: 1083.50,  baseQty: 4  },
-      { rank: 11, symbol: "AXISBANK",   name: "Axis Bank",             sector: "Banking",            cap: "Large Cap", tier: "Growth", pe: 14.5, ltp: 1393.30,  baseQty: 3  },
-      { rank: 12, symbol: "BHARTIARTL", name: "Bharti Airtel",         sector: "Telecom",            cap: "Large Cap", tier: "Select", pe: 36.2, ltp: 1940.00,  baseQty: 2  },
-      { rank: 13, symbol: "SBILIFE",    name: "SBI Life Insurance",    sector: "Insurance",          cap: "Large Cap", tier: "Select", pe: 65.7, ltp: 1739.50,  baseQty: 2  },
-      { rank: 14, symbol: "SBIN",       name: "State Bank of India",   sector: "Banking",            cap: "Large Cap", tier: "Select", pe: 11.8, ltp: 1092.00,  baseQty: 3  },
-      { rank: 15, symbol: "CIPLA",      name: "Cipla",                 sector: "Healthcare",         cap: "Large Cap", tier: "Select", pe: 40.0, ltp: 1536.60,  baseQty: 2  }
+      { rank: 1,  symbol: "HDFCBANK",   abbr: "HB", name: "HDFC Bank",             sector: "Banking",            cap: "Large Cap", tier: "Core",   pe: 16.7, ltp: 859.80,   baseQty: 14 },
+      { rank: 2,  symbol: "ICICIBANK",  abbr: "IB", name: "ICICI Bank",            sector: "Banking",            cap: "Large Cap", tier: "Core",   pe: 20.6, ltp: 1630.00,  baseQty: 7  },
+      { rank: 3,  symbol: "POWERGRID",  abbr: "PG", name: "Power Grid Corp",       sector: "Utilities",          cap: "Large Cap", tier: "Core",   pe: 14.1, ltp: 267.80,   baseQty: 30 },
+      { rank: 4,  symbol: "ITC",        abbr: "IT", name: "ITC",                   sector: "Consumer Staples",   cap: "Large Cap", tier: "Core",   pe: 19.7, ltp: 296.50,   baseQty: 26 },
+      { rank: 5,  symbol: "HCLTECH",    abbr: "HC", name: "HCL Technologies",      sector: "IT Services",        cap: "Large Cap", tier: "Core",   pe: 20.7, ltp: 1394.00,  baseQty: 5  },
+      { rank: 6,  symbol: "KOTAKBANK",  abbr: "KB", name: "Kotak Mahindra Bank",   sector: "Banking",            cap: "Large Cap", tier: "Core",   pe: 24.0, ltp: 510.00,   baseQty: 13 },
+      { rank: 7,  symbol: "BAJAJHLDNG", abbr: "BH", name: "Bajaj Holdings & Inv.", sector: "Financial Services", cap: "Large Cap", tier: "Growth", pe: 13.8, ltp: 11376.00, baseQty: 1  },
+      { rank: 8,  symbol: "M&M",        abbr: "MM", name: "Mahindra & Mahindra",   sector: "Automobiles",        cap: "Large Cap", tier: "Growth", pe: 20.8, ltp: 3442.00,  baseQty: 2  },
+      { rank: 9,  symbol: "COALINDIA",  abbr: "CI", name: "Coal India",            sector: "Energy & Mining",    cap: "Large Cap", tier: "Growth", pe: 7.2,  ltp: 383.00,   baseQty: 17 },
+      { rank: 10, symbol: "INFY",       abbr: "IN", name: "Infosys",               sector: "IT Services",        cap: "Large Cap", tier: "Growth", pe: 14.3, ltp: 1083.50,  baseQty: 4  },
+      { rank: 11, symbol: "AXISBANK",   abbr: "AB", name: "Axis Bank",             sector: "Banking",            cap: "Large Cap", tier: "Growth", pe: 14.5, ltp: 1393.30,  baseQty: 3  },
+      { rank: 12, symbol: "BHARTIARTL", abbr: "BA", name: "Bharti Airtel",         sector: "Telecom",            cap: "Large Cap", tier: "Select", pe: 36.2, ltp: 1940.00,  baseQty: 2  },
+      { rank: 13, symbol: "SBILIFE",    abbr: "SL", name: "SBI Life Insurance",    sector: "Insurance",          cap: "Large Cap", tier: "Select", pe: 65.7, ltp: 1739.50,  baseQty: 2  },
+      { rank: 14, symbol: "SBIN",       abbr: "SB", name: "State Bank of India",   sector: "Banking",            cap: "Large Cap", tier: "Select", pe: 11.8, ltp: 1092.00,  baseQty: 3  },
+      { rank: 15, symbol: "CIPLA",      abbr: "CP", name: "Cipla",                 sector: "Healthcare",         cap: "Large Cap", tier: "Select", pe: 40.0, ltp: 1536.60,  baseQty: 2  }
     ];
 
+    const PALETTE = ["#1d1d1f", "#0071e3", "#5856d6", "#34c759", "#ff9f0a", "#5ac8fa", "#af52de", "#8e8e93", "#ff6961"];
+
     let activeFilter = "all";
+    let searchTerm = "";
     let sortKey = "rank";
     let sortAsc = true;
+    let viewMode = "table";
     let privateMap = null;
 
     const fmtINR = (n, d = 2) =>
@@ -580,32 +921,32 @@
 
     async function decryptVault(passphrase) {
       const enc = new TextEncoder();
-      const keyMaterial = await crypto.subtle.importKey(
-        "raw",
-        enc.encode(passphrase),
-        "PBKDF2",
-        false,
-        ["deriveKey"]
-      );
+      const km = await crypto.subtle.importKey("raw", enc.encode(passphrase), "PBKDF2", false, ["deriveKey"]);
       const key = await crypto.subtle.deriveKey(
         { name: "PBKDF2", salt: b64ToBytes(PRIVATE_VAULT.s), iterations: 200000, hash: "SHA-256" },
-        keyMaterial,
+        km,
         { name: "AES-GCM", length: 256 },
         false,
         ["decrypt"]
       );
-      const plainBuf = await crypto.subtle.decrypt(
+      const buf = await crypto.subtle.decrypt(
         { name: "AES-GCM", iv: b64ToBytes(PRIVATE_VAULT.i) },
         key,
         b64ToBytes(PRIVATE_VAULT.c)
       );
-      return JSON.parse(new TextDecoder().decode(plainBuf));
+      return JSON.parse(new TextDecoder().decode(buf));
     }
 
     function setUnlocked(map) {
       privateMap = map;
       document.body.classList.toggle("owner-unlocked", Boolean(map));
       render();
+    }
+
+    function peChipClass(pe) {
+      if (pe <= 15) return "chip-val";
+      if (pe >= 30) return "chip-hi";
+      return "chip-mid";
     }
 
     function compute(budget) {
@@ -620,21 +961,74 @@
       return rows.map((r) => ({ ...r, weight: (r.amount / total) * 100 }));
     }
 
+    function renderDonut(all, total) {
+      const secMap = {};
+      all.forEach((r) => { secMap[r.sector] = (secMap[r.sector] || 0) + r.amount; });
+      const list = Object.entries(secMap).sort((a, b) => b[1] - a[1]);
+
+      const R = 60, C = 2 * Math.PI * R;
+      let offset = 0;
+      const svg = document.getElementById("donutSvg");
+      svg.innerHTML = list.map(([sec, val], i) => {
+        const pct = val / total;
+        const dash = Math.max(0, pct * C - 2.2);
+        const seg = `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${PALETTE[i % PALETTE.length]}"
+          stroke-width="17" stroke-dasharray="${dash} ${C}" stroke-dashoffset="${-offset}"
+          stroke-linecap="butt" data-sec="${sec}" data-pct="${(pct * 100).toFixed(1)}" style="cursor:pointer;transition:opacity .15s"/>`;
+        offset += pct * C;
+        return seg;
+      }).join("");
+
+      const legend = document.getElementById("legend");
+      legend.innerHTML = list.slice(0, 7).map(([sec, val], i) => {
+        const pct = (val / total) * 100;
+        return `
+          <div class="legend-item" data-sec="${sec}" data-pct="${pct.toFixed(1)}">
+            <span class="legend-left"><span class="swatch" style="background:${PALETTE[i % PALETTE.length]}"></span>${sec}</span>
+            <span class="legend-pct">${pct.toFixed(1)}%</span>
+          </div>`;
+      }).join("");
+
+      const setCenter = (pct, lbl) => {
+        document.getElementById("donutPct").textContent = pct;
+        document.getElementById("donutLbl").textContent = lbl;
+      };
+
+      const bindHover = (el) => {
+        el.addEventListener("mouseenter", () => setCenter(el.dataset.pct + "%", el.dataset.sec));
+        el.addEventListener("mouseleave", () => setCenter("15", "Companies"));
+      };
+      svg.querySelectorAll("circle").forEach(bindHover);
+      legend.querySelectorAll(".legend-item").forEach(bindHover);
+    }
+
     function render() {
       const budget = Math.max(25000, Number(document.getElementById("budget").value) || BASE_BUDGET);
       const all = compute(budget);
       const total = all.reduce((a, r) => a + r.amount, 0);
+      const totalQty = all.reduce((a, r) => a + r.qty, 0);
       const cash = budget - total;
       const avgPE = all.reduce((a, r) => a + (r.amount / total) * r.pe, 0);
       const harmPE = total / all.reduce((a, r) => a + r.amount / r.pe, 0);
 
       document.getElementById("kpi-deployed").textContent = fmtINR(total, 0);
       document.getElementById("kpi-cash").textContent =
-        cash >= 0 ? `${fmtINR(cash, 0)} unallocated cash` : `${fmtINR(Math.abs(cash), 0)} above budget`;
+        `${cash >= 0 ? fmtINR(cash, 0) + " cash left" : fmtINR(Math.abs(cash), 0) + " above budget"} · ${totalQty} NSE shares`;
       document.getElementById("kpi-pe").textContent = avgPE.toFixed(1) + "x";
-      document.getElementById("kpi-hpe").textContent = `Earnings-yield P/E ${harmPE.toFixed(1)}x`;
+      document.getElementById("kpi-hpe").textContent = harmPE.toFixed(1) + "x";
+
+      renderDonut(all, total);
 
       let rows = activeFilter === "all" ? [...all] : all.filter((r) => r.tier === activeFilter);
+      if (searchTerm) {
+        const q = searchTerm.toLowerCase();
+        rows = rows.filter((r) =>
+          r.symbol.toLowerCase().includes(q) ||
+          r.name.toLowerCase().includes(q) ||
+          r.sector.toLowerCase().includes(q)
+        );
+      }
+
       rows.sort((a, b) => {
         const va = a[sortKey], vb = b[sortKey];
         const cmp = typeof va === "number" ? va - vb : String(va).localeCompare(String(vb));
@@ -643,16 +1037,29 @@
 
       document.getElementById("tbody").innerHTML = rows.map((r) => `
         <tr>
-          <td class="rank">${r.rank}</td>
-          <td><span class="ticker">${r.symbol}</span><span class="name">${r.name}</span></td>
-          <td>${r.sector}</td>
-          <td><span class="cap-text">${r.cap}</span></td>
-          <td class="private-col"><span class="private-badge">${r.source}</span></td>
-          <td class="num">${r.pe.toFixed(1)}x</td>
-          <td class="num">${r.ltp.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
+          <td style="color:var(--muted);font-weight:500">${r.rank}</td>
+          <td>
+            <div class="stock-cell">
+              <div class="avatar">${r.abbr}</div>
+              <div>
+                <span class="ticker">${r.symbol}</span>
+                <span class="comp-name">${r.name}</span>
+              </div>
+            </div>
+          </td>
+          <td style="color:var(--ink-2)">${r.sector}</td>
+          <td><span class="chip chip-cap">${r.cap}</span></td>
+          <td class="private-col"><span class="chip chip-prv">${r.source}</span></td>
+          <td class="num"><span class="chip ${peChipClass(r.pe)}">${r.pe.toFixed(1)}x</span></td>
+          <td class="num" style="font-weight:500">${r.ltp.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
           <td class="num">${r.qty}</td>
-          <td class="num">${r.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
-          <td class="num">${r.weight.toFixed(2)}%</td>
+          <td class="num" style="font-weight:600">${r.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
+          <td class="num">
+            <span class="wt-wrap">
+              <span>${r.weight.toFixed(2)}%</span>
+              <span class="wt-track"><span class="wt-fill" style="width:${Math.min(100, r.weight * 7)}%"></span></span>
+            </span>
+          </td>
         </tr>`).join("");
 
       const shownAmt = rows.reduce((a, r) => a + r.amount, 0);
@@ -665,8 +1072,8 @@
           <td></td>
           <td>Total (${rows.length})</td>
           <td></td>
-          <td>Large Cap</td>
-          <td class="private-col">Private View</td>
+          <td>100% Large Cap</td>
+          <td class="private-col">Private</td>
           <td class="num">${shownPE.toFixed(1)}x</td>
           <td></td>
           <td class="num">${shownQty}</td>
@@ -674,30 +1081,74 @@
           <td class="num">${shownWt.toFixed(2)}%</td>
         </tr>`;
 
-      const secMap = {};
-      all.forEach((r) => { secMap[r.sector] = (secMap[r.sector] || 0) + r.amount; });
-      const secList = Object.entries(secMap).sort((a, b) => b[1] - a[1]);
-
-      document.getElementById("sectors").innerHTML = secList.map(([name, val]) => {
-        const pct = (val / total) * 100;
-        return `
-          <div class="sector-row">
-            <div class="sector-top">
-              <span>${name}</span>
-              <span class="sector-pct">${pct.toFixed(1)}%</span>
+      document.getElementById("cardsView").innerHTML = rows.map((r) => `
+        <div class="stock-card">
+          <div class="sc-top">
+            <div class="stock-cell">
+              <div class="avatar">${r.abbr}</div>
+              <div>
+                <span class="ticker">${r.symbol}</span>
+                <span class="comp-name">${r.name}</span>
+              </div>
             </div>
-            <div class="track"><div class="fill" style="width:${pct}%"></div></div>
-          </div>`;
-      }).join("");
+            <div class="sc-price">
+              <div class="sc-ltp">₹${r.ltp.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+              <div class="sc-qty">${r.qty} shares</div>
+            </div>
+          </div>
+          <div class="sc-meta">
+            <span class="chip chip-cap">${r.sector}</span>
+            <span class="chip chip-cap">${r.cap}</span>
+            <span class="chip ${peChipClass(r.pe)}">P/E ${r.pe.toFixed(1)}x</span>
+            <span class="chip chip-prv private-only">${r.source}</span>
+          </div>
+          <div class="sc-foot">
+            <span class="sc-amt">${fmtINR(r.amount)}</span>
+            <span class="sc-wt">${r.weight.toFixed(2)}%</span>
+          </div>
+        </div>`).join("");
     }
 
-    // Tabs, sort, budget
+    // Budget sync
+    const budgetInput = document.getElementById("budget");
+    const budgetSlider = document.getElementById("budgetSlider");
+    function setBudget(val) {
+      budgetInput.value = val;
+      budgetSlider.value = Math.min(500000, Math.max(50000, val));
+      document.querySelectorAll(".preset").forEach((b) =>
+        b.classList.toggle("active", Number(b.dataset.budget) === Number(val))
+      );
+      render();
+    }
+
+    document.querySelectorAll(".preset").forEach((btn) =>
+      btn.addEventListener("click", () => setBudget(Number(btn.dataset.budget)))
+    );
+    budgetInput.addEventListener("input", () => setBudget(Number(budgetInput.value) || BASE_BUDGET));
+    budgetSlider.addEventListener("input", () => setBudget(Number(budgetSlider.value)));
+
+    // Tabs, search, view toggle, sort
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeFilter = btn.dataset.filter;
         render();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      render();
+    });
+
+    document.querySelectorAll(".v-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".v-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        viewMode = btn.dataset.view;
+        document.getElementById("tableView").classList.toggle("hidden", viewMode === "cards");
+        document.getElementById("cardsView").classList.toggle("active", viewMode === "cards");
       });
     });
 
@@ -710,9 +1161,7 @@
       });
     });
 
-    document.getElementById("budget").addEventListener("input", render);
-
-    // Modal logic
+    // Stealth unlock (triple-click brand or Shift + D)
     const backdrop = document.getElementById("modalBackdrop");
     const passInput = document.getElementById("passphraseInput");
     const errEl = document.getElementById("loginErr");
@@ -725,39 +1174,25 @@
     }
 
     async function toggleStealthView() {
-      if (privateMap) {
-        setUnlocked(null);
-        return;
-      }
+      if (privateMap) { setUnlocked(null); return; }
       const saved = localStorage.getItem("iwd_owner_key");
       if (saved) {
-        try {
-          setUnlocked(await decryptVault(saved));
-          return;
-        } catch {
-          localStorage.removeItem("iwd_owner_key");
-        }
+        try { setUnlocked(await decryptVault(saved)); return; }
+        catch { localStorage.removeItem("iwd_owner_key"); }
       }
       backdrop.classList.add("open");
       backdrop.setAttribute("aria-hidden", "false");
       setTimeout(() => passInput.focus(), 50);
     }
 
-    // Stealth trigger 1: Triple-click / triple-tap on "Investing with Danny" in the top bar
-    let tapCount = 0;
-    let tapTimer = null;
+    let tapCount = 0, tapTimer = null;
     document.getElementById("brandTrigger").addEventListener("click", () => {
       tapCount += 1;
       clearTimeout(tapTimer);
-      if (tapCount >= 3) {
-        tapCount = 0;
-        toggleStealthView();
-      } else {
-        tapTimer = setTimeout(() => { tapCount = 0; }, 550);
-      }
+      if (tapCount >= 3) { tapCount = 0; toggleStealthView(); }
+      else { tapTimer = setTimeout(() => { tapCount = 0; }, 550); }
     });
 
-    // Stealth trigger 2: Keyboard shortcut Shift + D
     document.addEventListener("keydown", (e) => {
       if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
       if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === "d") {
@@ -765,7 +1200,6 @@
       }
     });
 
-    // Subtle dot in top-right (only visible while unlocked) clears saved key and locks
     document.getElementById("lockDot").addEventListener("click", () => {
       if (!privateMap) return;
       localStorage.removeItem("iwd_owner_key");
@@ -789,7 +1223,6 @@
       }
     });
 
-    // Public view always starts hidden/locked by default until stealth toggle is triggered
     render();
   </script>
 </body>
