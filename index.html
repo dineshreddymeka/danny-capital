@@ -1069,10 +1069,10 @@
             <div class="chart-legend-note" id="heroChartLegend"></div>
             <div class="kpi-strip">
               <div class="kpi-inline"><span>1Y Return</span><strong id="kpi-1y">—</strong></div>
-              <div class="kpi-inline kpi-link" id="jumpRealReturn" title="Open Real Return calculator"><span>Real 1Y</span><strong id="kpi-real1y">—</strong></div>
+              <div class="kpi-inline kpi-link" id="jumpRealReturn" title="Open Real Return & FX calculator"><span>Real 1Y</span><strong id="kpi-real1y">—</strong></div>
+              <div class="kpi-inline kpi-link" id="jumpFxReturn" title="Live USD/INR 1Y rupee depreciation — click to adjust"><span>USD/INR</span><strong id="kpi-fx">—</strong></div>
               <div class="kpi-inline"><span>Div Yield</span><strong id="kpi-divyld">—</strong></div>
-              <div class="kpi-inline"><span>Weighted P/E</span><strong id="kpi-pe">20.1x</strong></div>
-              <div class="kpi-inline"><span>Earnings P/E</span><strong id="kpi-hpe">16.6x</strong></div>
+              <div class="kpi-inline"><span>P/E</span><strong id="kpi-pe">20.1x</strong></div>
             </div>
           </div>
         </div>
@@ -1779,15 +1779,23 @@
       const totalInvested = all.reduce((a, r) => a + r.invested, 0);
       const gain = total - totalInvested;
       const gainPct = totalInvested > 0 ? (gain / totalInvested) * 100 : 0;
+      const usdTotal = liveFx.rate > 0 ? total / liveFx.rate : 0;
+      const fxDepNow = getEffectiveFxDep();
       document.getElementById("kpi-cash").textContent = customLedgerMode
-        ? `Ledger active · Invested ${fmtINR(totalInvested, 0)} · Gain ${gain >= 0 ? "+" : ""}${fmtINR(gain, 0)} (${gainPct.toFixed(2)}%) · ${totalQty} shares · Personal tracker, not advice`
-        : `${cash >= 0 ? fmtINR(cash, 0) + " cash left" : fmtINR(Math.abs(cash), 0) + " above budget"} · ${totalQty} NSE shares · Large Cap · Personal tracker, not advice`;
+        ? `Ledger active · Invested ${fmtINR(totalInvested, 0)} · Gain ${gain >= 0 ? "+" : ""}${fmtINR(gain, 0)} (${gainPct.toFixed(2)}%) · ≈ $${usdTotal.toLocaleString("en-US", { maximumFractionDigits: 0 })} @ ₹${liveFx.rate.toFixed(2)}/USD`
+        : `${cash >= 0 ? fmtINR(cash, 0) + " cash left" : fmtINR(Math.abs(cash), 0) + " above budget"} · ≈ $${usdTotal.toLocaleString("en-US", { maximumFractionDigits: 0 })} @ ₹${liveFx.rate.toFixed(2)}/USD · INR ${fxDepNow > 0 ? "-" + fxDepNow.toFixed(2) + "%" : "0.00%"} 1Y`;
 
       const el1y = document.getElementById("kpi-1y");
       el1y.textContent = `${ret1yTotal > 0 ? "+" : ""}${ret1yTotal.toFixed(1)}%`;
       el1y.style.color = ret1yTotal > 0 ? "var(--green)" : ret1yTotal < 0 ? "var(--red)" : "var(--ink)";
+      const elFx = document.getElementById("kpi-fx");
+      if (elFx) {
+        elFx.textContent = `₹${liveFx.rate.toFixed(2)}${fxDepNow > 0 ? " (-" + fxDepNow.toFixed(1) + "%)" : ""}`;
+        elFx.style.color = fxDepNow > 0 ? "var(--red)" : "var(--ink)";
+      }
       document.getElementById("kpi-pe").textContent = avgPE.toFixed(1) + "x";
-      document.getElementById("kpi-hpe").textContent = harmPE.toFixed(1) + "x";
+      const elHpe = document.getElementById("kpi-hpe");
+      if (elHpe) elHpe.textContent = harmPE.toFixed(1) + "x";
 
       applyHeatmapVisibility();
       renderHeroChart();
@@ -2469,6 +2477,11 @@
     }));
     document.getElementById("chartCompareSelect").addEventListener("change", (e) => { heroCompare = e.target.value; renderHeroChart(); });
     document.getElementById("jumpRealReturn").addEventListener("click", () => {
+      document.querySelectorAll(".gf-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "insights"));
+      document.querySelectorAll(".section-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-insights"));
+      document.getElementById("realReturnPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("jumpFxReturn").addEventListener("click", () => {
       document.querySelectorAll(".gf-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "insights"));
       document.querySelectorAll(".section-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-insights"));
       document.getElementById("realReturnPanel").scrollIntoView({ behavior: "smooth", block: "start" });
