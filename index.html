@@ -52,23 +52,22 @@
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--ink);
+      user-select: none;
+      cursor: default;
     }
 
-    .owner-btn {
-      background: transparent;
-      border: 1px solid var(--border-strong);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 999px;
+    .dot-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      opacity: 0;
+      transition: opacity 0.2s ease;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
-    .owner-btn:hover { background: var(--surface); border-color: var(--ink); }
-    .owner-btn.unlocked { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    body.owner-unlocked .dot-indicator { opacity: 0.28; }
+    body.owner-unlocked .dot-indicator:hover { opacity: 0.7; }
 
     /* Main */
     main {
@@ -420,8 +419,8 @@
 <body>
   <nav>
     <div class="nav-inner">
-      <span class="brand">Investing with Danny</span>
-      <button class="owner-btn" id="ownerBtn" type="button">Owner Login</button>
+      <span class="brand" id="brandTrigger">Investing with Danny</span>
+      <span class="dot-indicator" id="lockDot" title="Lock"></span>
     </div>
   </nav>
 
@@ -606,9 +605,6 @@
     function setUnlocked(map) {
       privateMap = map;
       document.body.classList.toggle("owner-unlocked", Boolean(map));
-      const btn = document.getElementById("ownerBtn");
-      btn.textContent = map ? "Lock Owner View" : "Owner Login";
-      btn.classList.toggle("unlocked", Boolean(map));
       render();
     }
 
@@ -728,15 +724,52 @@
       errEl.textContent = "";
     }
 
-    document.getElementById("ownerBtn").addEventListener("click", () => {
+    async function toggleStealthView() {
       if (privateMap) {
-        sessionStorage.removeItem("iwd_owner_key");
         setUnlocked(null);
-      } else {
-        backdrop.classList.add("open");
-        backdrop.setAttribute("aria-hidden", "false");
-        setTimeout(() => passInput.focus(), 50);
+        return;
       }
+      const saved = localStorage.getItem("iwd_owner_key");
+      if (saved) {
+        try {
+          setUnlocked(await decryptVault(saved));
+          return;
+        } catch {
+          localStorage.removeItem("iwd_owner_key");
+        }
+      }
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      setTimeout(() => passInput.focus(), 50);
+    }
+
+    // Stealth trigger 1: Triple-click / triple-tap on "Investing with Danny" in the top bar
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("brandTrigger").addEventListener("click", () => {
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      if (tapCount >= 3) {
+        tapCount = 0;
+        toggleStealthView();
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 550);
+      }
+    });
+
+    // Stealth trigger 2: Keyboard shortcut Shift + D
+    document.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === "d") {
+        toggleStealthView();
+      }
+    });
+
+    // Subtle dot in top-right (only visible while unlocked) clears saved key and locks
+    document.getElementById("lockDot").addEventListener("click", () => {
+      if (!privateMap) return;
+      localStorage.removeItem("iwd_owner_key");
+      setUnlocked(null);
     });
 
     document.getElementById("cancelBtn").addEventListener("click", closeModal);
@@ -748,7 +781,7 @@
       const pass = passInput.value.trim();
       try {
         const map = await decryptVault(pass);
-        sessionStorage.setItem("iwd_owner_key", pass);
+        localStorage.setItem("iwd_owner_key", pass);
         setUnlocked(map);
         closeModal();
       } catch {
@@ -756,14 +789,8 @@
       }
     });
 
-    // Restore unlocked session within the same browser tab
-    (async () => {
-      const saved = sessionStorage.getItem("iwd_owner_key");
-      if (saved) {
-        try { setUnlocked(await decryptVault(saved)); return; } catch { sessionStorage.removeItem("iwd_owner_key"); }
-      }
-      render();
-    })();
+    // Public view always starts hidden/locked by default until stealth toggle is triggered
+    render();
   </script>
 </body>
 </html>
