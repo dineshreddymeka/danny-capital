@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danny Growth 20 — Selection Logic &amp; Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <script>(function(){try{var t=localStorage.getItem("dc_theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --canvas: #f5f5f7;
+      --surface: #ffffff;
+      --subtle: #ececf0;
+      --ink: #111113;
+      --ink-2: #3a3a40;
+      --muted: #636369;
+      --soft: #8a8a91;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.16);
+      --green: #18794e;
+      --green-soft: rgba(24, 121, 78, 0.10);
+      --red: #cd2b31;
+      --red-soft: rgba(205, 43, 49, 0.10);
+      --amber: #b25000;
+      --amber-soft: rgba(178, 80, 0, 0.10);
+      --blue: #0071e3;
+      --blue-soft: rgba(0, 113, 227, 0.10);
+      --cta-bg: #111113;
+      --cta-fg: #ffffff;
+      --topbar-bg: rgba(255, 255, 255, 0.86);
+      --pill-bg: rgba(0, 0, 0, 0.04);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --canvas: #0c0c0e;
+      --surface: #141418;
+      --subtle: #1c1c22;
+      --ink: #f5f5f7;
+      --ink-2: #d1d1d6;
+      --muted: #8e8e93;
+      --soft: #6e6e73;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --green: #32d74b;
+      --green-soft: rgba(50, 215, 75, 0.14);
+      --red: #ff453a;
+      --red-soft: rgba(255, 69, 58, 0.14);
+      --amber: #ff9f0a;
+      --amber-soft: rgba(255, 159, 10, 0.14);
+      --blue: #64d2ff;
+      --blue-soft: rgba(100, 210, 255, 0.14);
+      --cta-bg: #ffffff;
+      --cta-fg: #000000;
+      --topbar-bg: rgba(0, 0, 0, 0.82);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1240px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand-mark { width: 28px; height: 28px; flex-shrink: 0; }
+    .brand-mark svg { width: 100%; height: 100%; display: block; }
+    .brand { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-tag {
+      font-size: 11px; color: var(--muted); background: var(--pill-bg);
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line);
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-pill {
+      font-size: 12px; font-weight: 600; text-decoration: none;
+      color: var(--ink-2); padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .nav-pill:hover { border-color: var(--line-strong); background: var(--canvas); }
+    .nav-pill.active { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
+    .theme-btn {
+      width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 72px; }
+
+    .hero { margin-bottom: 28px; }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 8px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 750; letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 10px; }
+    .hero-sub { font-size: 15px; color: var(--muted); max-width: 780px; }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+    }
+    .meta-chip {
+      font-size: 12px; color: var(--ink-2); background: var(--canvas);
+      border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px;
+    }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px; margin: 24px 0 36px;
+    }
+    .kpi {
+      background: var(--canvas); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 16px 18px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-val { font-size: 24px; font-weight: 750; letter-spacing: -0.02em; margin: 4px 0 2px; }
+    .kpi-val.pos { color: var(--green); }
+    .kpi-val.neg { color: var(--red); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    section { margin-bottom: 42px; }
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+    h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .sec-note { font-size: 13px; color: var(--muted); }
+
+    /* Screening Funnel */
+    .funnel {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px; position: relative;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--cta-bg); color: var(--cta-fg); margin-bottom: 10px;
+    }
+    .step-count { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .step-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .step-desc { font-size: 13px; color: var(--muted); }
+
+    /* Rules & Formula Grid */
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--canvas); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+
+    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .rule-list li {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      font-size: 13px; padding-bottom: 8px; border-bottom: 1px dashed var(--line);
+    }
+    .rule-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .rule-key { font-weight: 600; color: var(--ink); }
+    .rule-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--green); font-weight: 600; text-align: right; }
+
+    /* Score Weight Bars */
+    .weight-row { margin-bottom: 12px; }
+    .weight-row:last-child { margin-bottom: 0; }
+    .weight-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .weight-top strong { font-weight: 600; }
+    .weight-top span { color: var(--muted); font-size: 12px; }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--ink); }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.blue { background: var(--blue); }
+
+    .formula-box {
+      margin-top: 14px; padding: 12px 14px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; color: var(--ink-2); overflow-x: auto;
+    }
+
+    /* Pruning chips */
+    .cut-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .cut-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px 16px;
+    }
+    .cut-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px;
+      border-radius: 6px; background: var(--red-soft); color: var(--red); margin-bottom: 6px;
+    }
+    .cut-card h4 { font-size: 14px; margin-bottom: 4px; }
+    .cut-card p { font-size: 12.5px; color: var(--muted); }
+
+    /* Table Controls */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; }
+    .search-box {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--canvas); color: var(--ink); font-size: 13px; min-width: 220px;
+    }
+
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); background: var(--canvas); cursor: pointer; user-select: none;
+    }
+    th:hover { color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--canvas); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .ticker-cell { font-weight: 700; }
+    .sub-txt { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+    .why-cell { white-space: normal; min-width: 220px; max-width: 280px; font-size: 12px; color: var(--ink-2); }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px;
+      border-radius: 999px; border: 1px solid var(--line);
+    }
+    .badge.Large { background: var(--pill-bg); color: var(--ink-2); }
+    .badge.Mid { background: var(--blue-soft); color: var(--blue); border-color: transparent; }
+    .badge.Small { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+    .pos-txt { color: var(--green); font-weight: 600; }
+    .neg-txt { color: var(--red); font-weight: 600; }
+
+    .caveat-list { list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: var(--ink-2); }
+
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+      font-size: 12px; color: var(--muted); display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-group" href="./index.html">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="12" fill="#000000"/>
+            <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="11.25" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+            <path fill="#ffffff" d="M30.4 13 15 49l15.4-8.8V13Z"/>
+            <path fill="#ffffff" d="M33.6 13 49 49l-15.4-8.8V13Z"/>
+          </svg>
+        </div>
+        <span class="brand">Danny Capital</span>
+        <span class="brand-tag">Personal tracker · Not advice</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-pill" href="./index.html">Core Portfolio (15)</a>
+        <a class="nav-pill active" href="./growth.html">Growth 20 &amp; Logic</a>
+        <button class="theme-btn" id="themeToggle" type="button" title="Switch light or dark theme" aria-label="Switch theme">
+          <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Cap-Agnostic Equity Research · Full-Universe Quantitative Screen</div>
+      <h1>Danny Growth 20 — Stock Selection Logic</h1>
+      <p class="hero-sub">
+        Every stock in Danny Growth 20 was refined from the entire 844-stock Indian equity master matrix
+        <strong>without any market-cap filter</strong>. Large, mid, and small caps competed purely on return on capital,
+        multi-year compounding, latest-quarter earnings acceleration, valuation discipline, and institutional accumulation.
+      </p>
+      <div class="meta-strip">
+        <span class="meta-chip"><strong>As of:</strong> 2026-12-24 (NSE Close)</span>
+        <span class="meta-chip"><strong>FX:</strong> USD/INR 92.93 (1Y ago 90.11)</span>
+        <span class="meta-chip"><strong>Universe Mined:</strong> 844 Indian Equities across 88 MFs &amp; ETFs</span>
+        <span class="meta-chip"><strong>Sizing:</strong> Equal-weight ~5% target (20 stocks)</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">1Y Total Return</div>
+        <div class="kpi-val pos">+38.38%</div>
+        <div class="kpi-sub">vs Nifty 50 -3.30% · Core -3.73%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">1Y Real Return (INR / USD)</div>
+        <div class="kpi-val pos">+31.79% / +30.53%</div>
+        <div class="kpi-sub">After 5% IN CPI &amp; FX + 2.8% US CPI</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Weighted ROE / ROIC</div>
+        <div class="kpi-val">33.5% / 28.0%</div>
+        <div class="kpi-sub">Median ROE 28.9% · ROIC 26.7%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Profit CAGR / Qtr YoY</div>
+        <div class="kpi-val pos">52.3% / 58.6%</div>
+        <div class="kpi-sub">Capped at 75% (Med 51.8% / 66.0%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Harmonic P/E · Beta</div>
+        <div class="kpi-val">39.0x · 0.86</div>
+        <div class="kpi-sub">Vol 18.92% · Sharpe 1.68 · ENP 19.71</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Max Sector · Avg Corr</div>
+        <div class="kpi-val">21.15% · 0.197</div>
+        <div class="kpi-sub">Highest pair 0.53 (BSE–MCX)</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: FUNNEL -->
+    <section>
+      <div class="sec-head">
+        <h2>1. End-to-End Selection Funnel</h2>
+        <span class="sec-note">How 844 stocks were narrowed down to 20 without market-cap bias</span>
+      </div>
+      <div class="funnel">
+        <div class="step-card">
+          <span class="step-num">Stage 1</span>
+          <div class="step-count">844 → 79</div>
+          <div class="step-title">Hard Quality &amp; Growth Gates</div>
+          <div class="step-desc">
+            Every Indian stock in the 7-tab master workbook was tested on ROE, ROIC, multi-year revenue &amp; profit CAGR,
+            positive latest-quarter earnings momentum, balance-sheet leverage, and P/E ceiling. Zero market-cap cutoff.
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Stage 2</span>
+          <div class="step-count">79 → 44</div>
+          <div class="step-title">5-Pillar Composite Ranking</div>
+          <div class="step-desc">
+            All 79 qualifiers were scored on a 0–100 composite across Profitability (25%), Multi-Year Growth (30%),
+            Quarterly Acceleration (20%), Valuation/PEG (15%), and Institutional Flow (10%).
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Stage 3</span>
+          <div class="step-count">44 → 30</div>
+          <div class="step-title">Live Market &amp; History Check</div>
+          <div class="step-desc">
+            Fetched live Yahoo Finance daily prices, dividends, 30-day average daily volume (ADV), 1Y beta, and
+            pairwise correlations. Dropped cyclical refining spikes, sub-1Y listings without full 1Y return data, and extreme P/E outliers.
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Stage 4</span>
+          <div class="step-count">30 → 20</div>
+          <div class="step-title">Conviction &amp; Overlap Pruning</div>
+          <div class="step-desc">
+            Removed illiquid small-ticket names, 1–2 fund thin-breadth positions, and redundant sector twins to lock
+            a focused, equal-weight (~5% each) 20-stock book across 7 economic sectors.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GATES & FORMULA -->
+    <section>
+      <div class="sec-head">
+        <h2>2. Exact Quantitative Gates &amp; Scoring Formula</h2>
+        <span class="sec-note">Every threshold and weight applied uniformly across Small, Mid, and Large caps</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Stage 1 — Mandatory Hard Filters (Cap-Agnostic)</h3>
+          <ul class="rule-list">
+            <li><span class="rule-key">Market Capitalization</span><span class="rule-val">NO FILTER (₹2K Cr – ₹12L Cr equal)</span></li>
+            <li><span class="rule-key">Return on Equity (ROE)</span><span class="rule-val">≥ 17.0% (rescue ≥ 13% if high-growth)</span></li>
+            <li><span class="rule-key">Return on Invested Capital (ROIC)</span><span class="rule-val">≥ 12.0% (excl. spread lenders)</span></li>
+            <li><span class="rule-key">Multi-Year Revenue CAGR (3Y–5Y)</span><span class="rule-val">≥ 14.0%</span></li>
+            <li><span class="rule-key">Multi-Year Profit CAGR (3Y–5Y)</span><span class="rule-val">≥ 20.0%</span></li>
+            <li><span class="rule-key">Latest Quarter Revenue YoY</span><span class="rule-val">&gt; +8.0% (no stalling top line)</span></li>
+            <li><span class="rule-key">Latest Quarter Profit YoY</span><span class="rule-val">&gt; +8.0% (active profit momentum)</span></li>
+            <li><span class="rule-key">Valuation &amp; Balance Sheet Guard</span><span class="rule-val">0 &lt; P/E ≤ 130x · D/E ≤ 1.6x*</span></li>
+          </ul>
+          <p style="font-size:11.5px; color:var(--muted); margin-top:10px;">
+            *Captive finance / lease liabilities (e.g., TVS Credit inside TVSMOTOR, gold-metal leases inside TITAN) were evaluated on operating cash-flow coverage rather than blindly excluded.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Stage 2 — 5-Pillar Composite Score (0–100)</h3>
+          <div class="weight-row">
+            <div class="weight-top"><strong>Multi-Year Growth (Rev + Profit CAGR)</strong><span>30% weight</span></div>
+            <div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div>
+          </div>
+          <div class="weight-row">
+            <div class="weight-top"><strong>Capital Quality (ROE + ROIC)</strong><span>25% weight</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:83%"></div></div>
+          </div>
+          <div class="weight-row">
+            <div class="weight-top"><strong>Quarterly Acceleration (Latest Qtr Rev + Profit YoY)</strong><span>20% weight</span></div>
+            <div class="bar-track"><div class="bar-fill blue" style="width:67%"></div></div>
+          </div>
+          <div class="weight-row">
+            <div class="weight-top"><strong>GARP Valuation (PEG Ratio + P/E vs Industry P/E)</strong><span>15% weight</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%"></div></div>
+          </div>
+          <div class="weight-row">
+            <div class="weight-top"><strong>Smart-Money Flow (5Q Ownership Δ + Aug–Nov Buying)</strong><span>10% weight</span></div>
+            <div class="bar-track"><div class="bar-fill green" style="width:33%"></div></div>
+          </div>
+          <div class="formula-box">
+            Refine_Score = 100 × (0.25·Profitability + 0.30·MultiYrGrowth + 0.20·QtrAccel + 0.15·Valuation + 0.10·InstFlow)<br/>
+            PEG = PE_TTM / clip(Profit_CAGR, 1, 100) &nbsp;|&nbsp; Position Target = Equal Weight (~5.0% per stock, whole NSE shares)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHY CUT FROM 30 TO 20 -->
+    <section>
+      <div class="sec-head">
+        <h2>3. Why These 10 Were Cut (30 → 20 Pruning Rules)</h2>
+        <span class="sec-note">Concentrating capital into the cleanest 20 without hurting diversification</span>
+      </div>
+      <div class="cut-grid">
+        <div class="cut-card">
+          <span class="cut-tag">Liquidity Floor</span>
+          <h4>TRAVELFOOD · PRUDENT</h4>
+          <p>Strong fundamentals, but thin 30-day average daily turnover (₹3.1 Cr and ₹6.6 Cr/day) creates slippage risk in volatile small-cap drawdowns.</p>
+        </div>
+        <div class="cut-card">
+          <span class="cut-tag">Sector &amp; Cluster Overlap</span>
+          <h4>EMMVEE · TARIL · SYRMA · LUMAXTECH · PRICOLLTD</h4>
+          <p>Duplicated solar PV (with PREMIERENE), grid equipment (with GVT&amp;D/TDPOWERSYS), EMS/tech, and auto ancillaries (with MINDACORP, 0.51 pair correlation).</p>
+        </div>
+        <div class="cut-card">
+          <span class="cut-tag">Thin Institutional Breadth</span>
+          <h4>HONASA · ACE · CEMPRO</h4>
+          <p>Held by only 2 tracked funds each. Kept PGIL as the sole 1-fund high-conviction apparel outlier (+114.5% 1Y, 85% 5Y CAGR, +5.9% 5Q fund accumulation).</p>
+        </div>
+        <div class="cut-card">
+          <span class="cut-tag">Cyclical &amp; Valuation Outliers</span>
+          <h4>CHENNPETRO · CUPID · TRENT</h4>
+          <p>Excluded before Stage 4: CHENNPETRO (cyclical refining GRM spike at 3x P/E), CUPID (328x P/E outlier), and TRENT (90x P/E with -25% 1Y drawdown).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOLDINGS TABLE -->
+    <section>
+      <div class="sec-head">
+        <h2>4. Danny Growth 20 — Complete Holdings &amp; Selection Basis</h2>
+        <span class="sec-note">Click any column header to sort · Toggle ₹1L vs ₹5L integer share quantities</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg-group" id="capFilter">
+          <button class="seg-btn active" data-cap="ALL">All 20</button>
+          <button class="seg-btn" data-cap="Large">Large Cap (8 · 38.1%)</button>
+          <button class="seg-btn" data-cap="Mid">Mid Cap (7 · 36.2%)</button>
+          <button class="seg-btn" data-cap="Small">Small Cap (5 · 25.7%)</button>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <div class="seg-group" id="budgetToggle">
+            <button class="seg-btn active" data-mult="1">₹1L Plan (₹95,011)</button>
+            <button class="seg-btn" data-mult="5">₹5L Plan (₹4,75,056)</button>
+          </div>
+          <input class="search-box" id="searchInput" type="search" placeholder="Filter ticker, sector, or logic..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="holdingsTable">
+          <thead>
+            <tr>
+              <th data-key="Ticker">Stock</th>
+              <th data-key="Sector">Sector</th>
+              <th data-key="Cap">Organic Cap</th>
+              <th data-key="Price" class="num">Price (₹)</th>
+              <th data-key="Qty" class="num">Qty</th>
+              <th data-key="Amt" class="num">Value (₹)</th>
+              <th data-key="Wt" class="num">Wt %</th>
+              <th data-key="PE" class="num">P/E</th>
+              <th data-key="ROE" class="num">ROE %</th>
+              <th data-key="ROIC" class="num">ROIC %</th>
+              <th data-key="RevCAGR" class="num">Rev CAGR</th>
+              <th data-key="ProfCAGR" class="num">Prof CAGR</th>
+              <th data-key="QProf" class="num">Qtr Prof YoY</th>
+              <th data-key="Tot1Y" class="num">1Y Total</th>
+              <th data-key="Beta" class="num">Beta</th>
+              <th>Why Selected</th>
+            </tr>
+          </thead>
+          <tbody id="holdingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PORTFOLIO STRUCTURE & COMPARISON -->
+    <section>
+      <div class="sec-head">
+        <h2>5. Organic Cap Mix, Sector Balance &amp; Benchmark Comparison</h2>
+        <span class="sec-note">Diversification across 7 sectors — zero sector exceeds 22%</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Sector Allocation &amp; Risk Contribution</h3>
+          <div id="sectorBars"></div>
+          <p style="font-size:12px; color:var(--muted); margin-top:14px;">
+            <strong>Organic Market-Cap Split (no cap quota):</strong> Large Cap 38.11% (8 stocks) · Mid Cap 36.15% (7 stocks) · Small Cap 25.72% (5 stocks).
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Danny Growth 20 vs Original Core 15 &amp; Nifty 50</h3>
+          <div class="table-wrap" style="border:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric (1Y to 2026-12-24)</th>
+                  <th class="num">Growth 20</th>
+                  <th class="num">Core 15</th>
+                  <th class="num">Nifty 50</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1Y Total Return</td><td class="num pos-txt">+38.38%</td><td class="num neg-txt">-3.73%</td><td class="num neg-txt">-3.30%*</td></tr>
+                <tr><td>1Y Real Return (INR, 5% CPI)</td><td class="num pos-txt">+31.79%</td><td class="num neg-txt">-8.31%</td><td class="num">—</td></tr>
+                <tr><td>1Y Real Return (USD, 2.8% CPI)</td><td class="num pos-txt">+30.53%</td><td class="num neg-txt">-9.20%</td><td class="num">—</td></tr>
+                <tr><td>Weighted ROE / ROIC</td><td class="num">33.5% / 28.0%</td><td class="num">18.2% / 13.6%</td><td class="num">—</td></tr>
+                <tr><td>Profit CAGR (capped 75%)</td><td class="num pos-txt">52.3%</td><td class="num">19.5%</td><td class="num">—</td></tr>
+                <tr><td>Harmonic P/E</td><td class="num">39.0x</td><td class="num">16.5x</td><td class="num">—</td></tr>
+                <tr><td>Largest Sector Weight</td><td class="num pos-txt">21.15%</td><td class="num neg-txt">52.49%</td><td class="num">—</td></tr>
+                <tr><td>Effective Positions (ENP)</td><td class="num">19.71 / 20</td><td class="num">12.53 / 15</td><td class="num">—</td></tr>
+                <tr><td>Beta / Volatility (1Y)</td><td class="num">0.86 / 18.92%</td><td class="num">0.93 / 14.67%</td><td class="num">1.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">*Nifty 50 figure is price return. Fixed-share accounting used for both portfolios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: STRESS TESTS & CAVEATS -->
+    <section>
+      <div class="sec-head">
+        <h2>6. Crash Replays, Honest Caveats &amp; Invalidation Rules</h2>
+        <span class="sec-note">Risk Budget Score: 4.33/10 @ 25% drawdown budget · 7.09/10 @ 40% budget</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Historical Crash Replays (Today's Weights)</h3>
+          <div class="table-wrap" style="border:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th class="num">Growth 20</th>
+                  <th class="num">Nifty 50</th>
+                  <th class="num">Real Data Wt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Mar-2020 COVID (Feb–Mar '20)</td><td class="num neg-txt">-36.75%</td><td class="num neg-txt">-37.24%</td><td class="num">60.2%</td></tr>
+                <tr><td>2022 Rate Shock H1 (Jan–Jun '22)</td><td class="num neg-txt">-3.12%</td><td class="num neg-txt">-13.23%</td><td class="num">70.3%</td></tr>
+                <tr><td>2024–25 India Correction</td><td class="num neg-txt">-10.76%</td><td class="num neg-txt">-15.47%</td><td class="num">84.9%</td></tr>
+                <tr><td>2025 US Tariff Shock (Feb–Apr '25)</td><td class="num neg-txt">-6.82%</td><td class="num neg-txt">-3.36%</td><td class="num">90.3%</td></tr>
+                <tr><td>2008 GFC Beta Reference (0.86×)</td><td class="num neg-txt">-42.10%</td><td class="num neg-txt">-48.80%</td><td class="num">Beta Proxy</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:10px;">
+            1-Month Parametric VaR 99%: <strong>12.71%</strong> · CVaR 99%: <strong>14.56%</strong>. Crisis-correlation vol (ρ=0.85/0.95): <strong>36.34%</strong> (1.92× normal vol).
+            Suitable for investors able to tolerate a <strong>35–40%</strong> equity drawdown.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Honest Caveats &amp; Thesis Invalidation Rules</h3>
+          <ul class="caveat-list">
+            <li><strong>Hindsight Bias:</strong> Huge 1Y winners (RUBICON +210%, ACUTAAS +175%, PGIL +114%) boost the trailing backtest; forward returns depend on sustaining earnings.</li>
+            <li><strong>Valuation Sensitivity:</strong> At 39.0x harmonic P/E (~2.4× Core 15), multiple compression hits harder if quarterly profit growth slows.</li>
+            <li><strong>Shorter Listing History:</strong> GROWW, RUBICON, IGIL, PREMIERENE, and NETWEB have &lt;3Y NSE trading history (beta proxies used in older crash replays).</li>
+            <li><strong>Concentration &amp; Base-Effect Watch:</strong> PGIL is held by 1 tracked fund; LLOYDSME's 680.9% profit CAGR reflects a low historical base.</li>
+            <li><strong>Re-Screen Triggers:</strong> 2 straight quarters of falling profit at 4+ holdings; any stock &gt;8% or sector &gt;30%; 2 months of net fund selling; or portfolio falling &gt;1.2× Nifty during a &gt;20% correction.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Danny Capital · Danny Growth 20 Methodology &amp; Personal Tracker</span>
+      <span>Educational analysis only — not financial or investment advice.</span>
+    </footer>
+  </main>
+
+  <script>
+    const HOLDINGS = [
+      {Ticker:"PREMIERENE", Company:"Premier Energies Ltd.", Sector:"Clean Energy & Grid", Cap:"Mid", Price:703.35, Qty1L:7, Wt:5.18, PE:17.9, ROE:41.0, ROIC:28.0, RevCAGR:62.0, ProfCAGR:130.0, QProf:30.8, Tot1Y:-20.5, Beta:0.64, Why:"Deep-value solar cell leader (17.9x P/E vs 40x sector), 41% ROE, 129% profit CAGR, strong 5Q fund buying."},
+      {Ticker:"GVT&D", Company:"GE Vernova T&D India Ltd.", Sector:"Clean Energy & Grid", Cap:"Large", Price:4048.00, Qty1L:1, Wt:4.26, PE:72.1, ROE:53.4, ROIC:53.3, RevCAGR:12.4, ProfCAGR:82.9, QProf:44.0, Tot1Y:28.3, Beta:0.63, Why:"Debt-free (0.01 D/E) power transmission grid capex turnaround; 53% ROIC and 100.5% 5Y stock CAGR."},
+      {Ticker:"TDPOWERSYS", Company:"TD Power Systems Ltd.", Sector:"Clean Energy & Grid", Cap:"Small", Price:621.70, Qty1L:8, Wt:5.23, PE:57.4, ROE:29.4, ROIC:29.4, RevCAGR:25.6, ProfCAGR:39.5, QProf:105.6, Tot1Y:72.8, Beta:0.56, Why:"Zero-debt AC generator exporter; Qtr rev +84% & profit +106% YoY with low 0.56 market beta."},
+      {Ticker:"NETWEB", Company:"Netweb Technologies India Ltd.", Sector:"Tech & Defence", Cap:"Small", Price:4275.60, Qty1L:1, Wt:4.50, PE:67.5, ROE:27.3, ROIC:27.1, RevCAGR:72.5, ProfCAGR:90.4, QProf:334.8, Tot1Y:34.0, Beta:0.74, Why:"India's pure-play AI supercomputing & server leader; explosive +339% Qtr rev and +335% Qtr profit YoY."},
+      {Ticker:"COFORGE", Company:"Coforge Ltd.", Sector:"Tech & Defence", Cap:"Mid", Price:2180.00, Qty1L:2, Wt:4.59, PE:42.8, ROE:13.5, ROIC:11.5, RevCAGR:28.6, ProfCAGR:27.8, QProf:42.2, Tot1Y:25.9, Beta:0.87, Why:"Outgrowing legacy IT peers (+54% Qtr rev, +42% Qtr profit); natural USD-export currency hedge."},
+      {Ticker:"BEL", Company:"Bharat Electronics Ltd.", Sector:"Tech & Defence", Cap:"Large", Price:412.40, Qty1L:12, Wt:5.21, PE:47.1, ROE:26.8, ROIC:26.7, RevCAGR:14.3, ProfCAGR:23.6, QProf:19.8, Tot1Y:3.7, Beta:0.76, Why:"Debt-free defence electronics core anchor (23 tracked funds), steady 27% ROIC and low 25% volatility."},
+      {Ticker:"BSE", Company:"BSE Ltd.", Sector:"Capital Markets", Cap:"Large", Price:4251.00, Qty1L:1, Wt:4.47, PE:56.2, ROE:46.8, ROIC:46.8, RevCAGR:51.1, ProfCAGR:76.7, QProf:45.0, Tot1Y:59.5, Beta:1.22, Why:"Debt-free exchange duopoly; 47% ROIC, 77% profit CAGR, +7.7% 5Q fund ownership jump."},
+      {Ticker:"MCX", Company:"Multi Commodity Exchange of India", Sector:"Capital Markets", Cap:"Large", Price:3940.00, Qty1L:1, Wt:4.15, PE:55.7, ROE:64.3, ROIC:64.2, RevCAGR:36.4, ProfCAGR:42.7, QProf:130.2, Tot1Y:82.4, Beta:0.83, Why:"Commodity derivatives monopoly; highest ROIC in book (64.2%) with +130% Qtr profit surge."},
+      {Ticker:"GROWW", Company:"Billionbrains Garage Ventures Ltd.", Sector:"Capital Markets", Cap:"Large", Price:239.82, Qty1L:21, Wt:5.30, PE:56.0, ROE:28.5, ROIC:28.3, RevCAGR:83.2, ProfCAGR:66.0, QProf:53.8, Tot1Y:46.6, Beta:1.20, Why:"Asset-light retail wealth platform (0.01 D/E, 62% OPM); 83% revenue CAGR and 16 funds holding."},
+      {Ticker:"RUBICON", Company:"Rubicon Research Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:2098.70, Qty1L:2, Wt:4.42, PE:107.6, ROE:31.5, ROIC:25.4, RevCAGR:52.0, ProfCAGR:155.0, QProf:67.9, Tot1Y:210.2, Beta:0.31, Why:"High-growth US specialty pharma R&D compounder; 52% rev CAGR, +68% Qtr profit, ultra-low 0.31 beta."},
+      {Ticker:"ACUTAAS", Company:"Ami Organics Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:4540.00, Qty1L:1, Wt:4.78, PE:85.0, ROE:26.9, ROIC:26.7, RevCAGR:31.8, ProfCAGR:45.8, QProf:71.4, Tot1Y:174.8, Beta:0.64, Why:"Debt-free (0.01 D/E) pharma & battery/semicon specialty chemicals; 36.5% OPM and +71% Qtr profit."},
+      {Ticker:"AJANTPHARM", Company:"Ajanta Pharma Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:3312.80, Qty1L:2, Wt:6.97, PE:32.8, ROE:27.5, ROIC:27.3, RevCAGR:13.8, ProfCAGR:10.1, QProf:49.2, Tot1Y:22.3, Beta:0.43, Why:"Defensive GARP pharma (32.8x vs 44.5x sector), 0.03 D/E, zero fund trims, +49% Qtr profit, 0.43 beta."},
+      {Ticker:"TVSMOTOR", Company:"TVS Motor Company Ltd.", Sector:"Autos & EV", Cap:"Large", Price:4240.00, Qty1L:1, Wt:4.46, PE:52.6, ROE:39.3, ROIC:14.2, RevCAGR:23.3, ProfCAGR:38.4, QProf:46.4, Tot1Y:16.0, Beta:1.17, Why:"2W & EV scooter leader delivering 39% ROE, +46% Qtr profit YoY, and 47.3% 5Y stock CAGR."},
+      {Ticker:"MINDACORP", Company:"Minda Corporation Ltd.", Sector:"Autos & EV", Cap:"Small", Price:815.90, Qty1L:6, Wt:5.15, PE:34.9, ROE:20.7, ROIC:16.9, RevCAGR:21.3, ProfCAGR:46.8, QProf:73.8, Tot1Y:39.2, Beta:1.04, Why:"EV wiring & mechatronics beneficiary trading below auto-parts P/E (34.9x vs 39.5x); +74% Qtr profit."},
+      {Ticker:"TITAN", Company:"Titan Company Ltd.", Sector:"Consumer & Brands", Cap:"Large", Price:4776.00, Qty1L:1, Wt:5.03, PE:60.3, ROE:45.3, ROIC:38.0, RevCAGR:32.2, ProfCAGR:39.1, QProf:113.7, Tot1Y:22.6, Beta:0.98, Why:"India's flagship jewellery/lifestyle compounder; 45% ROE, 38% ROIC, +114% Qtr profit YoY."},
+      {Ticker:"KALYANKJIL", Company:"Kalyan Jewellers India Ltd.", Sector:"Consumer & Brands", Cap:"Mid", Price:717.30, Qty1L:7, Wt:5.28, PE:46.3, ROE:26.7, ROIC:20.7, RevCAGR:33.1, ProfCAGR:56.7, QProf:64.0, Tot1Y:47.7, Beta:1.22, Why:"Franchise-led pan-India retail expansion; 33% rev CAGR, 57% profit CAGR, +64% Qtr profit."},
+      {Ticker:"PGIL", Company:"Pearl Global Industries Ltd.", Sector:"Consumer & Brands", Cap:"Small", Price:1729.70, Qty1L:3, Wt:5.46, PE:44.2, ROE:24.6, ROIC:19.7, RevCAGR:27.5, ProfCAGR:74.3, QProf:74.7, Tot1Y:114.5, Beta:1.04, Why:"China+1 global apparel manufacturer; 74% profit CAGR, +75% Qtr profit, +5.9% 5Q fund accumulation."},
+      {Ticker:"IGIL", Company:"Intl. Gemmological Institute (India)", Sector:"Consumer & Brands", Cap:"Small", Price:465.05, Qty1L:11, Wt:5.38, PE:31.2, ROE:38.0, ROIC:null, RevCAGR:35.1, ProfCAGR:31.0, QProf:43.2, Tot1Y:42.9, Beta:1.12, Why:"Asset-light diamond grading monopoly (57.7% OPM, 0.09 D/E, 38% ROE) at reasonable 31.2x P/E."},
+      {Ticker:"ADANIPOWER", Company:"Adani Power Ltd.", Sector:"Power & Metals", Cap:"Large", Price:191.00, Qty1L:26, Wt:5.23, PE:20.2, ROE:26.9, ROIC:16.5, RevCAGR:15.2, ProfCAGR:248.2, QProf:141.5, Tot1Y:33.4, Beta:0.93, Why:"Low-P/E (20.2x) thermal/baseload power compounder; 27% ROE and +142% Qtr profit acceleration."},
+      {Ticker:"LLOYDSME", Company:"Lloyds Metals & Energy Ltd.", Sector:"Power & Metals", Cap:"Mid", Price:1562.80, Qty1L:3, Wt:4.93, PE:16.7, ROE:43.8, ROIC:21.9, RevCAGR:132.2, ProfCAGR:680.9, QProf:85.7, Tot1Y:13.7, Beta:1.00, Why:"Captive iron-ore & DRI expansion at 16.7x P/E, 44% ROE, 33% OPM, and +86% Qtr profit YoY."}
+    ];
+
+    const SECTORS = [
+      { name: "Consumer & Brands", n: 4, wt: 21.15, vol: 24.38 },
+      { name: "Healthcare & Chem", n: 3, wt: 16.17, vol: 10.79 },
+      { name: "Clean Energy & Grid", n: 3, wt: 14.67, vol: 18.20 },
+      { name: "Tech & Defence", n: 3, wt: 14.30, vol: 12.53 },
+      { name: "Capital Markets", n: 3, wt: 13.92, vol: 14.86 },
+      { name: "Power & Metals", n: 2, wt: 10.16, vol: 10.69 },
+      { name: "Autos & EV", n: 2, wt: 9.61, vol: 8.56 }
+    ];
+
+    let capFilter = "ALL";
+    let mult = 1;
+    let searchQ = "";
+    let sortKey = "Wt";
+    let sortAsc = false;
+
+    const fmtINR = (n) => "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function renderSectors() {
+      const el = document.getElementById("sectorBars");
+      el.innerHTML = SECTORS.map(s => `
+        <div class="weight-row">
+          <div class="weight-top">
+            <strong>${s.name} (${s.n})</strong>
+            <span>${s.wt.toFixed(2)}% weight · ${s.vol.toFixed(1)}% vol share</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(s.wt / 25 * 100).toFixed(1)}%"></div></div>
+        </div>
+      `).join("");
+    }
+
+    function renderTable() {
+      const q = searchQ.trim().toLowerCase();
+      let rows = HOLDINGS.map(h => ({
+        ...h,
+        Qty: h.Qty1L * mult,
+        Amt: +(h.Qty1L * mult * h.Price).toFixed(2)
+      })).filter(h => {
+        if (capFilter !== "ALL" && h.Cap !== capFilter) return false;
+        if (q && !(h.Ticker + " " + h.Company + " " + h.Sector + " " + h.Why).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      rows.sort((a, b) => {
+        const va = a[sortKey], vb = b[sortKey];
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
+      });
+
+      const body = document.getElementById("holdingsBody");
+      body.innerHTML = rows.map(h => `
+        <tr>
+          <td class="ticker-cell">${h.Ticker}<span class="sub-txt">${h.Company}</span></td>
+          <td>${h.Sector}</td>
+          <td><span class="badge ${h.Cap}">${h.Cap}</span></td>
+          <td class="num">${fmtINR(h.Price)}</td>
+          <td class="num">${h.Qty}</td>
+          <td class="num">${fmtINR(h.Amt)}</td>
+          <td class="num">${h.Wt.toFixed(2)}%</td>
+          <td class="num">${h.PE.toFixed(1)}x</td>
+          <td class="num">${h.ROE.toFixed(1)}%</td>
+          <td class="num">${h.ROIC != null ? h.ROIC.toFixed(1) + "%" : "—"}</td>
+          <td class="num">${h.RevCAGR.toFixed(1)}%</td>
+          <td class="num">${h.ProfCAGR.toFixed(1)}%</td>
+          <td class="num pos-txt">+${h.QProf.toFixed(1)}%</td>
+          <td class="num ${h.Tot1Y >= 0 ? "pos-txt" : "neg-txt"}">${h.Tot1Y >= 0 ? "+" : ""}${h.Tot1Y.toFixed(1)}%</td>
+          <td class="num">${h.Beta.toFixed(2)}</td>
+          <td class="why-cell">${h.Why}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll("#capFilter .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#capFilter .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        capFilter = btn.dataset.cap;
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll("#budgetToggle .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#budgetToggle .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mult = Number(btn.dataset.mult);
+        renderTable();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQ = e.target.value;
+      renderTable();
+    });
+
+    document.querySelectorAll("#holdingsTable th[data-key]").forEach(th => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.key;
+        if (sortKey === k) sortAsc = !sortAsc;
+        else { sortKey = k; sortAsc = k === "Ticker" || k === "Sector"; }
+        renderTable();
+      });
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("dc_theme", "light");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("dc_theme", "dark");
+      }
+    });
+
+    renderSectors();
+    renderTable();
+  </script>
+</body>
+</html>
