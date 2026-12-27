@@ -466,8 +466,9 @@
     th:last-child, td:last-child { padding-right: 16px; }
     th:hover { color: var(--ink); }
     td { padding: 12px 10px; border-bottom: 1px solid var(--hairline); vertical-align: middle; white-space: nowrap; }
+    tbody tr { transition: background 0.14s ease; cursor: pointer; }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #f8f9fb; }
+    tbody tr:hover { background: #f3f6fb; }
     th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
     tfoot td {
@@ -543,6 +544,7 @@
       border-radius: 18px;
       padding: 18px 20px;
       box-shadow: var(--shadow-sm);
+      cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
 
@@ -682,6 +684,90 @@
       color: var(--ink);
     }
     .m-btn.primary { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+    /* Stock Detail Modal */
+    .detail-modal {
+      background: #ffffff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 520px;
+      padding: 26px 28px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--hairline);
+    }
+
+    .dm-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .dm-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--canvas);
+      color: var(--ink-2);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .dm-close:hover { background: #e5e5ea; color: var(--ink); }
+
+    .dm-price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .dm-price { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+    .dm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .dm-stat {
+      background: var(--canvas);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .dm-lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .dm-val { font-size: 16px; font-weight: 700; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+    .dm-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .ext-btn {
+      flex: 1;
+      min-width: 170px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: opacity 0.15s ease;
+    }
+
+    .ext-btn.primary { background: var(--ink); color: #ffffff; }
+    .ext-btn.secondary { background: var(--canvas); color: var(--ink); border: 1px solid var(--hairline-strong); }
+    .ext-btn:hover { opacity: 0.88; }
 
     @media (max-width: 860px) {
       .bento { grid-template-columns: 1fr; }
@@ -846,6 +932,11 @@
     <span>Investing with Danny · Nifty 500 Intelligent Research</span>
     <span>Educational &amp; informational use only · Not investment advice</span>
   </footer>
+
+  <!-- Stock Detail Modal -->
+  <div class="backdrop" id="detailBackdrop" aria-hidden="true">
+    <div class="detail-modal" role="dialog" aria-labelledby="dmTitle" id="detailContent"></div>
+  </div>
 
   <!-- Stealth Passphrase Modal -->
   <div class="backdrop" id="modalBackdrop" aria-hidden="true">
@@ -1121,7 +1212,7 @@
         const r1Sign = r.return1yPct > 0 ? "+" : "";
         const r1Cls = r.return1yPct > 0 ? "chip-up" : r.return1yPct < 0 ? "chip-dn" : "chip-cap";
         return `
-        <tr>
+        <tr data-sym="${r.symbol}">
           <td style="color:var(--muted);font-weight:500">${r.rank}</td>
           <td>
             <div class="stock-cell">
@@ -1179,7 +1270,7 @@
         const span = r.high52 - r.low52;
         const pos = span > 0 ? Math.max(2, Math.min(98, ((r.ltp - r.low52) / span) * 100)) : 50;
         return `
-        <div class="stock-card">
+        <div class="stock-card" data-sym="${r.symbol}">
           <div class="sc-top">
             <div class="stock-cell">
               <div class="avatar">${r.abbr}</div>
@@ -1216,7 +1307,96 @@
           </div>
         </div>`;
       }).join("");
+
+      document.querySelectorAll("#tbody tr[data-sym], #cardsView .stock-card[data-sym]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = all.find((x) => x.symbol === el.dataset.sym);
+          if (item) openStockModal(item);
+        });
+      });
     }
+
+    const GF_PORTFOLIO_URL = "https://www.google.com/finance/portfolio/1053827a-e247-4a36-b60f-8fe43cd8df97";
+    const detailBackdrop = document.getElementById("detailBackdrop");
+
+    function closeStockModal() {
+      detailBackdrop.classList.remove("open");
+      detailBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function openStockModal(r) {
+      const cSign = r.changePct > 0 ? "+" : "";
+      const cCls = r.changePct > 0 ? "chip-up" : r.changePct < 0 ? "chip-dn" : "chip-cap";
+      const r1Sign = r.return1yPct > 0 ? "+" : "";
+      const r1Color = r.return1yPct > 0 ? "var(--green)" : r.return1yPct < 0 ? "var(--red)" : "var(--ink)";
+      const span = r.high52 - r.low52;
+      const pos = span > 0 ? Math.max(2, Math.min(98, ((r.ltp - r.low52) / span) * 100)) : 50;
+      const gfStockUrl = `https://www.google.com/finance/quote/${encodeURIComponent(r.symbol)}:NSE`;
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="dm-head">
+          <div class="stock-cell">
+            <div class="avatar" style="width:42px;height:42px;font-size:13px">${r.abbr}</div>
+            <div>
+              <h3 id="dmTitle" style="font-size:20px;font-weight:700;letter-spacing:-0.02em">${r.name}</h3>
+              <span class="comp-name">NSE: ${r.symbol} · ${r.sector} · ${r.cap}</span>
+            </div>
+          </div>
+          <button class="dm-close" id="dmCloseBtn" aria-label="Close">&times;</button>
+        </div>
+        <div class="dm-price-row">
+          <div class="dm-price">₹${r.ltp.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+          <span class="chip ${cCls}">1D ${cSign}${r.change.toFixed(2)} (${cSign}${r.changePct.toFixed(2)}%)</span>
+          ${r.source ? `<span class="chip chip-prv">${r.source}</span>` : ""}
+        </div>
+        <div class="range-wrap">
+          <div class="range-labels">
+            <span>52W Low ₹${r.low52.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+            <span>52W High ₹${r.high52.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+          </div>
+          <div class="range-track">
+            <div class="range-fill" style="width:${pos}%"></div>
+            <div class="range-dot" style="left:${pos}%"></div>
+          </div>
+        </div>
+        <div class="dm-grid">
+          <div class="dm-stat">
+            <div class="dm-lbl">365-Day (1Y) Return</div>
+            <div class="dm-val" style="color:${r1Color}">${r1Sign}${r.return1yPct.toFixed(2)}%</div>
+          </div>
+          <div class="dm-stat">
+            <div class="dm-lbl">1Y Ago Price</div>
+            <div class="dm-val">₹${r.price1yAgo.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+          </div>
+          <div class="dm-stat">
+            <div class="dm-lbl">P/E Ratio</div>
+            <div class="dm-val">${r.pe.toFixed(1)}x</div>
+          </div>
+          <div class="dm-stat">
+            <div class="dm-lbl">Previous Close</div>
+            <div class="dm-val">₹${(r.ltp - r.change).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div>
+          </div>
+          <div class="dm-stat">
+            <div class="dm-lbl">Portfolio Allocation</div>
+            <div class="dm-val">${fmtINR(r.amount)} (${r.qty} sh)</div>
+          </div>
+          <div class="dm-stat">
+            <div class="dm-lbl">Portfolio Weight</div>
+            <div class="dm-val">${r.weight.toFixed(2)}% · #${r.rank}</div>
+          </div>
+        </div>
+        <div class="dm-links">
+          <a class="ext-btn primary" href="${gfStockUrl}" target="_blank" rel="noopener">Open ${r.symbol} on Google Finance ↗</a>
+          <a class="ext-btn secondary" href="${GF_PORTFOLIO_URL}" target="_blank" rel="noopener">Google Finance Portfolio ↗</a>
+        </div>
+      `;
+      document.getElementById("dmCloseBtn").addEventListener("click", closeStockModal);
+      detailBackdrop.classList.add("open");
+      detailBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    detailBackdrop.addEventListener("click", (e) => { if (e.target === detailBackdrop) closeStockModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeStockModal(); closeModal(); } });
 
     // Budget controls
     const budgetInput = document.getElementById("budget");
