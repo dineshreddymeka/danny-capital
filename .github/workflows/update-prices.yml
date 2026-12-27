@@ -1,0 +1,31 @@
+﻿name: Update Live NSE Prices
+
+on:
+  schedule:
+    - cron: "*/15 3-10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest NSE quotes
+        run: python3 scripts/fetch_prices.py
+
+      - name: Commit updated prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet prices.json; then
+            echo "No price changes."
+          else
+            git add prices.json
+            git commit -m "chore: update NSE prices"
+            git push
+          fi

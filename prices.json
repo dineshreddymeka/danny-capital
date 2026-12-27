@@ -1,0 +1,172 @@
+{
+  "updatedAt": "2026-12-27T03:27:43Z",
+  "currency": "INR",
+  "exchange": "NSE",
+  "quotes": {
+    "HDFCBANK": {
+      "ltp": 859.8,
+      "prevClose": 865.0,
+      "change": -5.2,
+      "changePct": -0.6,
+      "high52": 1006.4,
+      "low52": 669.2,
+      "dayHigh": 865.0,
+      "dayLow": 854.0,
+      "marketTime": 1798106887
+    },
+    "ICICIBANK": {
+      "ltp": 1630.0,
+      "prevClose": 1632.1,
+      "change": -2.1,
+      "changePct": -0.13,
+      "high52": 1685.1,
+      "low52": 1187.6,
+      "dayHigh": 1639.3,
+      "dayLow": 1622.5,
+      "marketTime": 1798106887
+    },
+    "POWERGRID": {
+      "ltp": 267.8,
+      "prevClose": 268.2,
+      "change": -0.4,
+      "changePct": -0.15,
+      "high52": 324.95,
+      "low52": 242.3,
+      "dayHigh": 271.0,
+      "dayLow": 265.8,
+      "marketTime": 1798106887
+    },
+    "ITC": {
+      "ltp": 296.5,
+      "prevClose": 303.9,
+      "change": -7.4,
+      "changePct": -2.44,
+      "high52": 404.8,
+      "low52": 252.8,
+      "dayHigh": 304.3,
+      "dayLow": 295.45,
+      "marketTime": 1798106887
+    },
+    "HCLTECH": {
+      "ltp": 1394.0,
+      "prevClose": 1425.0,
+      "change": -31.0,
+      "changePct": -2.18,
+      "high52": 1780.1,
+      "low52": 1030.0,
+      "dayHigh": 1430.6,
+      "dayLow": 1385.8,
+      "marketTime": 1798106887
+    },
+    "KOTAKBANK": {
+      "ltp": 510.0,
+      "prevClose": 510.6,
+      "change": -0.6,
+      "changePct": -0.12,
+      "high52": 537.05,
+      "low52": 345.5,
+      "dayHigh": 515.7,
+      "dayLow": 507.2,
+      "marketTime": 1798106887
+    },
+    "BAJAJHLDNG": {
+      "ltp": 11375.0,
+      "prevClose": 11548.0,
+      "change": -173.0,
+      "changePct": -1.5,
+      "high52": 12899.0,
+      "low52": 8588.0,
+      "dayHigh": 11612.0,
+      "dayLow": 11257.0,
+      "marketTime": 1798106393
+    },
+    "M&M": {
+      "ltp": 3442.0,
+      "prevClose": 3504.6,
+      "change": -62.6,
+      "changePct": -1.79,
+      "high52": 3839.9,
+      "low52": 2744.3,
+      "dayHigh": 3510.3,
+      "dayLow": 3434.0,
+      "marketTime": 1798106887
+    },
+    "COALINDIA": {
+      "ltp": 383.0,
+      "prevClose": 382.4,
+      "change": 0.6,
+      "changePct": 0.16,
+      "high52": 491.25,
+      "low52": 380.05,
+      "dayHigh": 384.1,
+      "dayLow": 380.95,
+      "marketTime": 1798106887
+    },
+    "INFY": {
+      "ltp": 1083.5,
+      "prevClose": 1106.0,
+      "change": -22.5,
+      "changePct": -2.03,
+      "high52": 1728.0,
+      "low52": 980.4,
+      "dayHigh": 1109.5,
+      "dayLow": 1079.0,
+      "marketTime": 1798106887
+    },
+    "AXISBANK": {
+      "ltp": 1393.3,
+      "prevClose": 1401.1,
+      "change": -7.8,
+      "changePct": -0.56,
+      "high52": 1481.0,
+      "low52": 1150.3,
+      "dayHigh": 1403.8,
+      "dayLow": 1389.5,
+      "marketTime": 1798106887
+    },
+    "BHARTIARTL": {
+      "ltp": 1940.0,
+      "prevClose": 1990.0,
+      "change": -50.0,
+      "changePct": -2.51,
+      "high52": 2172.9,
+      "low52": 1726.3,
+      "dayHigh": 1985.0,
+      "dayLow": 1930.6,
+      "marketTime": 1798106887
+    },
+    "SBILIFE": {
+      "ltp": 1739.5,
+      "prevClose": 1743.9,
+      "change": -4.4,
+      "changePct": -0.25,
+      "high52": 2132.0,
+      "low52": 1607.7,
+      "dayHigh": 1754.4,
+      "dayLow": 1729.0,
+      "marketTime": 1798106887
+    },
+    "SBIN": {
+      "ltp": 1092.0,
+      "prevClose": 1091.8,
+      "change": 0.2,
+      "changePct": 0.02,
+      "high52": 1234.7,
+      "low52": 933.9,
+      "dayHigh": 1096.0,
+      "dayLow": 1085.3,
+      "marketTime": 1798106887
+    },
+    "CIPLA": {
+      "ltp": 1536.6,
+      "prevClose": 1564.5,
+      "change": -27.9,
+      "changePct": -1.78,
+      "high52": 1594.9,
+      "low52": 1165.7,
+      "dayHigh": 1558.8,
+      "dayLow": 1529.3,
+      "marketTime": 1798106887
+    }
+  }
+}
