@@ -38,7 +38,27 @@
       -moz-osx-font-smoothing: grayscale;
       line-height: 1.4;
       padding-bottom: 56px;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* Ultra-subtle SpaceX rocket & orbital telemetry background */
+    .space-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .space-bg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    main, footer { position: relative; z-index: 1; }
+    .table-card { background: transparent !important; }
+    .hm-panel { background: rgba(12, 12, 14, 0.86) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .panel, .rr-panel { background: rgba(12, 12, 14, 0.88) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 
     /* Single sleek sticky top bar (brand + compact ticker + market status) */
     .topbar {
@@ -707,6 +727,91 @@
   </style>
 </head>
 <body>
+  <!-- Subtle SpaceX rocket & orbital trajectory backdrop -->
+  <div class="space-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sbGlow" cx="78%" cy="46%" r="42%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.065"/>
+          <stop offset="55%" stop-color="#64d2ff" stop-opacity="0.02"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="sbPlume" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+          <stop offset="35%" stop-color="#64d2ff" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="sbHull" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+          <stop offset="48%" stop-color="#ffffff" stop-opacity="0.05"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.16"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Atmospheric halo behind rocket -->
+      <rect width="1440" height="900" fill="url(#sbGlow)"/>
+
+      <!-- Subtle starfield dust -->
+      <g fill="#ffffff">
+        <circle cx="96" cy="112" r="1" opacity="0.28"/>
+        <circle cx="242" cy="68" r="0.8" opacity="0.18"/>
+        <circle cx="388" cy="196" r="1.1" opacity="0.22"/>
+        <circle cx="512" cy="92" r="0.7" opacity="0.16"/>
+        <circle cx="678" cy="144" r="1" opacity="0.2"/>
+        <circle cx="842" cy="76" r="0.9" opacity="0.24"/>
+        <circle cx="964" cy="212" r="1.2" opacity="0.18"/>
+        <circle cx="1094" cy="108" r="0.8" opacity="0.26"/>
+        <circle cx="1296" cy="84" r="1.1" opacity="0.22"/>
+        <circle cx="1378" cy="264" r="0.9" opacity="0.2"/>
+        <circle cx="154" cy="396" r="0.8" opacity="0.16"/>
+        <circle cx="446" cy="524" r="1" opacity="0.14"/>
+        <circle cx="912" cy="608" r="0.8" opacity="0.18"/>
+        <circle cx="1348" cy="586" r="1" opacity="0.2"/>
+        <circle cx="188" cy="764" r="1.1" opacity="0.16"/>
+        <circle cx="764" cy="788" r="0.9" opacity="0.14"/>
+        <circle cx="1224" cy="742" r="0.8" opacity="0.18"/>
+      </g>
+
+      <!-- Orbital horizon curve -->
+      <path d="M-40 840 Q720 610 1520 790" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+      <path d="M-40 872 Q720 645 1520 822" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+
+      <!-- Launch trajectory arc -->
+      <path d="M60 880 Q540 520 1122 254" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 7"/>
+      <circle cx="1122" cy="254" r="110" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+      <circle cx="1122" cy="254" r="185" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1" stroke-dasharray="3 6"/>
+
+      <!-- Sleek Starship / Launch Vehicle technical silhouette (tilted 24 deg toward orbit) -->
+      <g transform="translate(1165, 420) rotate(22)">
+        <!-- Exhaust thrust plume -->
+        <path d="M-16 146 L0 330 L16 146 Z" fill="url(#sbPlume)"/>
+        <path d="M-6 146 L0 245 L6 146 Z" fill="#ffffff" fill-opacity="0.18"/>
+
+        <!-- Upper forward flaps -->
+        <path d="M-24 -128 L-52 -88 L-24 -82 Z" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.2"/>
+        <path d="M24 -128 L52 -88 L24 -82 Z" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.2"/>
+
+        <!-- Lower aft aero fins -->
+        <path d="M-26 68 L-68 128 L-26 140 Z" fill="url(#sbHull)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+        <path d="M26 68 L68 128 L26 140 Z" fill="url(#sbHull)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2"/>
+
+        <!-- Main fuselage + ogive nosecone -->
+        <path d="M0 -212 C18 -175 26 -136 26 -96 L26 142 L-26 142 L-26 -96 C-26 -136 -18 -175 0 -212 Z" fill="url(#sbHull)" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.4"/>
+
+        <!-- Center vertical spine & stage rings (blueprint telemetry) -->
+        <line x1="0" y1="-212" x2="0" y2="142" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+        <line x1="-26" y1="-84" x2="26" y2="-84" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+        <line x1="-26" y1="-4" x2="26" y2="-4" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+        <line x1="-26" y1="68" x2="26" y2="68" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+        <line x1="-26" y1="126" x2="26" y2="126" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+
+        <!-- Engine skirt bells -->
+        <path d="M-18 142 L-22 154 L-10 154 L-14 142 Z" fill="#ffffff" fill-opacity="0.16"/>
+        <path d="M-6 142 L-9 156 L9 156 L6 142 Z" fill="#ffffff" fill-opacity="0.22"/>
+        <path d="M14 142 L10 154 L22 154 L18 142 Z" fill="#ffffff" fill-opacity="0.16"/>
+      </g>
+    </svg>
+  </div>
   <!-- Single sleek top bar -->
   <header class="topbar">
     <div class="topbar-inner">
