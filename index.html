@@ -40,25 +40,23 @@
       padding-bottom: 72px;
     }
 
-    /* Floating Apple glass nav */
+    /* Flush Apple sticky nav */
     .nav-wrap {
       position: sticky;
-      top: 14px;
+      top: 0;
       z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
       padding: 0 20px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     nav {
       max-width: 1120px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.80);
-      backdrop-filter: saturate(180%) blur(24px);
-      -webkit-backdrop-filter: saturate(180%) blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(0, 0, 0, 0.04);
-      border-radius: 999px;
-      padding: 10px 20px;
+      padding: 12px 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -518,9 +516,10 @@
     .chip-dn  { background: var(--red-soft); color: var(--red); }
     .chip-prv { background: var(--accent-soft); color: var(--accent); }
 
-    .wt-wrap { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
-    .wt-track { width: 48px; height: 5px; background: var(--canvas); border-radius: 999px; overflow: hidden; }
-    .wt-fill { height: 100%; background: var(--ink); border-radius: 999px; }
+    .wt-wrap { display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .wt-track { display: inline-block; width: 44px; height: 5px; background: #e5e5ea; border-radius: 999px; overflow: hidden; flex-shrink: 0; }
+    .wt-fill { display: block; height: 100%; background: var(--ink); border-radius: 999px; }
+    .wt-pct { display: inline-block; min-width: 54px; text-align: right; font-weight: 500; }
 
     .private-col { display: none; }
     body.owner-unlocked .private-col { display: table-cell; }
@@ -1275,8 +1274,8 @@
           <td class="num" style="font-weight:600">${r.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
           <td class="num">
             <span class="wt-wrap">
-              <span>${r.weight.toFixed(2)}%</span>
               <span class="wt-track"><span class="wt-fill" style="width:${Math.min(100, r.weight * 7)}%"></span></span>
+              <span class="wt-pct">${r.weight.toFixed(2)}%</span>
             </span>
           </td>
         </tr>`;
