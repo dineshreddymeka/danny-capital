@@ -183,8 +183,119 @@
       font-variant-numeric: tabular-nums; outline: none;
     }
 
-    /* Full-width edge-to-edge Chart Container */
+    /* Full-width edge-to-edge Chart Container + Collapsible Heatmap Split */
     .chart-section { margin-bottom: 18px; }
+    .chart-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(300px, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    .chart-split.hm-collapsed { grid-template-columns: minmax(0, 1fr); }
+    .chart-split.hm-collapsed .hm-panel { display: none; }
+    .chart-main { min-width: 0; display: flex; flex-direction: column; }
+    .chart-toolbar-right { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hm-toggle-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--line-strong); border-radius: 8px; background: #fff;
+      padding: 5px 10px; font-family: inherit; font-size: 12.5px; font-weight: 600;
+      color: var(--ink); cursor: pointer; transition: background 0.14s, color 0.14s, border-color 0.14s;
+      white-space: nowrap;
+    }
+    .hm-toggle-btn:hover { background: var(--subtle); }
+    .hm-toggle-btn.active { color: var(--blue); border-color: rgba(26, 115, 232, 0.35); background: var(--blue-soft); }
+    .hm-panel {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 10px 10px;
+    }
+    .hm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .hm-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hm-head-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .hm-mode-seg {
+      display: inline-flex; align-items: center; background: var(--subtle);
+      border-radius: 7px; padding: 2px; gap: 1px;
+    }
+    .hm-mode-btn {
+      border: none; background: transparent; font-family: inherit; font-size: 11px; font-weight: 600;
+      color: var(--muted); padding: 3px 7px; border-radius: 5px; cursor: pointer;
+    }
+    .hm-mode-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .hm-close-btn {
+      width: 24px; height: 24px; border: none; border-radius: 6px; background: transparent;
+      color: var(--muted); font-size: 13px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+    }
+    .hm-close-btn:hover { background: var(--subtle); color: var(--ink); }
+    .hm-canvas {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 222px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .hm-tile {
+      position: absolute;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .hm-tile-inner {
+      position: absolute;
+      inset: 2.5px;
+      border-radius: 9px;
+      padding: 7px 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+    .hm-tile:hover .hm-tile-inner { filter: brightness(0.955); }
+    .hm-tile:focus-visible .hm-tile-inner { outline: 2px solid var(--blue); outline-offset: -2px; }
+    .hm-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; width: 100%; }
+    .hm-sym { font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hm-name { font-size: 10px; opacity: 0.78; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+    .hm-pct {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+      margin-top: 3px; white-space: nowrap;
+    }
+    .hm-arrow {
+      width: 12px; height: 12px; border-radius: 50%; display: inline-grid; place-items: center;
+      font-size: 8px; font-weight: 700; color: #fff; flex-shrink: 0; line-height: 1;
+    }
+    .hm-badge {
+      width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,0.88);
+      display: grid; place-items: center; font-size: 8.5px; font-weight: 700; color: var(--ink);
+      flex-shrink: 0; letter-spacing: -0.02em;
+    }
+    .hm-tooltip {
+      position: absolute; pointer-events: none; z-index: 12; display: none;
+      background: #fff; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 9px; padding: 7px 10px; font-size: 11.5px; line-height: 1.35;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12); white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .hm-tooltip strong { display: block; font-size: 12px; color: var(--ink); }
+    .hm-tooltip .hm-tt-meta { color: var(--muted); font-size: 10.5px; }
+    @media (max-width: 920px) {
+      .chart-split { grid-template-columns: minmax(0, 1fr); }
+      .hm-canvas { min-height: 240px; }
+    }
     .chart-toolbar {
       display: flex;
       justify-content: space-between;
@@ -571,41 +682,71 @@
     </section>
 
     <section class="chart-section">
-      <div class="chart-toolbar">
-        <div class="tf-row" id="heroTfGroup">
-          <button class="tf-btn" data-range="1d">1D</button>
-          <button class="tf-btn" data-range="5d">5D</button>
-          <button class="tf-btn" data-range="1mo">1M</button>
-          <button class="tf-btn" data-range="6mo">6M</button>
-          <button class="tf-btn" data-range="ytd">YTD</button>
-          <button class="tf-btn active" data-range="1y">1Y</button>
-          <button class="tf-btn" data-range="5y">5Y</button>
-        </div>
-        <label class="cmp-select-inline">
-          Compare
-          <select id="chartCompareSelect">
-            <option value="">None</option>
-            <option value="NIFTY50">Nifty 50</option>
-            <option value="NIFTY500">Nifty 500</option>
-            <option value="NIFTYBANK">Nifty Bank</option>
-            <option value="SENSEX">Sensex</option>
-          </select>
-        </label>
-      </div>
+      <div class="chart-split" id="chartSplit">
+        <div class="chart-main">
+          <div class="chart-toolbar">
+            <div class="tf-row" id="heroTfGroup">
+              <button class="tf-btn" data-range="1d">1D</button>
+              <button class="tf-btn" data-range="5d">5D</button>
+              <button class="tf-btn" data-range="1mo">1M</button>
+              <button class="tf-btn" data-range="6mo">6M</button>
+              <button class="tf-btn" data-range="ytd">YTD</button>
+              <button class="tf-btn active" data-range="1y">1Y</button>
+              <button class="tf-btn" data-range="5y">5Y</button>
+            </div>
+            <div class="chart-toolbar-right">
+              <label class="cmp-select-inline">
+                Compare
+                <select id="chartCompareSelect">
+                  <option value="">None</option>
+                  <option value="NIFTY50">Nifty 50</option>
+                  <option value="NIFTY500">Nifty 500</option>
+                  <option value="NIFTYBANK">Nifty Bank</option>
+                  <option value="SENSEX">Sensex</option>
+                </select>
+              </label>
+              <button class="hm-toggle-btn active" id="hmToggleBtn" type="button" aria-expanded="true" aria-controls="hmPanel" title="Show or hide portfolio heatmap">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <rect x="1" y="1" width="7.2" height="7" rx="1.6" fill="currentColor" opacity="0.88"/>
+                  <rect x="9.4" y="1" width="3.6" height="7" rx="1.2" fill="currentColor" opacity="0.5"/>
+                  <rect x="1" y="9.2" width="12" height="3.8" rx="1.4" fill="currentColor" opacity="0.32"/>
+                </svg>
+                Heatmap
+              </button>
+            </div>
+          </div>
 
-      <div class="chart-box" id="heroChartBox">
-        <svg id="heroChartSvg"></svg>
-        <div class="chart-tooltip" id="heroTooltip"></div>
-      </div>
+          <div class="chart-box" id="heroChartBox">
+            <svg id="heroChartSvg"></svg>
+            <div class="chart-tooltip" id="heroTooltip"></div>
+          </div>
 
-      <div class="chart-footer-bar">
-        <div class="chart-legend-note" id="heroChartLegend"></div>
-        <div class="kpi-strip">
-          <div class="kpi-inline"><span>1Y Return</span><strong id="kpi-1y">—</strong></div>
-          <div class="kpi-inline"><span>Market Cap</span><strong>Large Cap</strong></div>
-          <div class="kpi-inline"><span>Weighted P/E</span><strong id="kpi-pe">20.1x</strong></div>
-          <div class="kpi-inline"><span>Earnings P/E</span><strong id="kpi-hpe">16.6x</strong></div>
+          <div class="chart-footer-bar">
+            <div class="chart-legend-note" id="heroChartLegend"></div>
+            <div class="kpi-strip">
+              <div class="kpi-inline"><span>1Y Return</span><strong id="kpi-1y">—</strong></div>
+              <div class="kpi-inline"><span>Market Cap</span><strong>Large Cap</strong></div>
+              <div class="kpi-inline"><span>Weighted P/E</span><strong id="kpi-pe">20.1x</strong></div>
+              <div class="kpi-inline"><span>Earnings P/E</span><strong id="kpi-hpe">16.6x</strong></div>
+            </div>
+          </div>
         </div>
+
+        <aside class="hm-panel" id="hmPanel" aria-label="Portfolio weight and performance heatmap">
+          <div class="hm-header">
+            <span class="hm-sub">Size: weight · Color: perf</span>
+            <div class="hm-head-right">
+              <div class="hm-mode-seg" role="group" aria-label="Heatmap period">
+                <button class="hm-mode-btn active" type="button" data-hmmode="1d">1D</button>
+                <button class="hm-mode-btn" type="button" data-hmmode="1y">1Y</button>
+              </div>
+              <button class="hm-close-btn" id="hmCloseBtn" type="button" title="Collapse heatmap" aria-label="Collapse heatmap">✕</button>
+            </div>
+          </div>
+          <div class="hm-canvas" id="hmCanvas">
+            <div class="hm-tooltip" id="hmTooltip"></div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -1210,10 +1351,147 @@
       document.getElementById("kpi-pe").textContent = avgPE.toFixed(1) + "x";
       document.getElementById("kpi-hpe").textContent = harmPE.toFixed(1) + "x";
 
+      applyHeatmapVisibility();
       renderHeroChart();
+      renderHeatmap(all);
       renderHoldings(all);
       renderInsights(all, total);
       renderCompare(all, dayPct, ret1yTotal);
+    }
+
+    const HM_OPEN_KEY = "dc_hm_open";
+    let hmOpen = (() => { try { return localStorage.getItem(HM_OPEN_KEY) !== "0"; } catch { return true; } })();
+    let hmMode = "1d";
+    let lastHmRows = [];
+
+    function hmColor(val, mode) {
+      const m1 = mode === "1y" ? 5 : 0.65;
+      const m2 = mode === "1y" ? 15 : 1.5;
+      if (val > 0.005) {
+        if (val >= m2) return { bg: "#b7dfbe", fg: "#0a4f23", arrowBg: "#137333", dir: "↑" };
+        if (val >= m1) return { bg: "#ceead6", fg: "#0d652d", arrowBg: "#137333", dir: "↑" };
+        return { bg: "#e6f4ea", fg: "#137333", arrowBg: "#1e8e3e", dir: "↑" };
+      }
+      if (val < -0.005) {
+        const a = Math.abs(val);
+        if (a >= m2) return { bg: "#f2b8b5", fg: "#601410", arrowBg: "#b3261e", dir: "↓" };
+        if (a >= m1) return { bg: "#f6cbc7", fg: "#7a1712", arrowBg: "#c5221f", dir: "↓" };
+        return { bg: "#fce8e6", fg: "#8c1d18", arrowBg: "#d93025", dir: "↓" };
+      }
+      return { bg: "#f1f3f4", fg: "#3c4043", arrowBg: "#80868b", dir: "–" };
+    }
+
+    function squarifyTreemap(items, x, y, w, h) {
+      const out = [];
+      const list = items.filter((d) => d.val > 0).sort((a, b) => b.val - a.val);
+      const total = list.reduce((a, d) => a + d.val, 0);
+      if (!total || w <= 0 || h <= 0) return out;
+      const scaled = list.map((d) => ({ ...d, area: (d.val / total) * w * h }));
+
+      function worstRatio(row, side) {
+        if (!row.length || side <= 0) return Infinity;
+        const s = row.reduce((a, d) => a + d.area, 0);
+        const mx = Math.max(...row.map((d) => d.area));
+        const mn = Math.min(...row.map((d) => d.area));
+        const s2 = side * side;
+        return Math.max((s2 * mx) / (s * s), (s * s) / (s2 * mn));
+      }
+
+      let rem = scaled.slice();
+      let rx = x, ry = y, rw = w, rh = h;
+      while (rem.length) {
+        const horiz = rw >= rh;
+        const side = horiz ? rh : rw;
+        const row = [rem.shift()];
+        while (rem.length) {
+          const next = row.concat([rem[0]]);
+          if (worstRatio(next, side) <= worstRatio(row, side)) { row.push(rem.shift()); }
+          else break;
+        }
+        const rowArea = row.reduce((a, d) => a + d.area, 0);
+        const strip = side > 0 ? rowArea / side : 0;
+        let offset = 0;
+        for (const item of row) {
+          const span = strip > 0 ? item.area / strip : 0;
+          if (horiz) { out.push({ ...item, x: rx, y: ry + offset, w: strip, h: span }); }
+          else { out.push({ ...item, x: rx + offset, y: ry, w: span, h: strip }); }
+          offset += span;
+        }
+        if (horiz) { rx += strip; rw = Math.max(0, rw - strip); }
+        else { ry += strip; rh = Math.max(0, rh - strip); }
+      }
+      return out;
+    }
+
+    function applyHeatmapVisibility() {
+      const split = document.getElementById("chartSplit");
+      const btn = document.getElementById("hmToggleBtn");
+      split.classList.toggle("hm-collapsed", !hmOpen);
+      btn.classList.toggle("active", hmOpen);
+      btn.setAttribute("aria-expanded", String(hmOpen));
+      try { localStorage.setItem(HM_OPEN_KEY, hmOpen ? "1" : "0"); } catch {}
+    }
+
+    function renderHeatmap(rows) {
+      if (rows) lastHmRows = rows;
+      applyHeatmapVisibility();
+      if (!hmOpen) return;
+      const canvas = document.getElementById("hmCanvas");
+      const tip = document.getElementById("hmTooltip");
+      if (!canvas || !tip) return;
+
+      const W = Math.max(120, canvas.clientWidth || 420);
+      const H = Math.max(180, canvas.clientHeight || 222);
+      const src = (lastHmRows || []).filter((r) => r.amount > 0);
+      const rects = squarifyTreemap(src.map((r) => ({ row: r, val: r.amount })), 0, 0, W, H);
+
+      canvas.querySelectorAll(".hm-tile").forEach((n) => n.remove());
+      for (const rect of rects) {
+        const r = rect.row;
+        const perf = hmMode === "1y" ? r.return1yPct : r.changePct;
+        const col = hmColor(perf, hmMode);
+        const sign = perf > 0 ? "+" : "";
+        const perfText = `${sign}${perf.toFixed(2)}%`;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hm-tile";
+        btn.style.left = `${(rect.x / W) * 100}%`;
+        btn.style.top = `${(rect.y / H) * 100}%`;
+        btn.style.width = `${(rect.w / W) * 100}%`;
+        btn.style.height = `${(rect.h / H) * 100}%`;
+        btn.setAttribute("aria-label", `${r.name} ${r.weight.toFixed(1)}% weight, ${perfText}`);
+
+        let body = "";
+        if (rect.w >= 112 && rect.h >= 68) {
+          body = `<div class="hm-top"><div style="min-width:0"><div class="hm-sym">${r.symbol}</div><div class="hm-name">${r.name}</div></div><span class="hm-badge">${r.abbr}</span></div><div class="hm-pct">${perfText}<span class="hm-arrow" style="background:${col.arrowBg}">${col.dir}</span></div>`;
+        } else if (rect.w >= 68 && rect.h >= 44) {
+          body = `<div class="hm-sym">${r.symbol}</div><div class="hm-pct">${perfText}<span class="hm-arrow" style="background:${col.arrowBg}">${col.dir}</span></div>`;
+        } else if (rect.w >= 44 && rect.h >= 24) {
+          body = `<div class="hm-sym" style="font-size:10px">${r.symbol}</div>`;
+        }
+        btn.innerHTML = `<div class="hm-tile-inner" style="background:${col.bg};color:${col.fg}">${body}</div>`;
+
+        btn.addEventListener("mouseenter", () => {
+          tip.innerHTML = `<strong>${r.name}</strong><div style="color:${col.fg};font-weight:600">${perfText} (${hmMode.toUpperCase()})</div><div class="hm-tt-meta">${r.weight.toFixed(2)}% weight · ${fmtINR(r.amount, 0)}</div>`;
+          tip.style.display = "block";
+        });
+        btn.addEventListener("mousemove", (e) => {
+          const b = canvas.getBoundingClientRect();
+          const tw = tip.offsetWidth || 130;
+          const th = tip.offsetHeight || 52;
+          let lx = e.clientX - b.left + 12;
+          let ty = e.clientY - b.top - th - 8;
+          if (lx + tw > b.width - 4) lx = e.clientX - b.left - tw - 12;
+          if (lx < 4) lx = 4;
+          if (ty < 4) ty = e.clientY - b.top + 14;
+          tip.style.left = `${lx}px`;
+          tip.style.top = `${ty}px`;
+        });
+        btn.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        btn.addEventListener("click", () => openStockModal(r));
+        canvas.appendChild(btn);
+      }
     }
 
     function renderHoldings(all) {
@@ -1574,6 +1852,23 @@
       btn.classList.add("active"); heroRange = btn.dataset.range; loadHeroHistory(heroRange);
     }));
     document.getElementById("chartCompareSelect").addEventListener("change", (e) => { heroCompare = e.target.value; renderHeroChart(); });
+    document.getElementById("hmToggleBtn").addEventListener("click", () => {
+      hmOpen = !hmOpen;
+      applyHeatmapVisibility();
+      renderHeroChart();
+      if (hmOpen) renderHeatmap();
+    });
+    document.getElementById("hmCloseBtn").addEventListener("click", () => {
+      hmOpen = false;
+      applyHeatmapVisibility();
+      renderHeroChart();
+    });
+    document.querySelectorAll(".hm-mode-btn").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll(".hm-mode-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      hmMode = btn.dataset.hmmode;
+      renderHeatmap();
+    }));
 
     const budgetInput = document.getElementById("budget");
     function setBudget(val) {
@@ -1599,6 +1894,7 @@
     // Redraw full-width SVG charts on window resize
     window.addEventListener("resize", () => {
       renderHeroChart();
+      renderHeatmap();
       if (lastModalChart) drawAreaChart(lastModalChart.svgEl, lastModalChart.tipEl, lastModalChart.dates, lastModalChart.closes);
     });
 
