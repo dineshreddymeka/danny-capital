@@ -546,9 +546,10 @@
       font-variant-numeric: tabular-nums; white-space: nowrap;
     }
     .rr-controls {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 16px;
     }
+    @media (max-width: 1060px) { .rr-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .rr-ctrl {
       background: var(--elev-bg); border: 1px solid var(--line);
       border-radius: 6px; padding: 12px 14px;
@@ -1103,10 +1104,10 @@
       <div class="rr-panel" id="realReturnPanel">
         <div class="rr-head">
           <div>
-            <div class="rr-title">Real Return Calculator (1Y · Dividends, Taxes &amp; Inflation)</div>
-            <div class="rr-sub">Exact Fisher-adjusted return using trailing 12M NSE dividends fetched from Yahoo Finance</div>
+            <div class="rr-title">Real Return Calculator (1Y · Dividends, Taxes, FX &amp; Inflation)</div>
+            <div class="rr-sub">Exact Fisher + INR/USD depreciation using live NSE dividends &amp; <code>INR=X</code> from Yahoo Finance</div>
           </div>
-          <div class="rr-formula">(1 + R<sub>net</sub>) ÷ (1 + inflation) − 1</div>
+          <div class="rr-formula">(1 + R<sub>net</sub>) × (1 − FX<sub>dep</sub>) ÷ (1 + CPI) − 1</div>
         </div>
 
         <div class="rr-controls">
@@ -1114,11 +1115,23 @@
             <div class="rr-ctrl-top"><span>Inflation (India CPI)</span><strong id="rrInfVal">5.0%</strong></div>
             <input type="range" id="rrInf" min="0" max="12" step="0.25" value="5" />
             <div class="rr-presets">
-              <button class="rr-chip" type="button" data-rrinf="3.5">3.5%</button>
+              <button class="rr-chip" type="button" data-rrinf="2.8" title="Approx. US CPI when viewing USD real return">2.8% US</button>
               <button class="rr-chip active" type="button" data-rrinf="5">5%</button>
               <button class="rr-chip" type="button" data-rrinf="6">6%</button>
               <button class="rr-chip" type="button" data-rrinf="7">7%</button>
             </div>
+          </div>
+
+          <div class="rr-ctrl">
+            <div class="rr-ctrl-top"><span>INR Dep. (vs USD)</span><strong id="rrFxVal">3.04%</strong></div>
+            <input type="range" id="rrFx" min="0" max="10" step="0.1" value="3.04" />
+            <div class="rr-presets">
+              <button class="rr-chip" type="button" data-rrfx="0">0%</button>
+              <button class="rr-chip active" type="button" id="rrFxLiveBtn" data-rrfx="live">Live</button>
+              <button class="rr-chip" type="button" data-rrfx="3.5">3.5%</button>
+              <button class="rr-chip" type="button" data-rrfx="5">5%</button>
+            </div>
+            <div class="rr-sub" id="rrFxMeta" style="font-size:10px;margin-top:5px">USD/INR ₹90.11 → ₹92.93</div>
           </div>
 
           <div class="rr-ctrl">
@@ -1155,8 +1168,8 @@
         <div class="rr-kpis">
           <div class="rr-kpi"><div class="l">Price Return (1Y)</div><div class="v" id="rrPricePct">—</div><div class="s" id="rrPriceAmt">—</div></div>
           <div class="rr-kpi"><div class="l">Dividends (Net · on 1Y Cost)</div><div class="v" id="rrDivPct">—</div><div class="s" id="rrDivAmt">—</div></div>
-          <div class="rr-kpi"><div class="l">After-Tax Nominal</div><div class="v" id="rrNomPct">—</div><div class="s" id="rrNomAmt">—</div></div>
-          <div class="rr-kpi highlight"><div class="l">Real Return (Inflation-Adj.)</div><div class="v" id="rrRealPct">—</div><div class="s" id="rrRealAmt">—</div></div>
+          <div class="rr-kpi"><div class="l">After-Tax (w/ FX)</div><div class="v" id="rrNomPct">—</div><div class="s" id="rrNomAmt">—</div></div>
+          <div class="rr-kpi highlight"><div class="l">Real Return (FX + CPI Adj.)</div><div class="v" id="rrRealPct">—</div><div class="s" id="rrRealAmt">—</div></div>
         </div>
 
         <div class="rr-body">
@@ -1169,7 +1182,7 @@
             <div id="rrDivList"></div>
           </div>
         </div>
-        <div class="rr-note">Assumes trailing 12M per-share dividends applied to current share counts and exact Fisher compounding against your chosen CPI rate. Informational tracker only — not tax or investment advice.</div>
+        <div class="rr-note">Uses trailing 12M dividends and live USD/INR depreciation (INR=X). Tip: combining India CPI (~5%) with INR/USD depreciation can double-count part of the inflation gap — click <strong>2.8% US</strong> CPI for a true USD real return, or <strong>0%</strong> FX for domestic INR real return. Informational tracker only — not tax or investment advice.</div>
       </div>
 
       <div class="insights-grid">
@@ -1378,6 +1391,7 @@
     let privateMap = null;
     let liveQuotes = {};
     let liveBenchmarks = {};
+    let liveFx = { pair: "USD/INR", rate: 92.93, rate1yAgo: 90.11, usdChangePct: 3.13, depPct: 3.04 };
     let heroHistory = null;
     let cmpPicks = ["HDFCBANK", "ICICIBANK", "POWERGRID"];
     let newsFilter = "ALL";
@@ -1619,6 +1633,7 @@
           if (data && data.quotes && Object.keys(data.quotes).length > 0) {
             for (const [k, v] of Object.entries(data.quotes)) { liveQuotes[k] = { ...(liveQuotes[k] || {}), ...v }; }
             if (data.benchmarks) liveBenchmarks = { ...liveBenchmarks, ...data.benchmarks };
+            if (data.fx && typeof data.fx.depPct === "number") liveFx = data.fx;
             if (!heroHistory && data.history1y && data.history1y.portfolio && data.history1y.portfolio.length > 1) heroHistory = data.history1y;
             if (data.updatedAt) {
               const ist = new Date(data.updatedAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -1735,10 +1750,11 @@
 
     const RR_CFG_KEY = "dc_real_cfg";
     let rrCfg = (() => {
-      const def = { inf: 5.0, divTax: 0, fees: 0.15, ltcg: false };
+      const def = { inf: 5.0, fxDep: 3.04, fxUseLive: true, divTax: 0, fees: 0.15, ltcg: false };
       try { return { ...def, ...JSON.parse(localStorage.getItem(RR_CFG_KEY) || "{}") }; }
       catch { return def; }
     })();
+    const getEffectiveFxDep = () => rrCfg.fxUseLive ? liveFx.depPct : Number(rrCfg.fxDep || 0);
     let lastRrArgs = null;
 
     function saveRrCfg() {
@@ -1751,8 +1767,10 @@
       const dNet = dGross * (1 - rrCfg.divTax / 100);
       const ltcgDrag = (rrCfg.ltcg && pRet > 0) ? pRet * 0.125 : 0;
       const netNom = pRet + dNet - ltcgDrag - (rrCfg.fees / 100);
-      const real = (1 + netNom) / (1 + rrCfg.inf / 100) - 1;
-      return { pRet, dGross, dNet, netNom, real };
+      const fxDep = getEffectiveFxDep() / 100;
+      const netFx = (1 + netNom) * (1 - fxDep) - 1;
+      const real = (1 + netFx) / (1 + rrCfg.inf / 100) - 1;
+      return { pRet, dGross, dNet, netNom, netFx, real };
     }
 
     function syncRrControls() {
@@ -1772,6 +1790,17 @@
       document.querySelectorAll("[data-rrinf]").forEach((b) => b.classList.toggle("active", Math.abs(Number(b.dataset.rrinf) - rrCfg.inf) < 0.001));
       document.querySelectorAll("[data-rrdt]").forEach((b) => b.classList.toggle("active", Number(b.dataset.rrdt) === Number(rrCfg.divTax)));
       document.querySelectorAll("[data-rrfee]").forEach((b) => b.classList.toggle("active", Math.abs(Number(b.dataset.rrfee) - rrCfg.fees) < 0.001));
+      const fxVal = getEffectiveFxDep();
+      const fxEl = document.getElementById("rrFx");
+      if (fxEl) fxEl.value = fxVal;
+      const fxValEl = document.getElementById("rrFxVal");
+      if (fxValEl) fxValEl.textContent = `${fxVal.toFixed(2)}%`;
+      const fxMetaEl = document.getElementById("rrFxMeta");
+      if (fxMetaEl) fxMetaEl.textContent = `USD/INR ₹${liveFx.rate1yAgo.toFixed(2)} → ₹${liveFx.rate.toFixed(2)}`;
+      document.querySelectorAll("[data-rrfx]").forEach((b) => {
+        if (b.dataset.rrfx === "live") b.classList.toggle("active", Boolean(rrCfg.fxUseLive));
+        else b.classList.toggle("active", !rrCfg.fxUseLive && Math.abs(Number(b.dataset.rrfx) - fxVal) < 0.01);
+      });
     }
 
     function renderRealReturn(all, total, total1yAgo) {
@@ -1794,10 +1823,16 @@
       const divNetPct = (divNetAmt / base) * 100;
       const feesAmt = total * (rrCfg.fees / 100);
       const ltcgAmt = (rrCfg.ltcg && priceGain > 0) ? priceGain * 0.125 : 0;
-      const nomNetAmt = priceGain + divNetAmt - feesAmt - ltcgAmt;
-      const nomNetPct = (nomNetAmt / base) * 100;
+      const inrNomAmt = priceGain + divNetAmt - feesAmt - ltcgAmt;
+      const inrNomPct = (inrNomAmt / base) * 100;
+      const fxDepRate = getEffectiveFxDep() / 100;
+      const nomNetRatio = (1 + inrNomPct / 100) * (1 - fxDepRate) - 1;
+      const nomNetPct = nomNetRatio * 100;
+      const nomNetAmt = base * nomNetRatio;
+      const fxDragAmt = inrNomAmt - nomNetAmt;
+      const fxDragPct = inrNomPct - nomNetPct;
       const infRate = rrCfg.inf / 100;
-      const realRatio = (1 + nomNetPct / 100) / (1 + infRate) - 1;
+      const realRatio = (1 + nomNetRatio) / (1 + infRate) - 1;
       const realPct = realRatio * 100;
       const realAmt = base * realRatio;
       const infDragAmt = nomNetAmt - realAmt;
@@ -1829,15 +1864,21 @@
       const rrDivAmtEl = document.getElementById("rrDivAmt");
       if (rrDivAmtEl) rrDivAmtEl.textContent = `${sgn(divNetAmt)}${fmtINR(divNetAmt, 0)} on 1Y cost · ${divYieldNow.toFixed(2)}% yield`;
       setKpi("rrNomPct", "rrNomAmt", nomNetPct, nomNetAmt);
+      const rrNomAmtEl = document.getElementById("rrNomAmt");
+      if (rrNomAmtEl) rrNomAmtEl.textContent = fxDepRate > 0 ? `${sgn(nomNetAmt)}${fmtINR(nomNetAmt, 0)} · FX -${(fxDepRate * 100).toFixed(2)}%` : `${sgn(nomNetAmt)}${fmtINR(nomNetAmt, 0)} (INR only)`;
       setKpi("rrRealPct", "rrRealAmt", realPct, realAmt);
 
+      const cG = isDarkTheme() ? "#32d74b" : "#18794e";
+      const cR = isDarkTheme() ? "#ff453a" : "#cd2b31";
+      const cA = isDarkTheme() ? "#ff9f0a" : "#b25000";
       const bridgeRows = [
-        ["Price Change (1Y)", priceGain, pricePct, priceGain >= 0 ? "#32d74b" : "#ff453a"],
-        ["+ Dividends (Gross)", divGrossAmt, divGrossPct, "#30d158"],
-        ["− Dividend Tax", -divTaxAmt, -(divTaxAmt / base) * 100, "#ff9f0a"],
-        ["− Fees & LTCG Tax", -(feesAmt + ltcgAmt), -((feesAmt + ltcgAmt) / base) * 100, "#ff9f0a"],
-        ["− Inflation Drag", -infDragAmt, -infDragPct, "#ff453a"],
-        ["= Real Net Return", realAmt, realPct, realAmt >= 0 ? "#32d74b" : "#ff453a"]
+        ["Price Change (1Y)", priceGain, pricePct, priceGain >= 0 ? cG : cR],
+        ["+ Dividends (Gross)", divGrossAmt, divGrossPct, cG],
+        ["− Dividend Tax", -divTaxAmt, -(divTaxAmt / base) * 100, cA],
+        ["− Fees & LTCG Tax", -(feesAmt + ltcgAmt), -((feesAmt + ltcgAmt) / base) * 100, cA],
+        ["− INR Dep. (FX)", -fxDragAmt, -fxDragPct, cA],
+        ["− Inflation Drag", -infDragAmt, -infDragPct, cR],
+        ["= Real Net Return", realAmt, realPct, realAmt >= 0 ? cG : cR]
       ];
       const maxAbs = Math.max(1, ...bridgeRows.map((x) => Math.abs(x[1])));
       const bridgeEl = document.getElementById("rrBridge");
@@ -2039,7 +2080,8 @@
       const shownGain = shownAmt - shown1yAgo;
       const shownNomNet = shownGain + shownDivAmt * (1 - rrCfg.divTax / 100) - shownAmt * (rrCfg.fees / 100) - (rrCfg.ltcg && shownGain > 0 ? shownGain * 0.125 : 0);
       const shownNomPct = shown1yAgo > 0 ? (shownNomNet / shown1yAgo) * 100 : 0;
-      const shownReal1y = ((1 + shownNomPct / 100) / (1 + rrCfg.inf / 100) - 1) * 100;
+      const shownFxPct = ((1 + shownNomPct / 100) * (1 - getEffectiveFxDep() / 100) - 1) * 100;
+      const shownReal1y = ((1 + shownFxPct / 100) / (1 + rrCfg.inf / 100) - 1) * 100;
 
       document.getElementById("summaryRow").innerHTML = `
         <tr>
@@ -2049,7 +2091,7 @@
           <td class="num ${shownDayPct >= 0 ? "t-num-up" : "t-num-dn"}">${shownDayPct >= 0 ? "+" : ""}${shownDayPct.toFixed(2)}%</td>
           <td class="num ${shown1yRet >= 0 ? "t-num-up" : "t-num-dn"}">${shown1yRet >= 0 ? "+" : ""}${shown1yRet.toFixed(1)}%</td>
           <td class="num t-num-up" title="${fmtINR(shownDivAmt, 0)} trailing 12M dividends">${shownDivYield.toFixed(2)}%</td>
-          <td class="num ${shownReal1y >= 0 ? "t-num-up" : "t-num-dn"}" title="Fisher-adjusted @ ${rrCfg.inf}% CPI, ${rrCfg.divTax}% div tax, ${rrCfg.fees}% fees">${shownReal1y >= 0 ? "+" : ""}${shownReal1y.toFixed(2)}%</td>
+          <td class="num ${shownReal1y >= 0 ? "t-num-up" : "t-num-dn"}" title="FX + CPI adjusted @ ${getEffectiveFxDep().toFixed(2)}% INR dep., ${rrCfg.inf}% CPI, ${rrCfg.divTax}% div tax, ${rrCfg.fees}% fees">${shownReal1y >= 0 ? "+" : ""}${shownReal1y.toFixed(2)}%</td>
           <td class="num t-muted">${shownPE.toFixed(1)}x</td>
           <td class="num t-muted">${shownQty}</td>
           <td class="num"><span class="val-stack"><span class="val-main">${fmtINR(shownAmt)}</span><span class="val-sub">${shownWt.toFixed(2)}%</span></span></td>
@@ -2063,7 +2105,7 @@
           <td class="num ${r.changePct >= 0 ? "t-num-up" : "t-num-dn"}">${r.changePct >= 0 ? "+" : ""}${r.changePct.toFixed(2)}%</td>
           <td class="num ${r.return1yPct >= 0 ? "t-num-up" : "t-num-dn"}">${r.return1yPct >= 0 ? "+" : ""}${r.return1yPct.toFixed(1)}%</td>
           <td class="num t-num-up" title="₹${r.div1y.toFixed(2)}/sh · +${fmtINR(r.divAmt, 0)}">${r.divYieldPct.toFixed(2)}%</td>
-          <td class="num ${r.real1yPct >= 0 ? "t-num-up" : "t-num-dn"}" title="Price + net div − fees − ${rrCfg.inf}% CPI">${r.real1yPct >= 0 ? "+" : ""}${r.real1yPct.toFixed(1)}%</td>
+          <td class="num ${r.real1yPct >= 0 ? "t-num-up" : "t-num-dn"}" title="Price + net div − fees − ${getEffectiveFxDep().toFixed(2)}% FX − ${rrCfg.inf}% CPI">${r.real1yPct >= 0 ? "+" : ""}${r.real1yPct.toFixed(1)}%</td>
           <td class="num t-muted">${r.pe.toFixed(1)}x</td>
           <td class="num t-muted">${r.qty}</td>
           <td class="num"><span class="val-stack"><span class="val-main">${fmtINR(r.amount)}</span><span class="val-sub"><span class="wt-track"><span class="wt-fill" style="width:${Math.min(100, r.weight * 7)}%"></span></span>${r.weight.toFixed(2)}%</span></span></td>
@@ -2382,6 +2424,12 @@
       document.getElementById("realReturnPanel").scrollIntoView({ behavior: "smooth", block: "start" });
     });
     document.getElementById("rrInf").addEventListener("input", (e) => { rrCfg.inf = Number(e.target.value); saveRrCfg(); render(); });
+    document.getElementById("rrFx").addEventListener("input", (e) => { rrCfg.fxUseLive = false; rrCfg.fxDep = Number(e.target.value); saveRrCfg(); render(); });
+    document.querySelectorAll("[data-rrfx]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.rrfx === "live") { rrCfg.fxUseLive = true; rrCfg.fxDep = liveFx.depPct; }
+      else { rrCfg.fxUseLive = false; rrCfg.fxDep = Number(b.dataset.rrfx); }
+      saveRrCfg(); render();
+    }));
     document.getElementById("rrDivTax").addEventListener("input", (e) => { rrCfg.divTax = Number(e.target.value); saveRrCfg(); render(); });
     document.getElementById("rrFees").addEventListener("input", (e) => { rrCfg.fees = Number(e.target.value); saveRrCfg(); render(); });
     document.getElementById("rrLtcgOff").addEventListener("click", () => { rrCfg.ltcg = false; saveRrCfg(); render(); });

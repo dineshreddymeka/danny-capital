@@ -103,12 +103,30 @@ for key, dmap in bench_series.items():
         vals.append(round(v, 2) if v is not None else None)
     b_curves[key] = vals
 
+fx = None
+try:
+    fx_res = fetch_raw("INR=X")
+    fx_meta = fx_res["meta"]
+    fx_closes = [float(c) for c in fx_res["indicators"]["quote"][0].get("close", []) if c is not None]
+    fx_now = float(fx_meta["regularMarketPrice"])
+    fx_1y = fx_closes[0] if fx_closes else fx_now
+    fx = {
+        "pair": "USD/INR",
+        "rate": round(fx_now, 2),
+        "rate1yAgo": round(fx_1y, 2),
+        "usdChangePct": round((fx_now - fx_1y) / fx_1y * 100.0, 2) if fx_1y else 0.0,
+        "depPct": round((1.0 - (fx_1y / fx_now)) * 100.0, 2) if fx_now else 0.0,
+    }
+except Exception as e:
+    print(f"WARN FX: {e}")
+
 out = {
     "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     "currency": "INR",
     "exchange": "NSE",
     "quotes": quotes,
     "benchmarks": benchmarks,
+    "fx": fx,
     "history1y": {
         "dates": sampled_dates,
         "portfolio": port_vals,
