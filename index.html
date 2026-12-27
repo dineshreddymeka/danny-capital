@@ -57,8 +57,9 @@
     }
     main, footer { position: relative; z-index: 1; }
     .table-card { background: transparent !important; }
-    .hm-panel { background: rgba(12, 12, 14, 0.86) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-    .panel, .rr-panel { background: rgba(12, 12, 14, 0.88) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .hm-panel { background: rgba(12, 12, 14, 0.62) !important; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+    .panel, .rr-panel { background: rgba(12, 12, 14, 0.72) !important; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .summary-top td { background: rgba(12, 12, 14, 0.72) !important; }
 
     /* Single sleek sticky top bar (brand + compact ticker + market status) */
     .topbar {
@@ -737,8 +738,8 @@
           <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="sbPlume" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
-          <stop offset="35%" stop-color="#64d2ff" stop-opacity="0.14"/>
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+          <stop offset="38%" stop-color="#64d2ff" stop-opacity="0.10"/>
           <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="sbHull" x1="0" y1="0" x2="1" y2="0">
@@ -781,8 +782,8 @@
       <circle cx="1122" cy="254" r="110" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
       <circle cx="1122" cy="254" r="185" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1" stroke-dasharray="3 6"/>
 
-      <!-- Sleek Starship / Launch Vehicle technical silhouette (tilted 24 deg toward orbit) -->
-      <g transform="translate(1165, 420) rotate(22)">
+      <!-- Sleek Starship / Launch Vehicle technical silhouette (visible behind frosted UI) -->
+      <g transform="translate(1235, 360) rotate(28) scale(1.02)">
         <!-- Exhaust thrust plume -->
         <path d="M-16 146 L0 330 L16 146 Z" fill="url(#sbPlume)"/>
         <path d="M-6 146 L0 245 L6 146 Z" fill="#ffffff" fill-opacity="0.18"/>
