@@ -311,6 +311,11 @@
         <div class="kpi-sub">vs Nifty 50 -3.30% · Core -3.73%</div>
       </div>
       <div class="kpi">
+        <div class="kpi-label">3Y / 5Y CAGR (Seasoned)</div>
+        <div class="kpi-val pos">37.65% / 39.81%</div>
+        <div class="kpi-sub">3Y: +160.8% (16/20) · 5Y: +434.2% (14/20)</div>
+      </div>
+      <div class="kpi">
         <div class="kpi-label">1Y Real Return (INR / USD)</div>
         <div class="kpi-val pos">+31.79% / +30.53%</div>
         <div class="kpi-sub">After 5% IN CPI &amp; FX + 2.8% US CPI</div>
@@ -361,7 +366,9 @@
         </table>
       </div>
       <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
-        Danny Growth 20 (+38.38%) and Danny Capital Core 15 (-3.73%) are fixed-share total returns (price + trailing 12M dividends). Index figures are price returns; MF/ETF figures are Direct Growth / NSE ETF 1Y returns from the mined dataset.
+        Danny Growth 20 (+38.38% 1Y) and Danny Capital Core 15 (-3.73% 1Y) are fixed-share total returns (price + trailing 12M dividends).
+        Danny Growth 20 <strong>3Y CAGR (+37.65%/yr, +160.80% cum., ₹1L→₹2.61L)</strong> covers the 16/20 stocks (79.7% weight) listed ≥3Y;
+        <strong>5Y CAGR (+39.81%/yr, +434.19% cum., ₹1L→₹5.34L)</strong> covers the 14/20 stocks (70.3% weight) listed ≥5Y (newer IPOs excluded, zero extrapolation).
       </p>
     </section>
 
@@ -536,6 +543,8 @@
               <th data-key="ProfCAGR" class="num">Prof CAGR</th>
               <th data-key="QProf" class="num">Qtr Prof YoY</th>
               <th data-key="Tot1Y" class="num">1Y Total</th>
+              <th data-key="CAGR3Y" class="num">3Y CAGR</th>
+              <th data-key="CAGR5Y" class="num">5Y CAGR</th>
               <th data-key="Beta" class="num">Beta</th>
               <th>Why Selected</th>
             </tr>
@@ -645,26 +654,26 @@
 
   <script>
     const HOLDINGS = [
-      {Ticker:"PREMIERENE", Company:"Premier Energies Ltd.", Sector:"Clean Energy & Grid", Cap:"Mid", Price:703.35, Qty1L:7, Wt:5.18, PE:17.9, ROE:41.0, ROIC:28.0, RevCAGR:62.0, ProfCAGR:130.0, QProf:30.8, Tot1Y:-20.5, Beta:0.64, Why:"Deep-value solar cell leader (17.9x P/E vs 40x sector), 41% ROE, 129% profit CAGR, strong 5Q fund buying."},
-      {Ticker:"GVT&D", Company:"GE Vernova T&D India Ltd.", Sector:"Clean Energy & Grid", Cap:"Large", Price:4048.00, Qty1L:1, Wt:4.26, PE:72.1, ROE:53.4, ROIC:53.3, RevCAGR:12.4, ProfCAGR:82.9, QProf:44.0, Tot1Y:28.3, Beta:0.63, Why:"Debt-free (0.01 D/E) power transmission grid capex turnaround; 53% ROIC and 100.5% 5Y stock CAGR."},
-      {Ticker:"TDPOWERSYS", Company:"TD Power Systems Ltd.", Sector:"Clean Energy & Grid", Cap:"Small", Price:621.70, Qty1L:8, Wt:5.23, PE:57.4, ROE:29.4, ROIC:29.4, RevCAGR:25.6, ProfCAGR:39.5, QProf:105.6, Tot1Y:72.8, Beta:0.56, Why:"Zero-debt AC generator exporter; Qtr rev +84% & profit +106% YoY with low 0.56 market beta."},
-      {Ticker:"NETWEB", Company:"Netweb Technologies India Ltd.", Sector:"Tech & Defence", Cap:"Small", Price:4275.60, Qty1L:1, Wt:4.50, PE:67.5, ROE:27.3, ROIC:27.1, RevCAGR:72.5, ProfCAGR:90.4, QProf:334.8, Tot1Y:34.0, Beta:0.74, Why:"India's pure-play AI supercomputing & server leader; explosive +339% Qtr rev and +335% Qtr profit YoY."},
-      {Ticker:"COFORGE", Company:"Coforge Ltd.", Sector:"Tech & Defence", Cap:"Mid", Price:2180.00, Qty1L:2, Wt:4.59, PE:42.8, ROE:13.5, ROIC:11.5, RevCAGR:28.6, ProfCAGR:27.8, QProf:42.2, Tot1Y:25.9, Beta:0.87, Why:"Outgrowing legacy IT peers (+54% Qtr rev, +42% Qtr profit); natural USD-export currency hedge."},
-      {Ticker:"BEL", Company:"Bharat Electronics Ltd.", Sector:"Tech & Defence", Cap:"Large", Price:412.40, Qty1L:12, Wt:5.21, PE:47.1, ROE:26.8, ROIC:26.7, RevCAGR:14.3, ProfCAGR:23.6, QProf:19.8, Tot1Y:3.7, Beta:0.76, Why:"Debt-free defence electronics core anchor (23 tracked funds), steady 27% ROIC and low 25% volatility."},
-      {Ticker:"BSE", Company:"BSE Ltd.", Sector:"Capital Markets", Cap:"Large", Price:4251.00, Qty1L:1, Wt:4.47, PE:56.2, ROE:46.8, ROIC:46.8, RevCAGR:51.1, ProfCAGR:76.7, QProf:45.0, Tot1Y:59.5, Beta:1.22, Why:"Debt-free exchange duopoly; 47% ROIC, 77% profit CAGR, +7.7% 5Q fund ownership jump."},
-      {Ticker:"MCX", Company:"Multi Commodity Exchange of India", Sector:"Capital Markets", Cap:"Large", Price:3940.00, Qty1L:1, Wt:4.15, PE:55.7, ROE:64.3, ROIC:64.2, RevCAGR:36.4, ProfCAGR:42.7, QProf:130.2, Tot1Y:82.4, Beta:0.83, Why:"Commodity derivatives monopoly; highest ROIC in book (64.2%) with +130% Qtr profit surge."},
-      {Ticker:"GROWW", Company:"Billionbrains Garage Ventures Ltd.", Sector:"Capital Markets", Cap:"Large", Price:239.82, Qty1L:21, Wt:5.30, PE:56.0, ROE:28.5, ROIC:28.3, RevCAGR:83.2, ProfCAGR:66.0, QProf:53.8, Tot1Y:46.6, Beta:1.20, Why:"Asset-light retail wealth platform (0.01 D/E, 62% OPM); 83% revenue CAGR and 16 funds holding."},
-      {Ticker:"RUBICON", Company:"Rubicon Research Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:2098.70, Qty1L:2, Wt:4.42, PE:107.6, ROE:31.5, ROIC:25.4, RevCAGR:52.0, ProfCAGR:155.0, QProf:67.9, Tot1Y:210.2, Beta:0.31, Why:"High-growth US specialty pharma R&D compounder; 52% rev CAGR, +68% Qtr profit, ultra-low 0.31 beta."},
-      {Ticker:"ACUTAAS", Company:"Ami Organics Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:4540.00, Qty1L:1, Wt:4.78, PE:85.0, ROE:26.9, ROIC:26.7, RevCAGR:31.8, ProfCAGR:45.8, QProf:71.4, Tot1Y:174.8, Beta:0.64, Why:"Debt-free (0.01 D/E) pharma & battery/semicon specialty chemicals; 36.5% OPM and +71% Qtr profit."},
-      {Ticker:"AJANTPHARM", Company:"Ajanta Pharma Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:3312.80, Qty1L:2, Wt:6.97, PE:32.8, ROE:27.5, ROIC:27.3, RevCAGR:13.8, ProfCAGR:10.1, QProf:49.2, Tot1Y:22.3, Beta:0.43, Why:"Defensive GARP pharma (32.8x vs 44.5x sector), 0.03 D/E, zero fund trims, +49% Qtr profit, 0.43 beta."},
-      {Ticker:"TVSMOTOR", Company:"TVS Motor Company Ltd.", Sector:"Autos & EV", Cap:"Large", Price:4240.00, Qty1L:1, Wt:4.46, PE:52.6, ROE:39.3, ROIC:14.2, RevCAGR:23.3, ProfCAGR:38.4, QProf:46.4, Tot1Y:16.0, Beta:1.17, Why:"2W & EV scooter leader delivering 39% ROE, +46% Qtr profit YoY, and 47.3% 5Y stock CAGR."},
-      {Ticker:"MINDACORP", Company:"Minda Corporation Ltd.", Sector:"Autos & EV", Cap:"Small", Price:815.90, Qty1L:6, Wt:5.15, PE:34.9, ROE:20.7, ROIC:16.9, RevCAGR:21.3, ProfCAGR:46.8, QProf:73.8, Tot1Y:39.2, Beta:1.04, Why:"EV wiring & mechatronics beneficiary trading below auto-parts P/E (34.9x vs 39.5x); +74% Qtr profit."},
-      {Ticker:"TITAN", Company:"Titan Company Ltd.", Sector:"Consumer & Brands", Cap:"Large", Price:4776.00, Qty1L:1, Wt:5.03, PE:60.3, ROE:45.3, ROIC:38.0, RevCAGR:32.2, ProfCAGR:39.1, QProf:113.7, Tot1Y:22.6, Beta:0.98, Why:"India's flagship jewellery/lifestyle compounder; 45% ROE, 38% ROIC, +114% Qtr profit YoY."},
-      {Ticker:"KALYANKJIL", Company:"Kalyan Jewellers India Ltd.", Sector:"Consumer & Brands", Cap:"Mid", Price:717.30, Qty1L:7, Wt:5.28, PE:46.3, ROE:26.7, ROIC:20.7, RevCAGR:33.1, ProfCAGR:56.7, QProf:64.0, Tot1Y:47.7, Beta:1.22, Why:"Franchise-led pan-India retail expansion; 33% rev CAGR, 57% profit CAGR, +64% Qtr profit."},
-      {Ticker:"PGIL", Company:"Pearl Global Industries Ltd.", Sector:"Consumer & Brands", Cap:"Small", Price:1729.70, Qty1L:3, Wt:5.46, PE:44.2, ROE:24.6, ROIC:19.7, RevCAGR:27.5, ProfCAGR:74.3, QProf:74.7, Tot1Y:114.5, Beta:1.04, Why:"China+1 global apparel manufacturer; 74% profit CAGR, +75% Qtr profit, +5.9% 5Q fund accumulation."},
-      {Ticker:"IGIL", Company:"Intl. Gemmological Institute (India)", Sector:"Consumer & Brands", Cap:"Small", Price:465.05, Qty1L:11, Wt:5.38, PE:31.2, ROE:38.0, ROIC:null, RevCAGR:35.1, ProfCAGR:31.0, QProf:43.2, Tot1Y:42.9, Beta:1.12, Why:"Asset-light diamond grading monopoly (57.7% OPM, 0.09 D/E, 38% ROE) at reasonable 31.2x P/E."},
-      {Ticker:"ADANIPOWER", Company:"Adani Power Ltd.", Sector:"Power & Metals", Cap:"Large", Price:191.00, Qty1L:26, Wt:5.23, PE:20.2, ROE:26.9, ROIC:16.5, RevCAGR:15.2, ProfCAGR:248.2, QProf:141.5, Tot1Y:33.4, Beta:0.93, Why:"Low-P/E (20.2x) thermal/baseload power compounder; 27% ROE and +142% Qtr profit acceleration."},
-      {Ticker:"LLOYDSME", Company:"Lloyds Metals & Energy Ltd.", Sector:"Power & Metals", Cap:"Mid", Price:1562.80, Qty1L:3, Wt:4.93, PE:16.7, ROE:43.8, ROIC:21.9, RevCAGR:132.2, ProfCAGR:680.9, QProf:85.7, Tot1Y:13.7, Beta:1.00, Why:"Captive iron-ore & DRI expansion at 16.7x P/E, 44% ROE, 33% OPM, and +86% Qtr profit YoY."}
+      {Ticker:"PREMIERENE", Company:"Premier Energies Ltd.", Sector:"Clean Energy & Grid", Cap:"Mid", Price:703.35, Qty1L:7, Wt:5.18, PE:17.9, ROE:41.0, ROIC:28.0, RevCAGR:62.0, ProfCAGR:130.0, QProf:30.8, Tot1Y:-20.5, CAGR3Y:null, CAGR5Y:null, Beta:0.64, Why:"Deep-value solar cell leader (17.9x P/E vs 40x sector), 41% ROE, 129% profit CAGR, strong 5Q fund buying."},
+      {Ticker:"GVT&D", Company:"GE Vernova T&D India Ltd.", Sector:"Clean Energy & Grid", Cap:"Large", Price:4048.00, Qty1L:1, Wt:4.26, PE:72.1, ROE:53.4, ROIC:53.3, RevCAGR:12.4, ProfCAGR:82.9, QProf:44.0, Tot1Y:28.3, CAGR3Y:105.9, CAGR5Y:100.5, Beta:0.63, Why:"Debt-free (0.01 D/E) power transmission grid capex turnaround; 53% ROIC and 100.5% 5Y stock CAGR."},
+      {Ticker:"TDPOWERSYS", Company:"TD Power Systems Ltd.", Sector:"Clean Energy & Grid", Cap:"Small", Price:621.70, Qty1L:8, Wt:5.23, PE:57.4, ROE:29.4, ROIC:29.4, RevCAGR:25.6, ProfCAGR:39.5, QProf:105.6, Tot1Y:72.8, CAGR3Y:66.9, CAGR5Y:73.1, Beta:0.56, Why:"Zero-debt AC generator exporter; Qtr rev +84% & profit +106% YoY with low 0.56 market beta."},
+      {Ticker:"NETWEB", Company:"Netweb Technologies India Ltd.", Sector:"Tech & Defence", Cap:"Small", Price:4275.60, Qty1L:1, Wt:4.50, PE:67.5, ROE:27.3, ROIC:27.1, RevCAGR:72.5, ProfCAGR:90.4, QProf:334.8, Tot1Y:34.0, CAGR3Y:51.9, CAGR5Y:null, Beta:0.74, Why:"India's pure-play AI supercomputing & server leader; explosive +339% Qtr rev and +335% Qtr profit YoY."},
+      {Ticker:"COFORGE", Company:"Coforge Ltd.", Sector:"Tech & Defence", Cap:"Mid", Price:2180.00, Qty1L:2, Wt:4.59, PE:42.8, ROE:13.5, ROIC:11.5, RevCAGR:28.6, ProfCAGR:27.8, QProf:42.2, Tot1Y:25.9, CAGR3Y:20.1, CAGR5Y:14.1, Beta:0.87, Why:"Outgrowing legacy IT peers (+54% Qtr rev, +42% Qtr profit); natural USD-export currency hedge."},
+      {Ticker:"BEL", Company:"Bharat Electronics Ltd.", Sector:"Tech & Defence", Cap:"Large", Price:412.40, Qty1L:12, Wt:5.21, PE:47.1, ROE:26.8, ROIC:26.7, RevCAGR:14.3, ProfCAGR:23.6, QProf:19.8, Tot1Y:3.7, CAGR3Y:33.1, CAGR5Y:43.4, Beta:0.76, Why:"Debt-free defence electronics core anchor (23 tracked funds), steady 27% ROIC and low 25% volatility."},
+      {Ticker:"BSE", Company:"BSE Ltd.", Sector:"Capital Markets", Cap:"Large", Price:4251.00, Qty1L:1, Wt:4.47, PE:56.2, ROE:46.8, ROIC:46.8, RevCAGR:51.1, ProfCAGR:76.7, QProf:45.0, Tot1Y:59.5, CAGR3Y:76.5, CAGR5Y:83.1, Beta:1.22, Why:"Debt-free exchange duopoly; 47% ROIC, 77% profit CAGR, +7.7% 5Q fund ownership jump."},
+      {Ticker:"MCX", Company:"Multi Commodity Exchange of India", Sector:"Capital Markets", Cap:"Large", Price:3940.00, Qty1L:1, Wt:4.15, PE:55.7, ROE:64.3, ROIC:64.2, RevCAGR:36.4, ProfCAGR:42.7, QProf:130.2, Tot1Y:82.4, CAGR3Y:84.0, CAGR5Y:65.6, Beta:0.83, Why:"Commodity derivatives monopoly; highest ROIC in book (64.2%) with +130% Qtr profit surge."},
+      {Ticker:"GROWW", Company:"Billionbrains Garage Ventures Ltd.", Sector:"Capital Markets", Cap:"Large", Price:239.82, Qty1L:21, Wt:5.30, PE:56.0, ROE:28.5, ROIC:28.3, RevCAGR:83.2, ProfCAGR:66.0, QProf:53.8, Tot1Y:46.6, CAGR3Y:null, CAGR5Y:null, Beta:1.20, Why:"Asset-light retail wealth platform (0.01 D/E, 62% OPM); 83% revenue CAGR and 16 funds holding."},
+      {Ticker:"RUBICON", Company:"Rubicon Research Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:2098.70, Qty1L:2, Wt:4.42, PE:107.6, ROE:31.5, ROIC:25.4, RevCAGR:52.0, ProfCAGR:155.0, QProf:67.9, Tot1Y:210.2, CAGR3Y:null, CAGR5Y:null, Beta:0.31, Why:"High-growth US specialty pharma R&D compounder; 52% rev CAGR, +68% Qtr profit, ultra-low 0.31 beta."},
+      {Ticker:"ACUTAAS", Company:"Ami Organics Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:4540.00, Qty1L:1, Wt:4.78, PE:85.0, ROE:26.9, ROIC:26.7, RevCAGR:31.8, ProfCAGR:45.8, QProf:71.4, Tot1Y:174.8, CAGR3Y:96.3, CAGR5Y:57.6, Beta:0.64, Why:"Debt-free (0.01 D/E) pharma & battery/semicon specialty chemicals; 36.5% OPM and +71% Qtr profit."},
+      {Ticker:"AJANTPHARM", Company:"Ajanta Pharma Ltd.", Sector:"Healthcare & Chem", Cap:"Mid", Price:3312.80, Qty1L:2, Wt:6.97, PE:32.8, ROE:27.5, ROIC:27.3, RevCAGR:13.8, ProfCAGR:10.1, QProf:49.2, Tot1Y:22.3, CAGR3Y:19.0, CAGR5Y:18.5, Beta:0.43, Why:"Defensive GARP pharma (32.8x vs 44.5x sector), 0.03 D/E, zero fund trims, +49% Qtr profit, 0.43 beta."},
+      {Ticker:"TVSMOTOR", Company:"TVS Motor Company Ltd.", Sector:"Autos & EV", Cap:"Large", Price:4240.00, Qty1L:1, Wt:4.46, PE:52.6, ROE:39.3, ROIC:14.2, RevCAGR:23.3, ProfCAGR:38.4, QProf:46.4, Tot1Y:16.0, CAGR3Y:29.2, CAGR5Y:47.3, Beta:1.17, Why:"2W & EV scooter leader delivering 39% ROE, +46% Qtr profit YoY, and 47.3% 5Y stock CAGR."},
+      {Ticker:"MINDACORP", Company:"Minda Corporation Ltd.", Sector:"Autos & EV", Cap:"Small", Price:815.90, Qty1L:6, Wt:5.15, PE:34.9, ROE:20.7, ROIC:16.9, RevCAGR:21.3, ProfCAGR:46.8, QProf:73.8, Tot1Y:39.2, CAGR3Y:28.6, CAGR5Y:37.3, Beta:1.04, Why:"EV wiring & mechatronics beneficiary trading below auto-parts P/E (34.9x vs 39.5x); +74% Qtr profit."},
+      {Ticker:"TITAN", Company:"Titan Company Ltd.", Sector:"Consumer & Brands", Cap:"Large", Price:4776.00, Qty1L:1, Wt:5.03, PE:60.3, ROE:45.3, ROIC:38.0, RevCAGR:32.2, ProfCAGR:39.1, QProf:113.7, Tot1Y:22.6, CAGR3Y:9.6, CAGR5Y:15.5, Beta:0.98, Why:"India's flagship jewellery/lifestyle compounder; 45% ROE, 38% ROIC, +114% Qtr profit YoY."},
+      {Ticker:"KALYANKJIL", Company:"Kalyan Jewellers India Ltd.", Sector:"Consumer & Brands", Cap:"Mid", Price:717.30, Qty1L:7, Wt:5.28, PE:46.3, ROE:26.7, ROIC:20.7, RevCAGR:33.1, ProfCAGR:56.7, QProf:64.0, Tot1Y:47.7, CAGR3Y:29.1, CAGR5Y:60.3, Beta:1.22, Why:"Franchise-led pan-India retail expansion; 33% rev CAGR, 57% profit CAGR, +64% Qtr profit."},
+      {Ticker:"PGIL", Company:"Pearl Global Industries Ltd.", Sector:"Consumer & Brands", Cap:"Small", Price:1729.70, Qty1L:3, Wt:5.46, PE:44.2, ROE:24.6, ROIC:19.7, RevCAGR:27.5, ProfCAGR:74.3, QProf:74.7, Tot1Y:114.5, CAGR3Y:74.2, CAGR5Y:85.0, Beta:1.04, Why:"China+1 global apparel manufacturer; 74% profit CAGR, +75% Qtr profit, +5.9% 5Q fund accumulation."},
+      {Ticker:"IGIL", Company:"Intl. Gemmological Institute (India)", Sector:"Consumer & Brands", Cap:"Small", Price:465.05, Qty1L:11, Wt:5.38, PE:31.2, ROE:38.0, ROIC:null, RevCAGR:35.1, ProfCAGR:31.0, QProf:43.2, Tot1Y:42.9, CAGR3Y:null, CAGR5Y:null, Beta:1.12, Why:"Asset-light diamond grading monopoly (57.7% OPM, 0.09 D/E, 38% ROE) at reasonable 31.2x P/E."},
+      {Ticker:"ADANIPOWER", Company:"Adani Power Ltd.", Sector:"Power & Metals", Cap:"Large", Price:191.00, Qty1L:26, Wt:5.23, PE:20.2, ROE:26.9, ROIC:16.5, RevCAGR:15.2, ProfCAGR:248.2, QProf:141.5, Tot1Y:33.4, CAGR3Y:23.1, CAGR5Y:57.5, Beta:0.93, Why:"Low-P/E (20.2x) thermal/baseload power compounder; 27% ROE and +142% Qtr profit acceleration."},
+      {Ticker:"LLOYDSME", Company:"Lloyds Metals & Energy Ltd.", Sector:"Power & Metals", Cap:"Mid", Price:1562.80, Qty1L:3, Wt:4.93, PE:16.7, ROE:43.8, ROIC:21.9, RevCAGR:132.2, ProfCAGR:680.9, QProf:85.7, Tot1Y:13.7, CAGR3Y:36.4, CAGR5Y:null, Beta:1.00, Why:"Captive iron-ore & DRI expansion at 16.7x P/E, 44% ROE, 33% OPM, and +86% Qtr profit YoY."}
     ];
 
     const SECTORS = [
@@ -735,6 +744,8 @@
           <td class="num">${h.ProfCAGR.toFixed(1)}%</td>
           <td class="num pos-txt">+${h.QProf.toFixed(1)}%</td>
           <td class="num ${h.Tot1Y >= 0 ? "pos-txt" : "neg-txt"}">${h.Tot1Y >= 0 ? "+" : ""}${h.Tot1Y.toFixed(1)}%</td>
+          <td class="num ${h.CAGR3Y != null ? "pos-txt" : ""}">${h.CAGR3Y != null ? h.CAGR3Y.toFixed(1) + "%" : "IPO"}</td>
+          <td class="num ${h.CAGR5Y != null ? "pos-txt" : ""}">${h.CAGR5Y != null ? h.CAGR5Y.toFixed(1) + "%" : "IPO"}</td>
           <td class="num">${h.Beta.toFixed(2)}</td>
           <td class="why-cell">${h.Why}</td>
         </tr>
@@ -786,7 +797,7 @@
 
     const ALL_PORTFOLIOS_1Y = [
       { name: "Mirae Asset NYSE FANG+ ETF (MAFANG)", type: "Global US Tech ETF", r1y: 38.47, c3: 48.88, c5: 32.70 },
-      { name: "Danny Growth 20 (Cap-Agnostic)", type: "Our Growth Portfolio", r1y: 38.38, c3: null, c5: null, hi: true },
+      { name: "Danny Growth 20 (Cap-Agnostic)", type: "Our Growth Portfolio", r1y: 38.38, c3: 37.65, c5: 39.81, hi: true },
       { name: "Motilal Oswal Nasdaq 100 ETF (MON100)", type: "Global US Tech ETF", r1y: 20.67, c3: 29.08, c5: 18.60 },
       { name: "Quant Small Cap Fund (Direct)", type: "Active Small Cap MF", r1y: 11.98, c3: 11.13, c5: 18.08 },
       { name: "Nippon India Small Cap Fund (Direct)", type: "Active Small Cap MF", r1y: 9.65, c3: 10.53, c5: 17.54 },
