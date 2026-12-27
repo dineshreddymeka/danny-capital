@@ -495,26 +495,26 @@
     }
     .table-card.hidden { display: none; }
     .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13.5px; }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 13px; }
     th {
-      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--muted); text-align: left; padding: 12px 12px;
+      font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); text-align: left; padding: 11px 8px;
       border-bottom: 1px solid var(--line); background: var(--canvas);
       cursor: pointer; user-select: none; white-space: nowrap;
     }
     th:hover { color: var(--ink); }
-    td { padding: 13px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+    td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
     tbody tr { transition: background 0.12s ease; cursor: pointer; }
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: var(--canvas); }
     th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
 
     .summary-top td {
-      padding: 12px 12px; font-weight: 600; background: #fafbfc;
+      padding: 11px 8px; font-weight: 600; background: #fafbfc;
       border-bottom: 1px solid var(--line-strong); cursor: default; white-space: nowrap;
     }
-    th:first-child, td:first-child, .summary-top td:first-child { padding-left: 18px; text-align: center; width: 44px; }
-    th:last-child, td:last-child, .summary-top td:last-child { padding-right: 18px; }
+    th:first-child, td:first-child, .summary-top td:first-child { padding-left: 14px; text-align: center; width: 38px; }
+    th:last-child, td:last-child, .summary-top td:last-child { padding-right: 14px; }
 
     .stock-cell { display: flex; align-items: center; gap: 11px; }
     .avatar {
@@ -867,7 +867,9 @@
                 <th class="num" data-sort="pe">P/E</th>
                 <th class="num" data-sort="ltp">Price (₹)</th>
                 <th class="num" data-sort="changePct">Day</th>
-                <th class="num" data-sort="return1yPct">1Y Return</th>
+                <th class="num" data-sort="return1yPct">1Y Ret</th>
+                <th class="num" data-sort="divYieldPct" title="Trailing 12M dividend yield">Div 1Y</th>
+                <th class="num" data-sort="real1yPct" title="Fisher inflation-adjusted 1Y return incl. dividends, taxes & fees">Real 1Y</th>
                 <th class="num" data-sort="qty">Qty</th>
                 <th class="num" data-sort="amount">Amount (₹)</th>
                 <th class="num" data-sort="weight">Weight</th>
@@ -1460,7 +1462,9 @@
         const divAmt = +(qty * div1y).toFixed(2);
         const dayPnl = +(qty * change).toFixed(2);
         const source = privateMap ? (privateMap[s.symbol] || "—") : "";
-        return { ...s, ltp, change, changePct, return1yPct, price1yAgo, amount1yAgo, div1y, divYieldPct, divAmt, dayHigh, dayLow, high52, low52, volume, qty, avgBuy, invested, amount, dayPnl, source };
+        const tmpRow = { ...s, ltp, change, changePct, return1yPct, price1yAgo, amount1yAgo, div1y, divYieldPct, divAmt, dayHigh, dayLow, high52, low52, volume, qty, avgBuy, invested, amount, dayPnl, source };
+        const real1yPct = calcStockReal1y(tmpRow).real * 100;
+        return { ...tmpRow, real1yPct };
       });
       const total = rows.reduce((a, r) => a + r.amount, 0) || 1;
       return rows.map((r) => ({ ...r, weight: (r.amount / total) * 100 }));
@@ -1797,6 +1801,12 @@
       const shownDayPct = shownPrev > 0 ? (shownDayPnl / shownPrev) * 100 : 0;
       const shown1yAgo = rows.reduce((a, r) => a + r.amount1yAgo, 0);
       const shown1yRet = shown1yAgo > 0 ? ((shownAmt - shown1yAgo) / shown1yAgo) * 100 : 0;
+      const shownDivAmt = rows.reduce((a, r) => a + r.divAmt, 0);
+      const shownDivYield = shownAmt > 0 ? (shownDivAmt / shownAmt) * 100 : 0;
+      const shownGain = shownAmt - shown1yAgo;
+      const shownNomNet = shownGain + shownDivAmt * (1 - rrCfg.divTax / 100) - shownAmt * (rrCfg.fees / 100) - (rrCfg.ltcg && shownGain > 0 ? shownGain * 0.125 : 0);
+      const shownNomPct = shown1yAgo > 0 ? (shownNomNet / shown1yAgo) * 100 : 0;
+      const shownReal1y = ((1 + shownNomPct / 100) / (1 + rrCfg.inf / 100) - 1) * 100;
 
       document.getElementById("summaryRow").innerHTML = `
         <tr>
@@ -1809,6 +1819,8 @@
           <td class="num" style="color:var(--muted)">—</td>
           <td class="num"><span class="chip ${shownDayPct >= 0 ? "chip-up" : "chip-dn"}">${shownDayPct >= 0 ? "+" : ""}${shownDayPct.toFixed(2)}%</span></td>
           <td class="num"><span class="chip ${shown1yRet >= 0 ? "chip-up" : "chip-dn"}">${shown1yRet >= 0 ? "+" : ""}${shown1yRet.toFixed(1)}%</span></td>
+          <td class="num" title="${fmtINR(shownDivAmt, 0)} trailing 12M dividends"><span class="chip chip-up">${shownDivYield.toFixed(2)}%</span></td>
+          <td class="num" title="Fisher-adjusted @ ${rrCfg.inf}% CPI, ${rrCfg.divTax}% div tax, ${rrCfg.fees}% fees"><span class="chip ${shownReal1y >= 0 ? "chip-up" : "chip-dn"}">${shownReal1y >= 0 ? "+" : ""}${shownReal1y.toFixed(2)}%</span></td>
           <td class="num">${shownQty}</td>
           <td class="num">${fmtINR(shownAmt)}</td>
           <td class="num"><span class="wt-pct">${shownWt.toFixed(2)}%</span></td>
@@ -1825,6 +1837,8 @@
           <td class="num" style="font-weight:600">${r.ltp.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
           <td class="num"><span class="chip ${r.changePct >= 0 ? "chip-up" : "chip-dn"}">${r.changePct >= 0 ? "+" : ""}${r.changePct.toFixed(2)}%</span></td>
           <td class="num"><span class="chip ${r.return1yPct >= 0 ? "chip-up" : "chip-dn"}">${r.return1yPct >= 0 ? "+" : ""}${r.return1yPct.toFixed(1)}%</span></td>
+          <td class="num" title="₹${r.div1y.toFixed(2)}/sh · +${fmtINR(r.divAmt, 0)}"><span class="chip chip-up">${r.divYieldPct.toFixed(2)}%</span></td>
+          <td class="num" title="Price + net div − fees − ${rrCfg.inf}% CPI"><span class="chip ${r.real1yPct >= 0 ? "chip-up" : "chip-dn"}">${r.real1yPct >= 0 ? "+" : ""}${r.real1yPct.toFixed(1)}%</span></td>
           <td class="num">${r.qty}</td>
           <td class="num" style="font-weight:600">${r.amount.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</td>
           <td class="num"><span class="wt-wrap"><span class="wt-track"><span class="wt-fill" style="width:${Math.min(100, r.weight * 7)}%"></span></span><span class="wt-pct">${r.weight.toFixed(2)}%</span></span></td>
@@ -1846,6 +1860,8 @@
             <span class="chip chip-cap">${r.sector}</span>
             <span class="chip ${peChipClass(r.pe)}">P/E ${r.pe.toFixed(1)}x</span>
             <span class="chip ${r.return1yPct >= 0 ? "chip-up" : "chip-dn"}">1Y ${r.return1yPct >= 0 ? "+" : ""}${r.return1yPct.toFixed(1)}%</span>
+            <span class="chip chip-up">Div ${r.divYieldPct.toFixed(2)}%</span>
+            <span class="chip ${r.real1yPct >= 0 ? "chip-up" : "chip-dn"}">Real ${r.real1yPct >= 0 ? "+" : ""}${r.real1yPct.toFixed(1)}%</span>
             <span class="chip chip-prv private-only">${r.source}</span>
           </div>
           <div class="range-wrap">
@@ -2141,14 +2157,14 @@
       document.querySelectorAll(".section-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-insights"));
       document.getElementById("realReturnPanel").scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    document.getElementById("rrInf").addEventListener("input", (e) => { rrCfg.inf = Number(e.target.value); saveRrCfg(); renderRealReturn(); });
-    document.getElementById("rrDivTax").addEventListener("input", (e) => { rrCfg.divTax = Number(e.target.value); saveRrCfg(); renderRealReturn(); });
-    document.getElementById("rrFees").addEventListener("input", (e) => { rrCfg.fees = Number(e.target.value); saveRrCfg(); renderRealReturn(); });
-    document.getElementById("rrLtcgOff").addEventListener("click", () => { rrCfg.ltcg = false; saveRrCfg(); renderRealReturn(); });
-    document.getElementById("rrLtcgOn").addEventListener("click", () => { rrCfg.ltcg = true; saveRrCfg(); renderRealReturn(); });
-    document.querySelectorAll("[data-rrinf]").forEach((b) => b.addEventListener("click", () => { rrCfg.inf = Number(b.dataset.rrinf); saveRrCfg(); renderRealReturn(); }));
-    document.querySelectorAll("[data-rrdt]").forEach((b) => b.addEventListener("click", () => { rrCfg.divTax = Number(b.dataset.rrdt); saveRrCfg(); renderRealReturn(); }));
-    document.querySelectorAll("[data-rrfee]").forEach((b) => b.addEventListener("click", () => { rrCfg.fees = Number(b.dataset.rrfee); saveRrCfg(); renderRealReturn(); }));
+    document.getElementById("rrInf").addEventListener("input", (e) => { rrCfg.inf = Number(e.target.value); saveRrCfg(); render(); });
+    document.getElementById("rrDivTax").addEventListener("input", (e) => { rrCfg.divTax = Number(e.target.value); saveRrCfg(); render(); });
+    document.getElementById("rrFees").addEventListener("input", (e) => { rrCfg.fees = Number(e.target.value); saveRrCfg(); render(); });
+    document.getElementById("rrLtcgOff").addEventListener("click", () => { rrCfg.ltcg = false; saveRrCfg(); render(); });
+    document.getElementById("rrLtcgOn").addEventListener("click", () => { rrCfg.ltcg = true; saveRrCfg(); render(); });
+    document.querySelectorAll("[data-rrinf]").forEach((b) => b.addEventListener("click", () => { rrCfg.inf = Number(b.dataset.rrinf); saveRrCfg(); render(); }));
+    document.querySelectorAll("[data-rrdt]").forEach((b) => b.addEventListener("click", () => { rrCfg.divTax = Number(b.dataset.rrdt); saveRrCfg(); render(); }));
+    document.querySelectorAll("[data-rrfee]").forEach((b) => b.addEventListener("click", () => { rrCfg.fees = Number(b.dataset.rrfee); saveRrCfg(); render(); }));
     document.getElementById("hmToggleBtn").addEventListener("click", () => {
       hmOpen = !hmOpen;
       applyHeatmapVisibility();
