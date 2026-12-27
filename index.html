@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investing with Danny</title>
+  <title>Danny Capital</title>
   <style>
     :root {
       --canvas: #f5f5f7;
@@ -784,8 +784,8 @@
   <div class="nav-wrap">
     <nav>
       <div class="brand-group">
-        <div class="brand-mark">ID</div>
-        <span class="brand" id="brandTrigger">Investing with Danny</span>
+        <div class="brand-mark">DC</div>
+        <span class="brand" id="brandTrigger">Danny Capital</span>
       </div>
       <div class="nav-right">
         <div class="market-pill" id="marketPill">
@@ -801,7 +801,7 @@
     <section class="hero">
       <div>
         <div class="eyebrow">Nifty 500 · Intelligent Research</div>
-        <h1>Investing with Danny</h1>
+        <h1>Danny Capital</h1>
         <p class="lead">
           15 high-conviction Indian large-cap businesses selected through intelligent Nifty 500 research
           for six-quarter quality persistence and valuation discipline.
@@ -929,7 +929,7 @@
   </main>
 
   <footer>
-    <span>Investing with Danny · Nifty 500 Intelligent Research</span>
+    <span>Danny Capital · Nifty 500 Intelligent Research</span>
     <span>Educational &amp; informational use only · Not investment advice</span>
   </footer>
 
@@ -957,8 +957,9 @@
   <script>
     const BASE_BUDGET = 100000;
     const FEED_URLS = [
-      "https://dineshreddymeka.github.io/investing-with-danny/prices.json",
-      "./prices.json"
+      "/api/quotes",
+      "./prices.json",
+      "https://dineshreddymeka.github.io/danny-capital/prices.json"
     ];
 
     // AES-256-GCM encrypted private attribution metadata (PBKDF2-SHA256, 200k iterations)
