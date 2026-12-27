@@ -215,7 +215,7 @@
     }
 
     /* Interactive SVG Chart */
-    .chart-box { position: relative; width: 100%; height: 210px; margin-top: 12px; }
+    .chart-box { position: relative; width: 100%; height: 172px; margin-top: 10px; }
     .chart-box svg { width: 100%; height: 100%; display: block; overflow: visible; }
     .chart-tooltip {
       position: absolute; top: 4px; left: 0; pointer-events: none;
@@ -435,8 +435,8 @@
     .wl-opt:hover { background: var(--canvas); }
 
     /* News Feed */
-    .news-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; }
-    .news-chips::-webkit-scrollbar { display: none; }
+    .news-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; }
+    .news-chips .preset { white-space: nowrap; flex-shrink: 0; }
     .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
     .news-card {
       background: var(--card); border: 1px solid var(--hairline); border-radius: 16px;
@@ -1081,7 +1081,7 @@
 
       drawAreaChart(svg, tip, dates, vals, {
         scale,
-        height: 210,
+        height: 172,
         compareVals: cmpObj,
         compareLabel: cmpMeta ? cmpMeta.name : heroCompare
       });
