@@ -1,58 +1,100 @@
 ﻿import json, urllib.request, urllib.parse
 from datetime import datetime, timezone
 
-SYMBOLS = [
-    "HDFCBANK", "ICICIBANK", "POWERGRID", "ITC", "HCLTECH",
-    "KOTAKBANK", "BAJAJHLDNG", "M&M", "COALINDIA", "INFY",
-    "AXISBANK", "BHARTIARTL", "SBILIFE", "SBIN", "CIPLA"
+HOLDINGS = [
+    ("HDFCBANK", 14), ("ICICIBANK", 7), ("POWERGRID", 30), ("ITC", 26),
+    ("HCLTECH", 5), ("KOTAKBANK", 13), ("BAJAJHLDNG", 1), ("M&M", 2),
+    ("COALINDIA", 17), ("INFY", 4), ("AXISBANK", 3), ("BHARTIARTL", 2),
+    ("SBILIFE", 2), ("SBIN", 3), ("CIPLA", 2)
 ]
 BENCHMARKS = [
     ("NIFTY50", "^NSEI", "Nifty 50"),
     ("NIFTY500", "^CRSLDX", "Nifty 500"),
     ("NIFTYBANK", "^NSEBANK", "Nifty Bank"),
+    ("SENSEX", "^BSESN", "Sensex"),
 ]
 
-def fetch_one(yahoo_sym):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(yahoo_sym)}?range=1y&interval=1d"
+def fetch_raw(yahoo_sym, rng="1y", interval="1d"):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(yahoo_sym)}?range={rng}&interval={interval}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    res = data["chart"]["result"][0]
+    return data["chart"]["result"][0]
+
+def summarize(res):
     meta = res["meta"]
-    closes = [c for c in res["indicators"]["quote"][0].get("close", []) if c is not None]
+    ts = res.get("timestamp", [])
+    raw_closes = res["indicators"]["quote"][0].get("close", [])
+    pairs = [(t, float(c)) for t, c in zip(ts, raw_closes) if c is not None]
+    closes = [c for _, c in pairs]
     price = float(meta["regularMarketPrice"])
-    prev = float(closes[-2]) if len(closes) >= 2 else float(meta.get("previousClose") or price)
-    first_1y = float(closes[0]) if closes else price
+    prev = closes[-2] if len(closes) >= 2 else float(meta.get("previousClose") or price)
+    first_1y = closes[0] if closes else price
     chg = round(price - prev, 2)
     chg_pct = round((chg / prev * 100.0), 2) if prev else 0.0
     ret_1y = round(((price - first_1y) / first_1y * 100.0), 2) if first_1y else 0.0
-    return {
+    summary = {
         "ltp": round(price, 2),
         "prevClose": round(prev, 2),
         "change": chg,
         "changePct": chg_pct,
         "price1yAgo": round(first_1y, 2),
         "return1yPct": ret_1y,
+        "dayHigh": round(float(meta.get("regularMarketDayHigh") or price), 2),
+        "dayLow": round(float(meta.get("regularMarketDayLow") or price), 2),
         "high52": round(float(meta.get("fiftyTwoWeekHigh") or price), 2),
         "low52": round(float(meta.get("fiftyTwoWeekLow") or price), 2),
+        "volume": int(meta.get("regularMarketVolume") or 0),
         "marketTime": int(meta.get("regularMarketTime") or 0),
     }
+    return summary, pairs
 
 quotes = {}
-for sym in SYMBOLS:
+series_map = {}
+for sym, qty in HOLDINGS:
     try:
-        quotes[sym] = fetch_one(f"{sym}.NS")
+        res = fetch_raw(f"{sym}.NS")
+        s, pairs = summarize(res)
+        quotes[sym] = s
+        series_map[sym] = (qty, {datetime.fromtimestamp(t, tz=timezone.utc).strftime("%Y-%m-%d"): c for t, c in pairs})
     except Exception as e:
         print(f"WARN {sym}: {e}")
 
 benchmarks = {}
+bench_series = {}
 for key, ysym, label in BENCHMARKS:
     try:
-        b = fetch_one(ysym)
+        res = fetch_raw(ysym)
+        b, pairs = summarize(res)
         b["name"] = label
         benchmarks[key] = b
+        bench_series[key] = {datetime.fromtimestamp(t, tz=timezone.utc).strftime("%Y-%m-%d"): c for t, c in pairs}
     except Exception as e:
         print(f"WARN {key}: {e}")
+
+# Build aligned 1Y portfolio value curve (sample down to ~130 points for compact JSON)
+all_dates = sorted(set.intersection(*(set(d.keys()) for _, d in series_map.values()))) if series_map else []
+# Downsample keeping last point
+step = max(1, len(all_dates) // 130)
+sampled_dates = all_dates[::step]
+if all_dates and sampled_dates[-1] != all_dates[-1]:
+    sampled_dates.append(all_dates[-1])
+
+port_vals = []
+for dt in sampled_dates:
+    val = sum(qty * d[dt] for qty, d in series_map.values())
+    port_vals.append(round(val, 2))
+
+b_curves = {}
+for key, dmap in bench_series.items():
+    vals = []
+    last = None
+    for dt in sampled_dates:
+        v = dmap.get(dt, last)
+        if v is not None:
+            last = v
+        vals.append(round(v, 2) if v is not None else None)
+    b_curves[key] = vals
 
 out = {
     "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -60,9 +102,14 @@ out = {
     "exchange": "NSE",
     "quotes": quotes,
     "benchmarks": benchmarks,
+    "history1y": {
+        "dates": sampled_dates,
+        "portfolio": port_vals,
+        "benchmarks": b_curves,
+    },
 }
 
 with open("prices.json", "w", encoding="utf-8") as f:
-    json.dump(out, f, indent=2)
+    json.dump(out, f, separators=(",", ":"))
 
-print(f"Wrote prices.json: {len(quotes)} stocks, {len(benchmarks)} benchmarks")
+print(f"Wrote prices.json: {len(quotes)} stocks, {len(benchmarks)} benchmarks, {len(sampled_dates)} 1Y pts")
