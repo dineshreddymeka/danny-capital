@@ -769,6 +769,27 @@
     .ext-btn.secondary { background: var(--canvas); color: var(--ink); border: 1px solid var(--hairline-strong); }
     .ext-btn:hover { opacity: 0.88; }
 
+    
+    /* Compare View */
+    .compare-view { display: none; margin-bottom: 24px; }
+    .compare-view.active { display: block; }
+    .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .cmp-bench { background: var(--card); border: 1px solid var(--hairline); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow-sm); }
+    .cmp-bench.highlight { border-color: var(--ink); box-shadow: var(--shadow-md); }
+    .cmp-name { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .cmp-ret { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .cmp-sub { font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .cmp-pickers { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .cmp-select {
+      background: var(--card); border: 1px solid var(--hairline-strong); border-radius: 999px;
+      padding: 7px 14px; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); outline: none; cursor: pointer;
+    }
+    .cmp-table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 13.5px; }
+    .cmp-table th, .cmp-table td { padding: 13px 16px; border-bottom: 1px solid var(--hairline); text-align: left; font-variant-numeric: tabular-nums; }
+    .cmp-table th { background: var(--card-muted); font-size: 12px; font-weight: 600; color: var(--muted); }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-metric-lbl { font-weight: 600; color: var(--ink-2); width: 28%; }
+
     @media (max-width: 860px) {
       .bento { grid-template-columns: 1fr; }
       .principles { grid-template-columns: 1fr; }
@@ -881,6 +902,7 @@
         <div class="view-toggle">
           <button class="v-btn active" data-view="table">Table</button>
           <button class="v-btn" data-view="cards">Cards</button>
+          <button class="v-btn" data-view="compare">Compare</button>
         </div>
       </div>
     </section>
@@ -911,6 +933,21 @@
     </section>
 
     <section class="cards-grid" id="cardsView"></section>
+
+    <section class="compare-view" id="compareView">
+      <div class="cmp-grid" id="benchCards"></div>
+      <div class="card">
+        <div class="card-kicker" style="margin-bottom:12px">Side-by-Side Stock Comparison</div>
+        <div class="cmp-pickers">
+          <select class="cmp-select" id="cmpSel0"></select>
+          <select class="cmp-select" id="cmpSel1"></select>
+          <select class="cmp-select" id="cmpSel2"></select>
+        </div>
+        <div class="table-scroll">
+          <table class="cmp-table" id="cmpTable"></table>
+        </div>
+      </div>
+    </section>
 
     <section class="principles">
       <div class="p-card">
@@ -979,7 +1016,10 @@
     let sortAsc = true;
     let viewMode = "table";
     let privateMap = null;
+    const DEFAULT_BENCHMARKS = {"NIFTY50":{"ltp":25280.4,"prevClose":25526.0,"change":-245.6,"changePct":-0.96,"price1yAgo":26142.1,"return1yPct":-3.3,"high52":26373.2,"low52":22179.9,"marketTime":1798107068,"name":"Nifty 50"},"NIFTY500":{"ltp":23664.05,"prevClose":23878.25,"change":-214.2,"changePct":-0.9,"price1yAgo":23850.25,"return1yPct":-0.78,"high52":24420.9,"low52":20385.65,"marketTime":1798107068,"name":"Nifty 500"},"NIFTYBANK":{"ltp":62977.1,"prevClose":62990.5,"change":-13.4,"changePct":-0.02,"price1yAgo":59183.6,"return1yPct":6.41,"high52":65193.4,"low52":49954.85,"marketTime":1798107068,"name":"Nifty Bank"}};
     let liveQuotes = {};
+    let liveBenchmarks = { ...DEFAULT_BENCHMARKS };
+    let cmpPicks = ['HDFCBANK', 'ICICIBANK', 'POWERGRID'];
     let feedUpdatedAt = null;
 
     const fmtINR = (n, d = 2) =>
@@ -1025,6 +1065,7 @@
           const data = await resp.json();
           if (data && data.quotes && Object.keys(data.quotes).length > 0) {
             liveQuotes = data.quotes;
+            if (data.benchmarks) liveBenchmarks = { ...liveBenchmarks, ...data.benchmarks };
             feedUpdatedAt = data.updatedAt || null;
             if (feedUpdatedAt) {
               const dt = new Date(feedUpdatedAt);
@@ -1302,6 +1343,7 @@
         </div>`;
       }).join("");
 
+      renderCompare(all, total, dayPct, ret1yTotal);
       document.querySelectorAll("#tbody tr[data-sym], #cardsView .stock-card[data-sym]").forEach((el) => {
         el.addEventListener("click", () => {
           const item = all.find((x) => x.symbol === el.dataset.sym);
@@ -1425,13 +1467,84 @@
       render();
     });
 
+    function renderCompare(all, total, dayPct, ret1yTotal) {
+      const bCards = document.getElementById("benchCards");
+      const items = [
+        { name: "Danny Capital (15)", ret1y: ret1yTotal, day: dayPct, val1L: 100000 * (1 + ret1yTotal / 100), hi: true, sub: "100% Large Cap · 15 Holdings" },
+        ...["NIFTY50", "NIFTY500", "NIFTYBANK"].map((k) => {
+          const b = liveBenchmarks[k];
+          if (!b) return null;
+          const alpha = ret1yTotal - b.return1yPct;
+          return {
+            name: b.name || k,
+            ret1y: b.return1yPct,
+            day: b.changePct,
+            val1L: 100000 * (1 + b.return1yPct / 100),
+            hi: false,
+            sub: `Index ${b.ltp.toLocaleString("en-IN", { maximumFractionDigits: 0 })} · Alpha ${alpha >= 0 ? "+" : ""}${alpha.toFixed(1)}%`
+          };
+        }).filter(Boolean)
+      ];
+      bCards.innerHTML = items.map((x) => {
+        const s = x.ret1y > 0 ? "+" : "";
+        const ds = x.day > 0 ? "+" : "";
+        const col = x.ret1y > 0 ? "var(--green)" : x.ret1y < 0 ? "var(--red)" : "var(--ink)";
+        return `
+          <div class="cmp-bench ${x.hi ? "highlight" : ""}">
+            <div class="cmp-name">${x.name}</div>
+            <div class="cmp-ret" style="color:${col}">${s}${x.ret1y.toFixed(2)}% <span style="font-size:12px;color:var(--muted);font-weight:500">1Y</span></div>
+            <div class="cmp-sub">1D: ${ds}${x.day.toFixed(2)}% · ₹1L → ${fmtINR(x.val1L, 0)}</div>
+            <div class="cmp-sub">${x.sub}</div>
+          </div>`;
+      }).join("");
+
+      const sels = [0, 1, 2].map((i) => document.getElementById("cmpSel" + i));
+      if (!sels[0].options.length) {
+        sels.forEach((sel, idx) => {
+          sel.innerHTML = all.map((s) => `<option value="${s.symbol}">${s.symbol} — ${s.name}</option>`).join("");
+          sel.value = cmpPicks[idx];
+          sel.addEventListener("change", () => { cmpPicks[idx] = sel.value; render(); });
+        });
+      }
+
+      const chosen = cmpPicks.map((sym) => all.find((x) => x.symbol === sym) || all[0]);
+      const metrics = [
+        ["Sector", (r) => r.sector],
+        ["Market Cap", (r) => r.cap],
+        ["Live Price (NSE)", (r) => fmtINR(r.ltp)],
+        ["1-Day Move", (r) => `${r.changePct > 0 ? "+" : ""}${r.changePct.toFixed(2)}%`],
+        ["365-Day (1Y) Return", (r) => `<strong style="color:${r.return1yPct > 0 ? "var(--green)" : r.return1yPct < 0 ? "var(--red)" : "var(--ink)"}">${r.return1yPct > 0 ? "+" : ""}${r.return1yPct.toFixed(2)}%</strong>`],
+        ["P/E Ratio", (r) => `${r.pe.toFixed(1)}x`],
+        ["52-Week Range", (r) => `₹${r.low52.toLocaleString("en-IN", { maximumFractionDigits: 0 })} – ₹${r.high52.toLocaleString("en-IN", { maximumFractionDigits: 0 })}`],
+        ["Portfolio Qty & Amount", (r) => `${r.qty} sh · ${fmtINR(r.amount)}`],
+        ["Portfolio Weight", (r) => `${r.weight.toFixed(2)}% (#${r.rank})`]
+      ];
+      if (privateMap) metrics.push(["Picked By (Private)", (r) => r.source || "—"]);
+
+      document.getElementById("cmpTable").innerHTML = `
+        <thead>
+          <tr>
+            <th>Metric</th>
+            ${chosen.map((c) => `<th>${c.symbol} · ${c.name}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${metrics.map(([lbl, fn]) => `
+            <tr>
+              <td class="cmp-metric-lbl">${lbl}</td>
+              ${chosen.map((c) => `<td>${fn(c)}</td>`).join("")}
+            </tr>`).join("")}
+        </tbody>`;
+    }
+
     document.querySelectorAll(".v-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".v-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         viewMode = btn.dataset.view;
-        document.getElementById("tableView").classList.toggle("hidden", viewMode === "cards");
+        document.getElementById("tableView").classList.toggle("hidden", viewMode !== "table");
         document.getElementById("cardsView").classList.toggle("active", viewMode === "cards");
+        document.getElementById("compareView").classList.toggle("active", viewMode === "compare");
       });
     });
 

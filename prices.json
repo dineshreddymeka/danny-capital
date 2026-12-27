@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T03:30:16Z",
+  "updatedAt": "2026-12-27T03:42:01Z",
   "currency": "INR",
   "exchange": "NSE",
   "quotes": {
@@ -167,6 +167,44 @@
       "high52": 1594.9,
       "low52": 1165.7,
       "marketTime": 1798106887
+    }
+  },
+  "benchmarks": {
+    "NIFTY50": {
+      "ltp": 25280.4,
+      "prevClose": 25526.0,
+      "change": -245.6,
+      "changePct": -0.96,
+      "price1yAgo": 26142.1,
+      "return1yPct": -3.3,
+      "high52": 26373.2,
+      "low52": 22179.9,
+      "marketTime": 1798107068,
+      "name": "Nifty 50"
+    },
+    "NIFTY500": {
+      "ltp": 23664.05,
+      "prevClose": 23878.25,
+      "change": -214.2,
+      "changePct": -0.9,
+      "price1yAgo": 23850.25,
+      "return1yPct": -0.78,
+      "high52": 24420.9,
+      "low52": 20385.65,
+      "marketTime": 1798107068,
+      "name": "Nifty 500"
+    },
+    "NIFTYBANK": {
+      "ltp": 62977.1,
+      "prevClose": 62990.5,
+      "change": -13.4,
+      "changePct": -0.02,
+      "price1yAgo": 59183.6,
+      "return1yPct": 6.41,
+      "high52": 65193.4,
+      "low52": 49954.85,
+      "marketTime": 1798107068,
+      "name": "Nifty Bank"
     }
   }
 }
