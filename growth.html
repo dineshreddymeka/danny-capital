@@ -355,8 +355,8 @@
         </div>
         <div class="val-row">
           <div class="hero-amount" id="heroDeployed">₹94,924</div>
-          <span class="delta-pill">1Y: +35.02%</span>
-          <span class="delta-plain">3Y: 34.10%/yr · 5Y: 38.76%/yr</span>
+          <span class="delta-pill">1Y: +48.99%</span>
+          <span class="delta-plain">3Y: 51.36%/yr · 5Y: 57.22%/yr · α +50.7% · β 0.84</span>
         </div>
         <div class="hero-sub" id="heroCash">₹5,076 cash left · 112 NSE shares · Equal-weight ~5% across 7 sectors · Max sector 16.2%</div>
       </div>
@@ -376,8 +376,18 @@
     <div class="metric-strip">
       <div class="m-card">
         <div class="m-lbl">Real 1Y (INR / USD)</div>
-        <div class="m-val pos">+28.6% / +27.4%</div>
+        <div class="m-val pos">+41.9% / +40.5%</div>
         <div class="m-sub">5% IN CPI · FX ₹92.93</div>
+      </div>
+      <div class="m-card">
+        <div class="m-lbl">Alpha (α) / Beta (β)</div>
+        <div class="m-val pos">+50.7% / 0.84</div>
+        <div class="m-sub">3Y α +45.6% · 5Y α +48.9%</div>
+      </div>
+      <div class="m-card">
+        <div class="m-lbl">Risk-to-Reward (R:R)</div>
+        <div class="m-val pos">3.96x Calmar</div>
+        <div class="m-sub">Sharpe 2.21 · Sortino 2.12</div>
       </div>
       <div class="m-card">
         <div class="m-lbl">Weighted ROE / ROIC</div>
@@ -385,19 +395,9 @@
         <div class="m-sub">Med 27.4% / 26.7%</div>
       </div>
       <div class="m-card">
-        <div class="m-lbl">Rev / Prof CAGR</div>
-        <div class="m-val pos">34.8% / 48.1%</div>
-        <div class="m-sub">Prof capped 75% (Med 44.2%)</div>
-      </div>
-      <div class="m-card">
         <div class="m-lbl">Harmonic P/E</div>
         <div class="m-val">41.7x</div>
-        <div class="m-sub">Median 54.2x</div>
-      </div>
-      <div class="m-card">
-        <div class="m-lbl">Beta / Volatility</div>
-        <div class="m-val">0.87 / 18.6%</div>
-        <div class="m-sub">Sharpe 1.54 · Avg corr 0.21</div>
+        <div class="m-sub">Median 54.2x · Vol 19.2%</div>
       </div>
       <div class="m-card">
         <div class="m-lbl">Max Sector · ENP</div>
@@ -441,7 +441,9 @@
               <th data-key="Wt" class="num">Weight</th>
               <th data-key="PE" class="num">P/E</th>
               <th data-key="ROE" class="num">ROE</th>
-              <th data-key="QProf" class="num">Qtr Prof</th>
+              <th data-key="Alpha" class="num">Alpha (α)</th>
+              <th data-key="Beta" class="num">Beta (β)</th>
+              <th data-key="RR" class="num">R:R</th>
               <th data-key="Tot1Y" class="num">1Y Return</th>
               <th data-key="CAGR3Y" class="num">3Y CAGR</th>
               <th data-key="CAGR5Y" class="num">5Y CAGR</th>
@@ -458,7 +460,7 @@
     <!-- TAB 2: COMPARE (1Y / 3Y / 5Y) -->
     <div class="tab-pane" id="tab-compare">
       <div class="card" style="margin-bottom:16px;">
-        <h3>Danny Growth 20 — Trailing 1Y, 3Y &amp; 5Y Wealth Growth (₹1,00,000 Base)</h3>
+        <h3>Danny Growth 20 — Trailing 1Y, 3Y &amp; 5Y Wealth Growth (₹1,00,000 Equal-Weight Base, incl. Dividends)</h3>
         <div class="table-wrap" style="border:none;">
           <table>
             <thead>
@@ -468,6 +470,8 @@
                 <th class="num">Cumulative Return</th>
                 <th class="num">Annualized CAGR</th>
                 <th class="num">Real INR CAGR (5% CPI)</th>
+                <th class="num">Alpha (α) / Beta (β)</th>
+                <th class="num">R:R (Calmar)</th>
                 <th class="num">₹1,00,000 → Today</th>
                 <th class="num">Nifty 50 (Same Window)</th>
               </tr>
@@ -476,35 +480,41 @@
               <tr>
                 <td><strong>1-Year</strong> (Dec '25 – Dec '26)</td>
                 <td>All 20/20 stocks (100% wt)</td>
-                <td class="num pos-txt">+35.02% (total)</td>
-                <td class="num pos-txt">+35.02%/yr</td>
-                <td class="num pos-txt">+28.59%/yr</td>
-                <td class="num"><strong>₹1,35,020</strong></td>
+                <td class="num pos-txt">+48.99% (total)</td>
+                <td class="num pos-txt">+48.99%/yr</td>
+                <td class="num pos-txt">+41.90%/yr</td>
+                <td class="num pos-txt">+50.68% / 0.84</td>
+                <td class="num pos-txt">3.96x</td>
+                <td class="num"><strong>₹1,48,991</strong></td>
                 <td class="num neg-txt">-3.30% (₹96,700)</td>
               </tr>
               <tr>
                 <td><strong>3-Year</strong> (Dec '23 – Dec '26)</td>
                 <td>17/20 seasoned stocks (85.1% wt)*</td>
-                <td class="num pos-txt">+141.15%</td>
-                <td class="num pos-txt">+34.10%/yr</td>
-                <td class="num pos-txt">+27.71%/yr</td>
-                <td class="num"><strong>₹2,41,153</strong></td>
-                <td class="num">+18.41% / 5.80%/yr</td>
+                <td class="num pos-txt">+246.73%</td>
+                <td class="num pos-txt">+51.36%/yr</td>
+                <td class="num pos-txt">+44.15%/yr</td>
+                <td class="num pos-txt">+45.58% / 1.03</td>
+                <td class="num pos-txt">2.02x</td>
+                <td class="num"><strong>₹3,46,730</strong></td>
+                <td class="num">+18.41% / 5.80%/yr (₹1,18,413)</td>
               </tr>
               <tr>
                 <td><strong>5-Year</strong> (Dec '21 – Dec '26)</td>
                 <td>16/20 seasoned stocks (80.6% wt)**</td>
-                <td class="num pos-txt">+414.51%</td>
-                <td class="num pos-txt">+38.76%/yr</td>
-                <td class="num pos-txt">+32.16%/yr</td>
-                <td class="num"><strong>₹5,14,509</strong></td>
-                <td class="num">+48.68% / 8.25%/yr</td>
+                <td class="num pos-txt">+860.70%</td>
+                <td class="num pos-txt">+57.22%/yr</td>
+                <td class="num pos-txt">+49.74%/yr</td>
+                <td class="num pos-txt">+48.93% / 1.02</td>
+                <td class="num pos-txt">2.21x</td>
+                <td class="num"><strong>₹9,60,696</strong></td>
+                <td class="num">+48.68% / 8.25%/yr (₹1,48,675)</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
-          *3Y excludes 3 post-Dec-2023 IPOs (PREMIERENE, RUBICON, GROWW). **5Y excludes those 3 plus NETWEB (Jul-2023 IPO) — zero back-extrapolation. All 4 newly listed stocks passed the same 5Y audited business compounding gates.
+          Methodology: ₹1,00,000 split equally at the start of each window (Buy &amp; Hold, cash dividends added on ex-date; R<sub>f</sub> = 6.5% India G-Sec). Cross-check: Daily-Rebalanced = +48.00% (1Y) / 48.25%/yr (3Y) / 55.11%/yr (5Y); Conservative Fixed-Shares (today's 112 shares held back) = +35.02% (₹1,35,019) / +143.22% (₹2,43,220) / +420.73% (₹5,20,729). *3Y excludes post-Dec-2023 IPOs (PREMIERENE, RUBICON, GROWW). **5Y also excludes NETWEB (Jul-2023 IPO) — zero back-extrapolation.
         </p>
       </div>
 
@@ -549,7 +559,7 @@
           <span class="step-num">Stage 3</span>
           <div class="step-count">41 → 20</div>
           <div class="step-title">Compounder Score &amp; Diversification</div>
-          <div class="step-desc">Ranked on 30% Capital Efficiency, 30% 5Y Financial Compounding, 20% 3Y/5Y Consistency, 10% Qtr Momentum, 10% PEG, capped at 3 stocks per sector (max sector 17.5%).</div>
+          <div class="step-desc">Ranked on 30% Capital Efficiency, 30% 5Y Financial Compounding, 20% 3Y/5Y Consistency, 10% Qtr Momentum, 10% PEG, capped at 3 stocks per sector (max sector 16.2%).</div>
         </div>
         <div class="step-card">
           <span class="step-num">Stage 4</span>
@@ -567,7 +577,7 @@
               <tr><th>Dimension</th><th>Quarters Considered</th><th>Exact Dataset Window</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Long-Term Financial &amp; Price Compounding</strong></td><td><strong>20 quarters (5 full years)</strong></td><td>FY22–FY26 audited financials &amp; Dec 2021–Dec 2026 NSE prices (20/20 stocks)</td></tr>
+              <tr><td><strong>Long-Term Financial &amp; Price Compounding</strong></td><td><strong>20 quarters (5 full years)</strong></td><td>FY22–FY26 audited financials (20/20) &amp; Dec 2021–Dec 2026 NSE prices (16/20 seasoned + 4 recent IPOs)</td></tr>
               <tr><td><strong>Mutual Fund Ownership Trend</strong></td><td><strong>5 quarters</strong></td><td>Sep '25 → Dec '25 → Mar '26 → Jun '26 → Sep '26</td></tr>
               <tr><td><strong>Scheme Holding Persistence</strong></td><td><strong>2 quarters (4 months)</strong></td><td>Aug '26 → Sep '26 → Oct '26 → Nov '26 monthly fund disclosures</td></tr>
               <tr><td><strong>Earnings Engine Check</strong></td><td><strong>Latest 1 quarter YoY</strong></td><td>Sep '26 quarter vs Sep '25 quarter (both revenue &amp; profit &gt; +8%)</td></tr>
@@ -617,8 +627,8 @@
         </div>
         <div class="cut-card">
           <span class="cut-tag">Thin Fund Breadth</span>
-          <h4>HONASA · ACE · CEMPRO</h4>
-          <p>Held by only 2 tracked funds each; kept PGIL as the sole 1-fund outlier (+5.9% 5Q fund buying).</p>
+          <h4>HONASA · CEMPRO · CAPLIPOINT</h4>
+          <p>Cut for weaker multi-year growth acceleration or thin institutional sponsorship vs. selected compounders.</p>
         </div>
         <div class="cut-card">
           <span class="cut-tag">Cyclical / Bubble Cut</span>
@@ -630,6 +640,69 @@
 
     <!-- TAB 4: RISK & STRESS TEST -->
     <div class="tab-pane" id="tab-risk">
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Risk-to-Reward, Jensen's Alpha (α) &amp; Beta (β) vs Nifty 50 (R<sub>f</sub> = 6.5%)</h3>
+        <div class="table-wrap" style="border:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Horizon</th>
+                <th class="num">Jensen's Alpha (α)</th>
+                <th class="num">Beta (β)</th>
+                <th class="num">Up / Down β</th>
+                <th class="num">Sharpe</th>
+                <th class="num">Sortino</th>
+                <th class="num">Calmar (R:R)</th>
+                <th class="num">Info Ratio</th>
+                <th class="num">Max DD</th>
+                <th class="num">Up / Down Capture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1-Year (20/20)</strong></td>
+                <td class="num pos-txt"><strong>+50.68%/yr</strong></td>
+                <td class="num">0.84</td>
+                <td class="num">0.64 / 1.09</td>
+                <td class="num pos-txt"><strong>2.21</strong></td>
+                <td class="num pos-txt">2.12</td>
+                <td class="num pos-txt"><strong>3.96x</strong></td>
+                <td class="num pos-txt">3.53</td>
+                <td class="num neg-txt">-12.38%</td>
+                <td class="num pos-txt">108% / 57% (1.87x)</td>
+              </tr>
+              <tr>
+                <td><strong>3-Year (17/20)</strong></td>
+                <td class="num pos-txt"><strong>+45.58%/yr</strong></td>
+                <td class="num">1.03</td>
+                <td class="num">0.72 / 1.32</td>
+                <td class="num pos-txt"><strong>1.97</strong></td>
+                <td class="num pos-txt">1.82</td>
+                <td class="num pos-txt"><strong>2.02x</strong></td>
+                <td class="num pos-txt">2.53</td>
+                <td class="num neg-txt">-25.47%</td>
+                <td class="num pos-txt">127% / 79% (1.62x)</td>
+              </tr>
+              <tr>
+                <td><strong>5-Year (16/20)</strong></td>
+                <td class="num pos-txt"><strong>+48.93%/yr</strong></td>
+                <td class="num">1.02</td>
+                <td class="num">0.78 / 1.35</td>
+                <td class="num pos-txt"><strong>2.24</strong></td>
+                <td class="num pos-txt">2.05</td>
+                <td class="num pos-txt"><strong>2.21x</strong></td>
+                <td class="num pos-txt">2.76</td>
+                <td class="num neg-txt">-25.86%</td>
+                <td class="num pos-txt">123% / 73% (1.68x)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
+          Computed on Equal-Weight Buy &amp; Hold daily NAV (incl. dividends) vs Nifty 50 (^NSEI) using 6.5% India risk-free rate. Treynor Ratio: 50.8% (1Y) · 43.7% (3Y) · 49.6% (5Y). Portfolio captures 108–127% of Nifty up-days while limiting down-day capture to 57–79%.
+        </p>
+      </div>
+
       <div class="two-col">
         <div class="card">
           <h3>Sector Allocation &amp; Volatility Share</h3>
@@ -669,10 +742,10 @@
       <div class="card">
         <h3>Honest Caveats &amp; Thesis Invalidation Rules</h3>
         <ul class="caveat-list">
-          <li><strong>Hindsight Bias:</strong> Huge 1Y winners (RUBICON +210%, ACUTAAS +175%, PGIL +114%) lift the trailing backtest; future returns depend on sustaining earnings.</li>
-          <li><strong>Valuation Risk:</strong> Harmonic P/E of 39.0x (~2.4× Core 15) means multiple compression hits harder if profit growth stalls.</li>
-          <li><strong>Shorter Listing History:</strong> GROWW, RUBICON, IGIL, PREMIERENE, and NETWEB have &lt;3Y NSE price history (beta proxies used in older crash replays).</li>
-          <li><strong>Re-Screen Triggers:</strong> 2 straight quarters of falling profit at 4+ holdings; any stock &gt;8% or sector &gt;30%; 2 consecutive months of net institutional selling; or falling &gt;1.2× Nifty in a &gt;20% market correction.</li>
+          <li><strong>Hindsight Bias:</strong> Huge 1Y winners (RUBICON +210%, ACUTAAS +175%, MCX +82%) lift the trailing backtest; future returns depend on sustaining earnings.</li>
+          <li><strong>Valuation Risk:</strong> Harmonic P/E of 41.7x (~2.1× Core 15) means multiple compression hits harder if profit growth stalls.</li>
+          <li><strong>Shorter Listing History:</strong> GROWW, RUBICON, PREMIERENE, and NETWEB have &lt;5Y NSE price history (excluded from 3Y/5Y CAGRs with zero back-extrapolation; beta proxies used in older crash replays).</li>
+          <li><strong>Re-Screen Triggers:</strong> 2 straight quarters of falling profit at 4+ holdings; any stock &gt;8.5% or sector &gt;25%; 2 consecutive months of net institutional selling; or falling &gt;1.2× Nifty in a &gt;20% market correction.</li>
         </ul>
       </div>
     </div>
@@ -703,26 +776,26 @@
 
   <script>
     const HOLDINGS = [
-      {Ticker:"GVT&D", Company:"GE Vernova T&D India Ltd.", Sector:"Clean Energy & Grid", Cap:"Large", Price:4048.00, Qty1L:1, PE:72.1, ROE:53.4, ROIC:53.3, RevCAGR:12.4, ProfCAGR:82.9, QProf:44.0, Tot1Y:28.3, CAGR3Y:105.9, CAGR5Y:100.5, Beta:0.63, Why:"Debt-free (0.01 D/E) power transmission grid capex leader; 53.3% ROIC and 100.5% 5Y stock CAGR."},
-      {Ticker:"TDPOWERSYS", Company:"TD Power Systems Ltd.", Sector:"Clean Energy & Grid", Cap:"Small", Price:621.70, Qty1L:8, PE:57.4, ROE:29.4, ROIC:29.4, RevCAGR:25.6, ProfCAGR:39.5, QProf:105.6, Tot1Y:72.8, CAGR3Y:66.9, CAGR5Y:73.1, Beta:0.56, Why:"Zero-debt AC generator exporter listed since 2011; 73.1% 5Y stock CAGR, +106% Qtr profit, low 0.56 beta."},
-      {Ticker:"PREMIERENE", Company:"Premier Energies Ltd.", Sector:"Clean Energy & Grid", Cap:"Mid", Price:703.35, Qty1L:7, PE:17.9, ROE:41.0, ROIC:28.0, RevCAGR:62.0, ProfCAGR:130.0, QProf:30.8, Tot1Y:-20.5, CAGR3Y:null, CAGR5Y:null, Beta:0.64, Why:"Newly listed (Sep '24) integrated solar cell leader at 17.9x P/E (vs 40x sector), 41% ROE, 12 funds, +5.4% 5Q MF buying."},
-      {Ticker:"BEL", Company:"Bharat Electronics Ltd.", Sector:"Tech, AI & Defence", Cap:"Large", Price:412.40, Qty1L:12, PE:47.1, ROE:26.8, ROIC:26.7, RevCAGR:14.3, ProfCAGR:23.6, QProf:19.8, Tot1Y:3.7, CAGR3Y:33.1, CAGR5Y:43.4, Beta:0.76, Why:"30-year debt-free defence electronics compounder (23 tracked funds); 26.7% ROIC and 43.4% 5Y stock CAGR."},
-      {Ticker:"COFORGE", Company:"Coforge Ltd.", Sector:"Tech, AI & Defence", Cap:"Mid", Price:2180.00, Qty1L:2, PE:42.8, ROE:13.5, ROIC:11.5, RevCAGR:28.6, ProfCAGR:27.8, QProf:42.2, Tot1Y:25.9, CAGR3Y:20.1, CAGR5Y:14.1, Beta:0.87, Why:"20-year listed IT/ER&D grower outpacing legacy peers (+54% Qtr rev, +42% Qtr profit); natural USD hedge."},
-      {Ticker:"NETWEB", Company:"Netweb Technologies India Ltd.", Sector:"Tech, AI & Defence", Cap:"Small", Price:4275.60, Qty1L:1, PE:67.5, ROE:27.3, ROIC:27.1, RevCAGR:72.5, ProfCAGR:90.4, QProf:334.8, Tot1Y:34.0, CAGR3Y:51.9, CAGR5Y:null, Beta:0.74, Why:"Newly listed (Jul '23) AI supercomputing & server leader; 72.5% rev CAGR, +335% Qtr profit, 0.16 D/E."},
-      {Ticker:"BSE", Company:"BSE Ltd.", Sector:"Capital Markets & Wealth", Cap:"Large", Price:4251.00, Qty1L:1, PE:56.2, ROE:46.8, ROIC:46.8, RevCAGR:51.1, ProfCAGR:76.7, QProf:45.0, Tot1Y:59.5, CAGR3Y:76.5, CAGR5Y:83.1, Beta:1.22, Why:"Debt-free exchange duopoly listed since 2017; 46.8% ROIC, 76.7% 5Y profit CAGR, 83.1% 5Y stock CAGR."},
-      {Ticker:"MCX", Company:"Multi Commodity Exchange of India", Sector:"Capital Markets & Wealth", Cap:"Large", Price:3940.00, Qty1L:1, PE:55.7, ROE:64.3, ROIC:64.2, RevCAGR:36.4, ProfCAGR:42.7, QProf:130.2, Tot1Y:82.4, CAGR3Y:84.0, CAGR5Y:65.6, Beta:0.83, Why:"14-year commodity derivatives monopoly; highest ROIC in book (64.2%) with +130% Qtr profit surge."},
-      {Ticker:"GROWW", Company:"Billionbrains Garage Ventures Ltd.", Sector:"Capital Markets & Wealth", Cap:"Large", Price:239.82, Qty1L:21, PE:56.0, ROE:28.5, ROIC:28.3, RevCAGR:83.2, ProfCAGR:66.0, QProf:53.8, Tot1Y:46.6, CAGR3Y:null, CAGR5Y:null, Beta:1.20, Why:"Newly listed (Nov '25) asset-light retail wealth leader (0.01 D/E, 62% OPM, 83% rev CAGR, 16 funds)."},
-      {Ticker:"ACUTAAS", Company:"Ami Organics Ltd.", Sector:"Healthcare & Spec Chem", Cap:"Mid", Price:4540.00, Qty1L:1, PE:85.0, ROE:26.9, ROIC:26.7, RevCAGR:31.8, ProfCAGR:45.8, QProf:71.4, Tot1Y:174.8, CAGR3Y:96.3, CAGR5Y:57.6, Beta:0.64, Why:"Debt-free (0.01 D/E) pharma & battery/semicon specialty chemicals; 36.5% OPM, 57.6% 5Y stock CAGR."},
-      {Ticker:"AJANTPHARM", Company:"Ajanta Pharma Ltd.", Sector:"Healthcare & Spec Chem", Cap:"Mid", Price:3312.80, Qty1L:2, PE:32.8, ROE:27.5, ROIC:27.3, RevCAGR:13.8, ProfCAGR:10.1, QProf:49.2, Tot1Y:22.3, CAGR3Y:19.0, CAGR5Y:18.5, Beta:0.43, Why:"25-year branded pharma compounder (0.03 D/E, 27.3% ROIC, zero fund trims, ultra-low 0.43 beta)."},
-      {Ticker:"RUBICON", Company:"Rubicon Research Ltd.", Sector:"Healthcare & Spec Chem", Cap:"Mid", Price:2098.70, Qty1L:2, PE:107.6, ROE:31.5, ROIC:25.4, RevCAGR:52.0, ProfCAGR:155.0, QProf:67.9, Tot1Y:210.2, CAGR3Y:null, CAGR5Y:null, Beta:0.31, Why:"Newly listed (Oct '25) US specialty pharma R&D compounder; 52% rev CAGR, +68% Qtr profit, 9 funds, 0.31 beta."},
-      {Ticker:"TVSMOTOR", Company:"TVS Motor Company Ltd.", Sector:"Autos & EV", Cap:"Large", Price:4240.00, Qty1L:1, PE:52.6, ROE:39.3, ROIC:14.2, RevCAGR:23.3, ProfCAGR:38.4, QProf:46.4, Tot1Y:16.0, CAGR3Y:29.2, CAGR5Y:47.3, Beta:1.17, Why:"25-year 2W & EV scooter leader compounding at 39.3% ROE, 38.4% 5Y profit CAGR, and 47.3% 5Y stock CAGR."},
-      {Ticker:"MINDACORP", Company:"Minda Corporation Ltd.", Sector:"Autos & EV", Cap:"Small", Price:815.90, Qty1L:6, PE:34.9, ROE:20.7, ROIC:16.9, RevCAGR:21.3, ProfCAGR:46.8, QProf:73.8, Tot1Y:39.2, CAGR3Y:28.6, CAGR5Y:37.3, Beta:1.04, Why:"15-year EV wiring & mechatronics compounder below sector P/E (34.9x vs 39.5x); 37.3% 5Y stock CAGR."},
-      {Ticker:"SJS", Company:"S.J.S Enterprises Ltd.", Sector:"Autos & EV", Cap:"Small", Price:2166.50, Qty1L:2, PE:31.3, ROE:25.8, ROIC:25.5, RevCAGR:30.6, ProfCAGR:29.0, QProf:34.8, Tot1Y:23.8, CAGR3Y:51.7, CAGR5Y:43.8, Beta:1.20, Why:"Debt-free (0.02 D/E) auto/appliance aesthetics leader; 25.5% ROIC, +4.9% 5Q fund buying, 43.8% 5Y CAGR."},
-      {Ticker:"TITAN", Company:"Titan Company Ltd.", Sector:"Consumer & Hospitality", Cap:"Large", Price:4776.00, Qty1L:1, PE:60.3, ROE:45.3, ROIC:38.0, RevCAGR:32.2, ProfCAGR:39.1, QProf:113.7, Tot1Y:22.6, CAGR3Y:9.6, CAGR5Y:15.5, Beta:0.98, Why:"30-year Indian jewellery/lifestyle wealth creator; 45.3% ROE, 38.0% ROIC, +114% Qtr profit YoY."},
-      {Ticker:"KALYANKJIL", Company:"Kalyan Jewellers India Ltd.", Sector:"Consumer & Hospitality", Cap:"Mid", Price:717.30, Qty1L:7, PE:46.3, ROE:26.7, ROIC:20.7, RevCAGR:33.1, ProfCAGR:56.7, QProf:64.0, Tot1Y:47.7, CAGR3Y:29.1, CAGR5Y:60.3, Beta:1.22, Why:"Asset-light franchise jewellery rollout compounding at 33% 5Y rev CAGR, 57% profit CAGR, 60.3% 5Y stock CAGR."},
-      {Ticker:"INDHOTEL", Company:"The Indian Hotels Company Ltd.", Sector:"Consumer & Hospitality", Cap:"Large", Price:880.00, Qty1L:6, PE:56.7, ROE:17.5, ROIC:14.0, RevCAGR:43.8, ProfCAGR:31.0, QProf:20.1, Tot1Y:19.3, CAGR3Y:26.1, CAGR5Y:37.9, Beta:1.20, Why:"Tata-backed luxury hospitality leader (0.25 D/E, 14 funds); 43.8% 5Y rev CAGR and 37.9% 5Y stock CAGR."},
-      {Ticker:"ADANIPOWER", Company:"Adani Power Ltd.", Sector:"Power & Infra", Cap:"Large", Price:191.00, Qty1L:26, PE:20.2, ROE:26.9, ROIC:16.5, RevCAGR:15.2, ProfCAGR:248.2, QProf:141.5, Tot1Y:33.4, CAGR3Y:23.1, CAGR5Y:57.5, Beta:0.93, Why:"17-year listed baseload power compounder at 20.2x P/E, 26.9% ROE, and 57.5% 5Y stock CAGR."},
-      {Ticker:"ACE", Company:"Action Construction Equipment Ltd.", Sector:"Power & Infra", Cap:"Small", Price:1323.20, Qty1L:4, PE:30.8, ROE:25.2, ROIC:25.1, RevCAGR:21.7, ProfCAGR:39.1, QProf:82.4, Tot1Y:37.9, CAGR3Y:15.8, CAGR5Y:44.4, Beta:0.92, Why:"20-year crane & infra equipment leader (0.07 D/E, 25.1% ROIC, 30.8x vs 44x sector); 44.4% 5Y stock CAGR."}
+      {Ticker:"GVT&D", Company:"GE Vernova T&D India Ltd.", Sector:"Clean Energy & Grid", Cap:"Large", Price:4048.00, Qty1L:1, PE:72.1, ROE:53.4, ROIC:53.3, RevCAGR:12.4, ProfCAGR:82.9, QProf:44.0, Tot1Y:28.3, CAGR3Y:105.9, CAGR5Y:100.5, Beta:0.63, Alpha:27.9, Sharpe:0.48, Sortino:0.51, MaxDD:-33.0, RR:0.86, Why:"Debt-free (0.01 D/E) power transmission grid capex leader; 53.3% ROIC and 100.5% 5Y stock CAGR."},
+      {Ticker:"TDPOWERSYS", Company:"TD Power Systems Ltd.", Sector:"Clean Energy & Grid", Cap:"Small", Price:621.70, Qty1L:8, PE:57.4, ROE:29.4, ROIC:29.4, RevCAGR:25.6, ProfCAGR:39.5, QProf:105.6, Tot1Y:72.8, CAGR3Y:66.9, CAGR5Y:73.1, Beta:0.56, Alpha:71.7, Sharpe:1.16, Sortino:1.20, MaxDD:-30.7, RR:2.37, Why:"Zero-debt AC generator exporter listed since 2011; 73.1% 5Y stock CAGR, +106% Qtr profit, low 0.56 beta."},
+      {Ticker:"PREMIERENE", Company:"Premier Energies Ltd.", Sector:"Clean Energy & Grid", Cap:"Mid", Price:703.35, Qty1L:7, PE:17.9, ROE:41.0, ROIC:28.0, RevCAGR:62.0, ProfCAGR:130.0, QProf:30.8, Tot1Y:-20.5, CAGR3Y:null, CAGR5Y:null, Beta:0.63, Alpha:-20.8, Sharpe:-0.78, Sortino:-0.72, MaxDD:-37.9, RR:-0.54, Why:"Newly listed (Sep '24) integrated solar cell leader at 17.9x P/E (vs 40x sector), 41% ROE, 12 funds, +5.4% 5Q MF buying."},
+      {Ticker:"BEL", Company:"Bharat Electronics Ltd.", Sector:"Tech, AI & Defence", Cap:"Large", Price:412.40, Qty1L:12, PE:47.1, ROE:26.8, ROIC:26.7, RevCAGR:14.3, ProfCAGR:23.6, QProf:19.8, Tot1Y:3.7, CAGR3Y:33.1, CAGR5Y:43.4, Beta:0.75, Alpha:4.6, Sharpe:-0.11, Sortino:-0.12, MaxDD:-22.5, RR:0.17, Why:"30-year debt-free defence electronics compounder (23 tracked funds); 26.7% ROIC and 43.4% 5Y stock CAGR."},
+      {Ticker:"COFORGE", Company:"Coforge Ltd.", Sector:"Tech, AI & Defence", Cap:"Mid", Price:2180.00, Qty1L:2, PE:42.8, ROE:13.5, ROIC:11.5, RevCAGR:28.6, ProfCAGR:27.8, QProf:42.2, Tot1Y:25.9, CAGR3Y:20.1, CAGR5Y:14.1, Beta:0.87, Alpha:28.0, Sharpe:0.49, Sortino:0.54, MaxDD:-38.0, RR:0.68, Why:"20-year listed IT/ER&D grower outpacing legacy peers (+54% Qtr rev, +42% Qtr profit); natural USD hedge."},
+      {Ticker:"NETWEB", Company:"Netweb Technologies India Ltd.", Sector:"Tech, AI & Defence", Cap:"Small", Price:4275.60, Qty1L:1, PE:67.5, ROE:27.3, ROIC:27.1, RevCAGR:72.5, ProfCAGR:90.4, QProf:334.8, Tot1Y:34.0, CAGR3Y:51.9, CAGR5Y:null, Beta:0.74, Alpha:34.7, Sharpe:0.54, Sortino:0.61, MaxDD:-32.7, RR:1.04, Why:"Newly listed (Jul '23) AI supercomputing & server leader; 72.5% rev CAGR, +335% Qtr profit, 0.16 D/E."},
+      {Ticker:"BSE", Company:"BSE Ltd.", Sector:"Capital Markets & Wealth", Cap:"Large", Price:4251.00, Qty1L:1, PE:56.2, ROE:46.8, ROIC:46.8, RevCAGR:51.1, ProfCAGR:76.7, QProf:45.0, Tot1Y:59.5, CAGR3Y:76.5, CAGR5Y:83.1, Beta:1.22, Alpha:65.0, Sharpe:1.41, Sortino:1.60, MaxDD:-30.6, RR:1.95, Why:"Debt-free exchange duopoly listed since 2017; 46.8% ROIC, 76.7% 5Y profit CAGR, 83.1% 5Y stock CAGR."},
+      {Ticker:"MCX", Company:"Multi Commodity Exchange of India", Sector:"Capital Markets & Wealth", Cap:"Large", Price:3940.00, Qty1L:1, PE:55.7, ROE:64.3, ROIC:64.2, RevCAGR:36.4, ProfCAGR:42.7, QProf:130.2, Tot1Y:82.4, CAGR3Y:84.0, CAGR5Y:65.6, Beta:0.83, Alpha:84.0, Sharpe:1.88, Sortino:2.00, MaxDD:-24.5, RR:3.36, Why:"14-year commodity derivatives monopoly; highest ROIC in book (64.2%) with +130% Qtr profit surge."},
+      {Ticker:"GROWW", Company:"Billionbrains Garage Ventures Ltd.", Sector:"Capital Markets & Wealth", Cap:"Large", Price:239.82, Qty1L:21, PE:56.0, ROE:28.5, ROIC:28.3, RevCAGR:83.2, ProfCAGR:66.0, QProf:53.8, Tot1Y:46.6, CAGR3Y:null, CAGR5Y:null, Beta:1.20, Alpha:51.8, Sharpe:1.01, Sortino:1.08, MaxDD:-18.7, RR:2.49, Why:"Newly listed (Nov '25) asset-light retail wealth leader (0.01 D/E, 62% OPM, 83% rev CAGR, 16 funds)."},
+      {Ticker:"ACUTAAS", Company:"Ami Organics Ltd.", Sector:"Healthcare & Spec Chem", Cap:"Mid", Price:4540.00, Qty1L:1, PE:85.0, ROE:26.9, ROIC:26.7, RevCAGR:31.8, ProfCAGR:45.8, QProf:71.4, Tot1Y:174.8, CAGR3Y:96.3, CAGR5Y:57.6, Beta:0.64, Alpha:174.5, Sharpe:3.70, Sortino:3.91, MaxDD:-17.5, RR:9.97, Why:"Debt-free (0.01 D/E) pharma & battery/semicon specialty chemicals; 36.5% OPM, 57.6% 5Y stock CAGR."},
+      {Ticker:"AJANTPHARM", Company:"Ajanta Pharma Ltd.", Sector:"Healthcare & Spec Chem", Cap:"Mid", Price:3312.80, Qty1L:2, PE:32.8, ROE:27.5, ROIC:27.3, RevCAGR:13.8, ProfCAGR:10.1, QProf:49.2, Tot1Y:22.3, CAGR3Y:19.0, CAGR5Y:18.5, Beta:0.43, Alpha:20.0, Sharpe:0.61, Sortino:0.70, MaxDD:-13.2, RR:1.70, Why:"25-year branded pharma compounder (0.03 D/E, 27.3% ROIC, zero fund trims, ultra-low 0.43 beta)."},
+      {Ticker:"RUBICON", Company:"Rubicon Research Ltd.", Sector:"Healthcare & Spec Chem", Cap:"Mid", Price:2098.70, Qty1L:2, PE:107.6, ROE:31.5, ROIC:25.4, RevCAGR:52.0, ProfCAGR:155.0, QProf:67.9, Tot1Y:210.2, CAGR3Y:null, CAGR5Y:null, Beta:0.31, Alpha:206.7, Sharpe:4.54, Sortino:6.03, MaxDD:-23.4, RR:8.97, Why:"Newly listed (Oct '25) US specialty pharma R&D compounder; 52% rev CAGR, +68% Qtr profit, 9 funds, 0.31 beta."},
+      {Ticker:"TVSMOTOR", Company:"TVS Motor Company Ltd.", Sector:"Autos & EV", Cap:"Large", Price:4240.00, Qty1L:1, PE:52.6, ROE:39.3, ROIC:14.2, RevCAGR:23.3, ProfCAGR:38.4, QProf:46.4, Tot1Y:16.0, CAGR3Y:29.2, CAGR5Y:47.3, Beta:1.16, Alpha:20.9, Sharpe:0.32, Sortino:0.35, MaxDD:-16.7, RR:0.96, Why:"25-year 2W & EV scooter leader compounding at 39.3% ROE, 38.4% 5Y profit CAGR, and 47.3% 5Y stock CAGR."},
+      {Ticker:"MINDACORP", Company:"Minda Corporation Ltd.", Sector:"Autos & EV", Cap:"Small", Price:815.90, Qty1L:6, PE:34.9, ROE:20.7, ROIC:16.9, RevCAGR:21.3, ProfCAGR:46.8, QProf:73.8, Tot1Y:39.2, CAGR3Y:28.6, CAGR5Y:37.3, Beta:1.04, Alpha:42.8, Sharpe:0.97, Sortino:1.13, MaxDD:-20.2, RR:1.94, Why:"15-year EV wiring & mechatronics compounder below sector P/E (34.9x vs 39.5x); 37.3% 5Y stock CAGR."},
+      {Ticker:"SJS", Company:"S.J.S Enterprises Ltd.", Sector:"Autos & EV", Cap:"Small", Price:2166.50, Qty1L:2, PE:31.3, ROE:25.8, ROIC:25.5, RevCAGR:30.6, ProfCAGR:29.0, QProf:34.8, Tot1Y:23.8, CAGR3Y:51.7, CAGR5Y:43.8, Beta:1.20, Alpha:29.1, Sharpe:0.44, Sortino:0.48, MaxDD:-26.8, RR:0.89, Why:"Debt-free (0.02 D/E) auto/appliance aesthetics leader; 25.5% ROIC, +4.9% 5Q fund buying, 43.8% 5Y CAGR."},
+      {Ticker:"TITAN", Company:"Titan Company Ltd.", Sector:"Consumer & Hospitality", Cap:"Large", Price:4776.00, Qty1L:1, PE:60.3, ROE:45.3, ROIC:38.0, RevCAGR:32.2, ProfCAGR:39.1, QProf:113.7, Tot1Y:22.6, CAGR3Y:9.6, CAGR5Y:15.5, Beta:0.98, Alpha:25.7, Sharpe:0.63, Sortino:0.67, MaxDD:-16.8, RR:1.34, Why:"30-year Indian jewellery/lifestyle wealth creator; 45.3% ROE, 38.0% ROIC, +114% Qtr profit YoY."},
+      {Ticker:"KALYANKJIL", Company:"Kalyan Jewellers India Ltd.", Sector:"Consumer & Hospitality", Cap:"Mid", Price:717.30, Qty1L:7, PE:46.3, ROE:26.7, ROIC:20.7, RevCAGR:33.1, ProfCAGR:56.7, QProf:64.0, Tot1Y:47.7, CAGR3Y:29.1, CAGR5Y:60.3, Beta:1.22, Alpha:53.2, Sharpe:0.79, Sortino:0.95, MaxDD:-36.5, RR:1.31, Why:"Asset-light franchise jewellery rollout compounding at 33% 5Y rev CAGR, 57% profit CAGR, 60.3% 5Y stock CAGR."},
+      {Ticker:"INDHOTEL", Company:"The Indian Hotels Company Ltd.", Sector:"Consumer & Hospitality", Cap:"Large", Price:880.00, Qty1L:6, PE:56.7, ROE:17.5, ROIC:14.0, RevCAGR:43.8, ProfCAGR:31.0, QProf:20.1, Tot1Y:19.3, CAGR3Y:26.1, CAGR5Y:37.9, Beta:1.20, Alpha:24.6, Sharpe:0.50, Sortino:0.50, MaxDD:-23.7, RR:0.81, Why:"Tata-backed luxury hospitality leader (0.25 D/E, 14 funds); 43.8% 5Y rev CAGR and 37.9% 5Y stock CAGR."},
+      {Ticker:"ADANIPOWER", Company:"Adani Power Ltd.", Sector:"Power & Infra", Cap:"Large", Price:191.00, Qty1L:26, PE:20.2, ROE:26.9, ROIC:16.5, RevCAGR:15.2, ProfCAGR:248.2, QProf:141.5, Tot1Y:33.4, CAGR3Y:23.1, CAGR5Y:57.5, Beta:0.93, Alpha:36.0, Sharpe:0.76, Sortino:0.86, MaxDD:-26.9, RR:1.24, Why:"17-year listed baseload power compounder at 20.2x P/E, 26.9% ROE, and 57.5% 5Y stock CAGR."},
+      {Ticker:"ACE", Company:"Action Construction Equipment Ltd.", Sector:"Power & Infra", Cap:"Small", Price:1323.20, Qty1L:4, PE:30.8, ROE:25.2, ROIC:25.1, RevCAGR:21.7, ProfCAGR:39.1, QProf:82.4, Tot1Y:37.9, CAGR3Y:15.8, CAGR5Y:44.4, Beta:0.92, Alpha:40.5, Sharpe:0.88, Sortino:0.99, MaxDD:-23.3, RR:1.63, Why:"20-year crane & infra equipment leader (0.07 D/E, 25.1% ROIC, 30.8x vs 44x sector); 44.4% 5Y stock CAGR."}
     ];
 
     const SECTORS = [
@@ -736,8 +809,8 @@
     ];
 
     const ALL_PORTFOLIOS = [
+      { name: "Danny Growth 20 (Equal-Wt Compounders)", type: "Our Growth Portfolio", r1y: 48.99, c3: 51.36, c5: 57.22, hi: true },
       { name: "Mirae Asset NYSE FANG+ ETF (MAFANG)", type: "Global US Tech ETF", r1y: 38.47, c3: 48.88, c5: 32.70 },
-      { name: "Danny Growth 20 (Long-Term Compounders)", type: "Our Growth Portfolio", r1y: 35.02, c3: 34.10, c5: 38.76, hi: true },
       { name: "Motilal Oswal Nasdaq 100 ETF (MON100)", type: "Global US Tech ETF", r1y: 20.67, c3: 29.08, c5: 18.60 },
       { name: "Quant Small Cap Fund (Direct)", type: "Active Small Cap MF", r1y: 11.98, c3: 11.13, c5: 18.08 },
       { name: "Nippon India Small Cap Fund (Direct)", type: "Active Small Cap MF", r1y: 9.65, c3: 10.53, c5: 17.54 },
@@ -795,7 +868,9 @@
         ["Qtr Profit YoY", `+${h.QProf.toFixed(1)}%`],
         ["1Y Total Return", `${h.Tot1Y >= 0 ? "+" : ""}${h.Tot1Y.toFixed(1)}%`],
         ["3Y / 5Y CAGR", `${h.CAGR3Y != null ? h.CAGR3Y.toFixed(1) + "%" : "IPO"} / ${h.CAGR5Y != null ? h.CAGR5Y.toFixed(1) + "%" : "IPO"}`],
-        ["1Y Beta", h.Beta.toFixed(2)]
+        ["Alpha (α) / Beta (β)", `${h.Alpha >= 0 ? "+" : ""}${h.Alpha.toFixed(1)}% / ${h.Beta.toFixed(2)}`],
+        ["Sharpe / Sortino", `${h.Sharpe.toFixed(2)} / ${h.Sortino.toFixed(2)}`],
+        ["R:R (Calmar) / MaxDD", `${h.RR.toFixed(2)}x / ${h.MaxDD.toFixed(1)}%`]
       ];
       document.getElementById("mGrid").innerHTML = items.map(([l, v]) => `<div class="mg-item"><div class="mg-l">${l}</div><div class="mg-v">${v}</div></div>`).join("");
       document.getElementById("stockModal").classList.add("open");
@@ -845,7 +920,9 @@
           <td class="num">${h.Wt.toFixed(2)}%</td>
           <td class="num">${h.PE.toFixed(1)}x</td>
           <td class="num">${h.ROE.toFixed(1)}%</td>
-          <td class="num pos-txt">+${h.QProf.toFixed(1)}%</td>
+          <td class="num ${h.Alpha >= 0 ? "pos-txt" : "neg-txt"}">${h.Alpha >= 0 ? "+" : ""}${h.Alpha.toFixed(1)}%</td>
+          <td class="num">${h.Beta.toFixed(2)}</td>
+          <td class="num ${h.RR >= 1 ? "pos-txt" : (h.RR < 0 ? "neg-txt" : "")}">${h.RR.toFixed(2)}x</td>
           <td class="num ${h.Tot1Y >= 0 ? "pos-txt" : "neg-txt"}">${h.Tot1Y >= 0 ? "+" : ""}${h.Tot1Y.toFixed(1)}%</td>
           <td class="num ${h.CAGR3Y != null ? "pos-txt" : ""}">${h.CAGR3Y != null ? h.CAGR3Y.toFixed(1) + "%" : "IPO"}</td>
           <td class="num ${h.CAGR5Y != null ? "pos-txt" : ""}">${h.CAGR5Y != null ? h.CAGR5Y.toFixed(1) + "%" : "IPO"}</td>
