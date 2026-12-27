@@ -350,6 +350,81 @@
     .cl-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
 
     /* Clean flat KPI strip (no nested gray cards inside white cards!) */
+    .kpi-link { cursor: pointer; }
+    .kpi-link:hover span { color: var(--blue); }
+    .rr-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 16px;
+    }
+    .rr-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .rr-title { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .rr-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .rr-formula {
+      font-size: 11px; color: var(--muted); background: var(--canvas);
+      border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .rr-controls {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .rr-ctrl {
+      background: var(--canvas); border: 1px solid var(--line);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .rr-ctrl-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; color: var(--muted); margin-bottom: 6px;
+    }
+    .rr-ctrl-top strong { color: var(--ink); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .rr-ctrl input[type="range"] {
+      width: 100%; accent-color: var(--blue); cursor: pointer; margin: 0;
+    }
+    .rr-presets { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+    .rr-chip {
+      border: 1px solid var(--line-strong); background: #fff; border-radius: 6px;
+      padding: 2px 7px; font-family: inherit; font-size: 10.5px; font-weight: 600;
+      color: var(--muted); cursor: pointer;
+    }
+    .rr-chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .rr-ltcg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+    .rr-kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .rr-kpi {
+      border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; background: #fff;
+    }
+    .rr-kpi.highlight { background: var(--canvas); border-color: var(--line-strong); }
+    .rr-kpi .l { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .rr-kpi .v { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .rr-kpi .s { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .rr-body {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px;
+    }
+    .rr-bridge-row {
+      display: grid; grid-template-columns: 128px 1fr 122px; align-items: center;
+      gap: 10px; padding: 6px 0; font-size: 12px; font-variant-numeric: tabular-nums;
+      border-bottom: 1px solid var(--line);
+    }
+    .rr-bridge-row:last-child { border-bottom: none; padding-top: 9px; font-weight: 700; }
+    .rr-b-track { height: 7px; border-radius: 99px; background: var(--subtle); overflow: hidden; }
+    .rr-b-fill { height: 100%; border-radius: 99px; transition: width 0.2s ease; }
+    .rr-b-val { text-align: right; white-space: nowrap; }
+    .rr-div-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px; border-radius: 8px; font-size: 12px; cursor: pointer;
+      transition: background 0.12s;
+    }
+    .rr-div-row:hover { background: var(--canvas); }
+    .rr-note { font-size: 11px; color: var(--soft); margin-top: 10px; line-height: 1.4; }
+    @media (max-width: 920px) {
+      .rr-controls, .rr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rr-body { grid-template-columns: 1fr; }
+    }
     .kpi-strip {
       display: flex;
       flex-wrap: wrap;
@@ -725,7 +800,8 @@
             <div class="chart-legend-note" id="heroChartLegend"></div>
             <div class="kpi-strip">
               <div class="kpi-inline"><span>1Y Return</span><strong id="kpi-1y">—</strong></div>
-              <div class="kpi-inline"><span>Market Cap</span><strong>Large Cap</strong></div>
+              <div class="kpi-inline kpi-link" id="jumpRealReturn" title="Open Real Return calculator"><span>Real 1Y</span><strong id="kpi-real1y">—</strong></div>
+              <div class="kpi-inline"><span>Div Yield</span><strong id="kpi-divyld">—</strong></div>
               <div class="kpi-inline"><span>Weighted P/E</span><strong id="kpi-pe">20.1x</strong></div>
               <div class="kpi-inline"><span>Earnings P/E</span><strong id="kpi-hpe">16.6x</strong></div>
             </div>
@@ -808,6 +884,78 @@
 
     <!-- 2. INSIGHTS TAB -->
     <section class="section-pane" id="pane-insights">
+      <div class="rr-panel" id="realReturnPanel">
+        <div class="rr-head">
+          <div>
+            <div class="rr-title">Real Return Calculator (1Y · Dividends, Taxes &amp; Inflation)</div>
+            <div class="rr-sub">Exact Fisher-adjusted return using trailing 12M NSE dividends fetched from Yahoo Finance</div>
+          </div>
+          <div class="rr-formula">(1 + R<sub>net</sub>) ÷ (1 + inflation) − 1</div>
+        </div>
+
+        <div class="rr-controls">
+          <div class="rr-ctrl">
+            <div class="rr-ctrl-top"><span>Inflation (India CPI)</span><strong id="rrInfVal">5.0%</strong></div>
+            <input type="range" id="rrInf" min="0" max="12" step="0.25" value="5" />
+            <div class="rr-presets">
+              <button class="rr-chip" type="button" data-rrinf="3.5">3.5%</button>
+              <button class="rr-chip active" type="button" data-rrinf="5">5%</button>
+              <button class="rr-chip" type="button" data-rrinf="6">6%</button>
+              <button class="rr-chip" type="button" data-rrinf="7">7%</button>
+            </div>
+          </div>
+
+          <div class="rr-ctrl">
+            <div class="rr-ctrl-top"><span>Dividend Tax (Slab)</span><strong id="rrDivTaxVal">0%</strong></div>
+            <input type="range" id="rrDivTax" min="0" max="35" step="1" value="0" />
+            <div class="rr-presets">
+              <button class="rr-chip active" type="button" data-rrdt="0">0%</button>
+              <button class="rr-chip" type="button" data-rrdt="10">10%</button>
+              <button class="rr-chip" type="button" data-rrdt="20">20%</button>
+              <button class="rr-chip" type="button" data-rrdt="30">30%</button>
+            </div>
+          </div>
+
+          <div class="rr-ctrl">
+            <div class="rr-ctrl-top"><span>Fees / STT / Brokerage</span><strong id="rrFeesVal">0.15%</strong></div>
+            <input type="range" id="rrFees" min="0" max="1.5" step="0.05" value="0.15" />
+            <div class="rr-presets">
+              <button class="rr-chip" type="button" data-rrfee="0">0%</button>
+              <button class="rr-chip active" type="button" data-rrfee="0.15">0.15%</button>
+              <button class="rr-chip" type="button" data-rrfee="0.5">0.5%</button>
+            </div>
+          </div>
+
+          <div class="rr-ctrl">
+            <div class="rr-ctrl-top"><span>LTCG Tax (if sold)</span><strong id="rrLtcgVal">Off</strong></div>
+            <div class="rr-ltcg-row">
+              <button class="rr-chip active" type="button" id="rrLtcgOff">Exempt / Off</button>
+              <button class="rr-chip" type="button" id="rrLtcgOn">12.5% India</button>
+            </div>
+            <div class="rr-sub" style="font-size:10.5px;margin-top:6px">Applies only to positive gains (₹1.25L/yr exempt in India)</div>
+          </div>
+        </div>
+
+        <div class="rr-kpis">
+          <div class="rr-kpi"><div class="l">Price Return (1Y)</div><div class="v" id="rrPricePct">—</div><div class="s" id="rrPriceAmt">—</div></div>
+          <div class="rr-kpi"><div class="l">Dividends (Net 1Y)</div><div class="v" id="rrDivPct">—</div><div class="s" id="rrDivAmt">—</div></div>
+          <div class="rr-kpi"><div class="l">After-Tax Nominal</div><div class="v" id="rrNomPct">—</div><div class="s" id="rrNomAmt">—</div></div>
+          <div class="rr-kpi highlight"><div class="l">Real Return (Inflation-Adj.)</div><div class="v" id="rrRealPct">—</div><div class="s" id="rrRealAmt">—</div></div>
+        </div>
+
+        <div class="rr-body">
+          <div>
+            <div class="card-kicker" style="margin-bottom:6px">1Y Return Bridge (₹ &amp; %)</div>
+            <div id="rrBridge"></div>
+          </div>
+          <div>
+            <div class="card-kicker" style="margin-bottom:6px">Top Dividend Contributors (Trailing 12M)</div>
+            <div id="rrDivList"></div>
+          </div>
+        </div>
+        <div class="rr-note">Assumes trailing 12M per-share dividends applied to current share counts and exact Fisher compounding against your chosen CPI rate. Informational tracker only — not tax or investment advice.</div>
+      </div>
+
       <div class="insights-grid">
         <div class="panel">
           <div class="card-kicker">Sector Allocation</div>
@@ -977,21 +1125,21 @@
     };
 
     const STOCKS = [
-      {rank:1,symbol:"HDFCBANK",abbr:"HB",name:"HDFC Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:16.7,ltp:859.8,baseQty:14,change:-5.2,changePct:-0.6,price1yAgo:997.2,return1yPct:-13.78,dayHigh:865.0,dayLow:854.0,high52:1006.4,low52:669.2,volume:15537659},
-      {rank:2,symbol:"ICICIBANK",abbr:"IB",name:"ICICI Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:20.6,ltp:1630.0,baseQty:7,change:-2.1,changePct:-0.13,price1yAgo:1359.8,return1yPct:19.87,dayHigh:1639.3,dayLow:1622.5,high52:1685.1,low52:1187.6,volume:0},
-      {rank:3,symbol:"POWERGRID",abbr:"PG",name:"Power Grid Corp",sector:"Utilities",cap:"Large Cap",tier:"Core",pe:14.1,ltp:267.8,baseQty:30,change:-0.4,changePct:-0.15,price1yAgo:268.05,return1yPct:-0.09,dayHigh:271.0,dayLow:266.0,high52:324.95,low52:242.3,volume:0},
-      {rank:4,symbol:"ITC",abbr:"IT",name:"ITC",sector:"Consumer Staples",cap:"Large Cap",tier:"Core",pe:19.7,ltp:296.5,baseQty:26,change:-7.4,changePct:-2.44,price1yAgo:406.6,return1yPct:-27.08,dayHigh:304.0,dayLow:295.0,high52:404.8,low52:252.8,volume:0},
-      {rank:5,symbol:"HCLTECH",abbr:"HC",name:"HCL Technologies",sector:"IT Services",cap:"Large Cap",tier:"Core",pe:20.7,ltp:1394.0,baseQty:5,change:-31.0,changePct:-2.18,price1yAgo:1674.7,return1yPct:-16.76,dayHigh:1425.0,dayLow:1388.0,high52:1780.1,low52:1030.0,volume:0},
-      {rank:6,symbol:"KOTAKBANK",abbr:"KB",name:"Kotak Mahindra Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:24.0,ltp:510.0,baseQty:13,change:-0.6,changePct:-0.12,price1yAgo:432.74,return1yPct:17.85,dayHigh:513.0,dayLow:506.0,high52:537.05,low52:345.5,volume:0},
-      {rank:7,symbol:"BAJAJHLDNG",abbr:"BH",name:"Bajaj Holdings & Inv.",sector:"Financial Services",cap:"Large Cap",tier:"Growth",pe:13.8,ltp:11375.0,baseQty:1,change:-173.0,changePct:-1.5,price1yAgo:11224.0,return1yPct:1.35,dayHigh:11548.0,dayLow:11300.0,high52:12899.0,low52:8588.0,volume:0},
-      {rank:8,symbol:"M&M",abbr:"MM",name:"Mahindra & Mahindra",sector:"Automobiles",cap:"Large Cap",tier:"Growth",pe:20.8,ltp:3442.0,baseQty:2,change:-62.6,changePct:-1.79,price1yAgo:3636.7,return1yPct:-5.35,dayHigh:3504.0,dayLow:3420.0,high52:3839.9,low52:2744.3,volume:0},
-      {rank:9,symbol:"COALINDIA",abbr:"CI",name:"Coal India",sector:"Energy & Mining",cap:"Large Cap",tier:"Growth",pe:7.2,ltp:383.0,baseQty:17,change:0.6,changePct:0.16,price1yAgo:402.35,return1yPct:-4.81,dayHigh:385.0,dayLow:380.05,high52:491.25,low52:380.05,volume:0},
-      {rank:10,symbol:"INFY",abbr:"IN",name:"Infosys",sector:"IT Services",cap:"Large Cap",tier:"Growth",pe:14.3,ltp:1083.5,baseQty:4,change:-22.5,changePct:-2.03,price1yAgo:1663.4,return1yPct:-34.86,dayHigh:1106.0,dayLow:1080.0,high52:1728.0,low52:980.4,volume:0},
-      {rank:11,symbol:"AXISBANK",abbr:"AB",name:"Axis Bank",sector:"Banking",cap:"Large Cap",tier:"Growth",pe:14.5,ltp:1393.3,baseQty:3,change:-7.8,changePct:-0.56,price1yAgo:1226.3,return1yPct:13.62,dayHigh:1405.0,dayLow:1388.0,high52:1481.0,low52:1150.3,volume:0},
-      {rank:12,symbol:"BHARTIARTL",abbr:"BA",name:"Bharti Airtel",sector:"Telecom",cap:"Large Cap",tier:"Select",pe:36.2,ltp:1940.0,baseQty:2,change:-50.0,changePct:-2.51,price1yAgo:2123.7,return1yPct:-8.65,dayHigh:1990.0,dayLow:1932.0,high52:2172.9,low52:1726.3,volume:0},
-      {rank:13,symbol:"SBILIFE",abbr:"SL",name:"SBI Life Insurance",sector:"Insurance",cap:"Large Cap",tier:"Select",pe:65.7,ltp:1739.5,baseQty:2,change:-4.4,changePct:-0.25,price1yAgo:2025.4,return1yPct:-14.12,dayHigh:1752.0,dayLow:1728.0,high52:2132.0,low52:1607.7,volume:0},
-      {rank:14,symbol:"SBIN",abbr:"SB",name:"State Bank of India",sector:"Banking",cap:"Large Cap",tier:"Select",pe:11.8,ltp:1092.0,baseQty:3,change:0.2,changePct:0.02,price1yAgo:968.95,return1yPct:12.7,dayHigh:1100.0,dayLow:1084.0,high52:1234.7,low52:933.9,volume:0},
-      {rank:15,symbol:"CIPLA",abbr:"CP",name:"Cipla",sector:"Healthcare",cap:"Large Cap",tier:"Select",pe:40.0,ltp:1536.6,baseQty:2,change:-27.9,changePct:-1.78,price1yAgo:1496.3,return1yPct:2.69,dayHigh:1564.5,dayLow:1530.0,high52:1594.9,low52:1165.7,volume:0}
+      {rank:1,symbol:"HDFCBANK",abbr:"HB",name:"HDFC Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:16.7,ltp:859.8,baseQty:14,change:-5.2,changePct:-0.6,price1yAgo:997.2,return1yPct:-13.78,div1y:13.0,divYieldPct:1.51,dayHigh:865.0,dayLow:854.0,high52:1006.4,low52:669.2,volume:15537659},
+      {rank:2,symbol:"ICICIBANK",abbr:"IB",name:"ICICI Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:20.6,ltp:1630.0,baseQty:7,change:-2.1,changePct:-0.13,price1yAgo:1359.8,return1yPct:19.87,div1y:12.0,divYieldPct:0.74,dayHigh:1639.3,dayLow:1622.5,high52:1685.1,low52:1187.6,volume:0},
+      {rank:3,symbol:"POWERGRID",abbr:"PG",name:"Power Grid Corp",sector:"Utilities",cap:"Large Cap",tier:"Core",pe:14.1,ltp:267.8,baseQty:30,change:-0.4,changePct:-0.15,price1yAgo:268.05,return1yPct:-0.09,div1y:7.5,divYieldPct:2.8,dayHigh:271.0,dayLow:266.0,high52:324.95,low52:242.3,volume:0},
+      {rank:4,symbol:"ITC",abbr:"IT",name:"ITC",sector:"Consumer Staples",cap:"Large Cap",tier:"Core",pe:19.7,ltp:296.5,baseQty:26,change:-7.4,changePct:-2.44,price1yAgo:406.6,return1yPct:-27.08,div1y:14.5,divYieldPct:4.89,dayHigh:304.0,dayLow:295.0,high52:404.8,low52:252.8,volume:0},
+      {rank:5,symbol:"HCLTECH",abbr:"HC",name:"HCL Technologies",sector:"IT Services",cap:"Large Cap",tier:"Core",pe:20.7,ltp:1394.0,baseQty:5,change:-31.0,changePct:-2.18,price1yAgo:1674.7,return1yPct:-16.76,div1y:60.0,divYieldPct:4.3,dayHigh:1425.0,dayLow:1388.0,high52:1780.1,low52:1030.0,volume:0},
+      {rank:6,symbol:"KOTAKBANK",abbr:"KB",name:"Kotak Mahindra Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:24.0,ltp:510.0,baseQty:13,change:-0.6,changePct:-0.12,price1yAgo:432.74,return1yPct:17.85,div1y:0.65,divYieldPct:0.13,dayHigh:513.0,dayLow:506.0,high52:537.05,low52:345.5,volume:0},
+      {rank:7,symbol:"BAJAJHLDNG",abbr:"BH",name:"Bajaj Holdings & Inv.",sector:"Financial Services",cap:"Large Cap",tier:"Growth",pe:13.8,ltp:11375.0,baseQty:1,change:-173.0,changePct:-1.5,price1yAgo:11224.0,return1yPct:1.35,div1y:195.0,divYieldPct:1.71,dayHigh:11548.0,dayLow:11300.0,high52:12899.0,low52:8588.0,volume:0},
+      {rank:8,symbol:"M&M",abbr:"MM",name:"Mahindra & Mahindra",sector:"Automobiles",cap:"Large Cap",tier:"Growth",pe:20.8,ltp:3442.0,baseQty:2,change:-62.6,changePct:-1.79,price1yAgo:3636.7,return1yPct:-5.35,div1y:33.0,divYieldPct:0.96,dayHigh:3504.0,dayLow:3420.0,high52:3839.9,low52:2744.3,volume:0},
+      {rank:9,symbol:"COALINDIA",abbr:"CI",name:"Coal India",sector:"Energy & Mining",cap:"Large Cap",tier:"Growth",pe:7.2,ltp:383.0,baseQty:17,change:0.6,changePct:0.16,price1yAgo:402.35,return1yPct:-4.81,div1y:26.5,divYieldPct:6.92,dayHigh:385.0,dayLow:380.05,high52:491.25,low52:380.05,volume:0},
+      {rank:10,symbol:"INFY",abbr:"IN",name:"Infosys",sector:"IT Services",cap:"Large Cap",tier:"Growth",pe:14.3,ltp:1083.5,baseQty:4,change:-22.5,changePct:-2.03,price1yAgo:1663.4,return1yPct:-34.86,div1y:51.0,divYieldPct:4.71,dayHigh:1106.0,dayLow:1080.0,high52:1728.0,low52:980.4,volume:0},
+      {rank:11,symbol:"AXISBANK",abbr:"AB",name:"Axis Bank",sector:"Banking",cap:"Large Cap",tier:"Growth",pe:14.5,ltp:1393.3,baseQty:3,change:-7.8,changePct:-0.56,price1yAgo:1226.3,return1yPct:13.62,div1y:1.0,divYieldPct:0.07,dayHigh:1405.0,dayLow:1388.0,high52:1481.0,low52:1150.3,volume:0},
+      {rank:12,symbol:"BHARTIARTL",abbr:"BA",name:"Bharti Airtel",sector:"Telecom",cap:"Large Cap",tier:"Select",pe:36.2,ltp:1940.0,baseQty:2,change:-50.0,changePct:-2.51,price1yAgo:2123.7,return1yPct:-8.65,div1y:24.0,divYieldPct:1.24,dayHigh:1990.0,dayLow:1932.0,high52:2172.9,low52:1726.3,volume:0},
+      {rank:13,symbol:"SBILIFE",abbr:"SL",name:"SBI Life Insurance",sector:"Insurance",cap:"Large Cap",tier:"Select",pe:65.7,ltp:1739.5,baseQty:2,change:-4.4,changePct:-0.25,price1yAgo:2025.4,return1yPct:-14.12,div1y:2.7,divYieldPct:0.16,dayHigh:1752.0,dayLow:1728.0,high52:2132.0,low52:1607.7,volume:0},
+      {rank:14,symbol:"SBIN",abbr:"SB",name:"State Bank of India",sector:"Banking",cap:"Large Cap",tier:"Select",pe:11.8,ltp:1092.0,baseQty:3,change:0.2,changePct:0.02,price1yAgo:968.95,return1yPct:12.7,div1y:17.35,divYieldPct:1.59,dayHigh:1100.0,dayLow:1084.0,high52:1234.7,low52:933.9,volume:0},
+      {rank:15,symbol:"CIPLA",abbr:"CP",name:"Cipla",sector:"Healthcare",cap:"Large Cap",tier:"Select",pe:40.0,ltp:1536.6,baseQty:2,change:-27.9,changePct:-1.78,price1yAgo:1496.3,return1yPct:2.69,div1y:13.0,divYieldPct:0.85,dayHigh:1564.5,dayLow:1530.0,high52:1594.9,low52:1165.7,volume:0}
     ];
 
     const BENCH_META = [
@@ -1296,6 +1444,8 @@
         const change = typeof q.change === "number" ? q.change : s.change;
         const return1yPct = typeof q.return1yPct === "number" ? q.return1yPct : s.return1yPct;
         const price1yAgo = typeof q.price1yAgo === "number" ? q.price1yAgo : s.price1yAgo;
+        const div1y = typeof q.div1y === "number" ? q.div1y : (s.div1y || 0);
+        const divYieldPct = ltp > 0 ? (div1y / ltp) * 100 : (s.divYieldPct || 0);
         const dayHigh = typeof q.dayHigh === "number" ? q.dayHigh : s.dayHigh;
         const dayLow = typeof q.dayLow === "number" ? q.dayLow : s.dayLow;
         const high52 = typeof q.high52 === "number" ? q.high52 : s.high52;
@@ -1307,9 +1457,10 @@
         const invested = +(qty * avgBuy).toFixed(2);
         const amount = +(qty * ltp).toFixed(2);
         const amount1yAgo = +(qty * price1yAgo).toFixed(2);
+        const divAmt = +(qty * div1y).toFixed(2);
         const dayPnl = +(qty * change).toFixed(2);
         const source = privateMap ? (privateMap[s.symbol] || "—") : "";
-        return { ...s, ltp, change, changePct, return1yPct, price1yAgo, amount1yAgo, dayHigh, dayLow, high52, low52, volume, qty, avgBuy, invested, amount, dayPnl, source };
+        return { ...s, ltp, change, changePct, return1yPct, price1yAgo, amount1yAgo, div1y, divYieldPct, divAmt, dayHigh, dayLow, high52, low52, volume, qty, avgBuy, invested, amount, dayPnl, source };
       });
       const total = rows.reduce((a, r) => a + r.amount, 0) || 1;
       return rows.map((r) => ({ ...r, weight: (r.amount / total) * 100 }));
@@ -1355,8 +1506,139 @@
       renderHeroChart();
       renderHeatmap(all);
       renderHoldings(all);
+      renderRealReturn(all, total, total1yAgo);
       renderInsights(all, total);
       renderCompare(all, dayPct, ret1yTotal);
+    }
+
+    const RR_CFG_KEY = "dc_real_cfg";
+    let rrCfg = (() => {
+      const def = { inf: 5.0, divTax: 0, fees: 0.15, ltcg: false };
+      try { return { ...def, ...JSON.parse(localStorage.getItem(RR_CFG_KEY) || "{}") }; }
+      catch { return def; }
+    })();
+    let lastRrArgs = null;
+
+    function saveRrCfg() {
+      try { localStorage.setItem(RR_CFG_KEY, JSON.stringify(rrCfg)); } catch {}
+    }
+
+    function calcStockReal1y(r) {
+      const pRet = r.return1yPct / 100;
+      const dGross = r.price1yAgo > 0 ? (r.div1y / r.price1yAgo) : (r.divYieldPct / 100);
+      const dNet = dGross * (1 - rrCfg.divTax / 100);
+      const ltcgDrag = (rrCfg.ltcg && pRet > 0) ? pRet * 0.125 : 0;
+      const netNom = pRet + dNet - ltcgDrag - (rrCfg.fees / 100);
+      const real = (1 + netNom) / (1 + rrCfg.inf / 100) - 1;
+      return { pRet, dGross, dNet, netNom, real };
+    }
+
+    function syncRrControls() {
+      const infEl = document.getElementById("rrInf");
+      const dtEl = document.getElementById("rrDivTax");
+      const feEl = document.getElementById("rrFees");
+      if (!infEl) return;
+      infEl.value = rrCfg.inf;
+      dtEl.value = rrCfg.divTax;
+      feEl.value = rrCfg.fees;
+      document.getElementById("rrInfVal").textContent = `${Number(rrCfg.inf).toFixed(2).replace(/\.00$/, ".0")}%`;
+      document.getElementById("rrDivTaxVal").textContent = `${rrCfg.divTax}%`;
+      document.getElementById("rrFeesVal").textContent = `${Number(rrCfg.fees).toFixed(2)}%`;
+      document.getElementById("rrLtcgVal").textContent = rrCfg.ltcg ? "12.5%" : "Off";
+      document.getElementById("rrLtcgOff").classList.toggle("active", !rrCfg.ltcg);
+      document.getElementById("rrLtcgOn").classList.toggle("active", rrCfg.ltcg);
+      document.querySelectorAll("[data-rrinf]").forEach((b) => b.classList.toggle("active", Math.abs(Number(b.dataset.rrinf) - rrCfg.inf) < 0.001));
+      document.querySelectorAll("[data-rrdt]").forEach((b) => b.classList.toggle("active", Number(b.dataset.rrdt) === Number(rrCfg.divTax)));
+      document.querySelectorAll("[data-rrfee]").forEach((b) => b.classList.toggle("active", Math.abs(Number(b.dataset.rrfee) - rrCfg.fees) < 0.001));
+    }
+
+    function renderRealReturn(all, total, total1yAgo) {
+      if (!all) {
+        if (!lastRrArgs) return;
+        ({ all, total, total1yAgo } = lastRrArgs);
+      } else {
+        lastRrArgs = { all, total, total1yAgo };
+      }
+      syncRrControls();
+
+      const base = total1yAgo > 0 ? total1yAgo : total || 1;
+      const priceGain = total - base;
+      const pricePct = (priceGain / base) * 100;
+      const divGrossAmt = all.reduce((a, r) => a + r.divAmt, 0);
+      const divGrossPct = (divGrossAmt / base) * 100;
+      const divYieldNow = total > 0 ? (divGrossAmt / total) * 100 : 0;
+      const divTaxAmt = divGrossAmt * (rrCfg.divTax / 100);
+      const divNetAmt = divGrossAmt - divTaxAmt;
+      const divNetPct = (divNetAmt / base) * 100;
+      const feesAmt = total * (rrCfg.fees / 100);
+      const ltcgAmt = (rrCfg.ltcg && priceGain > 0) ? priceGain * 0.125 : 0;
+      const nomNetAmt = priceGain + divNetAmt - feesAmt - ltcgAmt;
+      const nomNetPct = (nomNetAmt / base) * 100;
+      const infRate = rrCfg.inf / 100;
+      const realRatio = (1 + nomNetPct / 100) / (1 + infRate) - 1;
+      const realPct = realRatio * 100;
+      const realAmt = base * realRatio;
+      const infDragAmt = nomNetAmt - realAmt;
+      const infDragPct = nomNetPct - realPct;
+
+      const sgn = (v) => (v > 0 ? "+" : "");
+      const clr = (v) => (v > 0 ? "var(--green)" : v < 0 ? "var(--red)" : "var(--ink)");
+
+      const elRealKpi = document.getElementById("kpi-real1y");
+      if (elRealKpi) {
+        elRealKpi.textContent = `${sgn(realPct)}${realPct.toFixed(1)}%`;
+        elRealKpi.style.color = clr(realPct);
+      }
+      const elDivKpi = document.getElementById("kpi-divyld");
+      if (elDivKpi) {
+        elDivKpi.textContent = `${divYieldNow.toFixed(2)}%`;
+        elDivKpi.style.color = "var(--green)";
+      }
+
+      const setKpi = (pId, aId, pct, amt) => {
+        const pe = document.getElementById(pId), ae = document.getElementById(aId);
+        if (!pe || !ae) return;
+        pe.textContent = `${sgn(pct)}${pct.toFixed(2)}%`;
+        pe.style.color = clr(pct);
+        ae.textContent = `${sgn(amt)}${fmtINR(amt, 0)}`;
+      };
+      setKpi("rrPricePct", "rrPriceAmt", pricePct, priceGain);
+      setKpi("rrDivPct", "rrDivAmt", divNetPct, divNetAmt);
+      setKpi("rrNomPct", "rrNomAmt", nomNetPct, nomNetAmt);
+      setKpi("rrRealPct", "rrRealAmt", realPct, realAmt);
+
+      const bridgeRows = [
+        ["Price Change (1Y)", priceGain, pricePct, priceGain >= 0 ? "#137333" : "#d93025"],
+        ["+ Dividends (Gross)", divGrossAmt, divGrossPct, "#1e8e3e"],
+        ["− Dividend Tax", -divTaxAmt, -(divTaxAmt / base) * 100, "#e37400"],
+        ["− Fees & LTCG Tax", -(feesAmt + ltcgAmt), -((feesAmt + ltcgAmt) / base) * 100, "#e37400"],
+        ["− Inflation Drag", -infDragAmt, -infDragPct, "#c5221f"],
+        ["= Real Net Return", realAmt, realPct, realAmt >= 0 ? "#137333" : "#b3261e"]
+      ];
+      const maxAbs = Math.max(1, ...bridgeRows.map((x) => Math.abs(x[1])));
+      const bridgeEl = document.getElementById("rrBridge");
+      if (bridgeEl) {
+        bridgeEl.innerHTML = bridgeRows.map(([lbl, amt, pct, col]) => `
+          <div class="rr-bridge-row">
+            <span>${lbl}</span>
+            <div class="rr-b-track"><div class="rr-b-fill" style="width:${(Math.abs(amt) / maxAbs) * 100}%;background:${col}"></div></div>
+            <span class="rr-b-val" style="color:${amt === 0 ? "var(--muted)" : col}">${sgn(amt)}${fmtINR(amt, 0)} (${sgn(pct)}${pct.toFixed(2)}%)</span>
+          </div>`).join("");
+      }
+
+      const divListEl = document.getElementById("rrDivList");
+      if (divListEl) {
+        const topDivs = [...all].sort((a, b) => b.divAmt - a.divAmt).slice(0, 6);
+        divListEl.innerHTML = topDivs.map((r) => `
+          <div class="rr-div-row" data-rrsym="${r.symbol}">
+            <div><strong>${r.symbol}</strong> <span style="color:var(--muted);font-size:11px">${r.qty} sh × ₹${r.div1y.toFixed(2)}</span></div>
+            <div style="font-variant-numeric:tabular-nums"><strong style="color:var(--green)">+${fmtINR(r.divAmt, 0)}</strong> <span style="color:var(--muted);font-size:11px">(${r.divYieldPct.toFixed(2)}%)</span></div>
+          </div>`).join("");
+        divListEl.querySelectorAll("[data-rrsym]").forEach((el) => el.addEventListener("click", () => {
+          const item = all.find((x) => x.symbol === el.dataset.rrsym);
+          if (item) openStockModal(item);
+        }));
+      }
     }
 
     const HM_OPEN_KEY = "dc_hm_open";
@@ -1806,12 +2088,14 @@
       }).catch(() => {});
     }
     function openStockModal(r) {
+      const rr = calcStockReal1y(r);
+      const realPct = rr.real * 100;
       openModalShell({
         title: r.name, sub: `NSE: ${r.symbol} · ${r.sector} · ${r.cap}` + (r.source ? ` · ${r.source}` : ""), abbr: r.abbr,
         ltp: r.ltp, change: r.change, changePct: r.changePct, ysym: r.symbol + ".NS",
         gfUrl: `https://www.google.com/finance/quote/${encodeURIComponent(r.symbol)}:NSE`,
         extraLinkHtml: r.source ? `<a class="ext-btn secondary" href="${GF_PORTFOLIO_URL}" target="_blank" rel="noopener">My Google Finance Portfolio ↗</a>` : "",
-        statsHtml: `<div class="dm-stat"><div class="dm-lbl">1Y Return</div><div class="dm-val" style="color:${r.return1yPct >= 0 ? "var(--green)" : "var(--red)"}">${r.return1yPct >= 0 ? "+" : ""}${r.return1yPct.toFixed(2)}%</div></div><div class="dm-stat"><div class="dm-lbl">P/E Ratio</div><div class="dm-val">${r.pe.toFixed(1)}x</div></div><div class="dm-stat"><div class="dm-lbl">Prev Close</div><div class="dm-val">₹${(r.ltp - r.change).toLocaleString("en-IN", { minimumFractionDigits: 2 })}</div></div><div class="dm-stat"><div class="dm-lbl">Day Range</div><div class="dm-val" style="font-size:12.5px">₹${r.dayLow.toFixed(0)} – ₹${r.dayHigh.toFixed(0)}</div></div><div class="dm-stat"><div class="dm-lbl">52W Range</div><div class="dm-val" style="font-size:12.5px">₹${r.low52.toFixed(0)} – ₹${r.high52.toFixed(0)}</div></div><div class="dm-stat"><div class="dm-lbl">Allocation</div><div class="dm-val" style="font-size:13px">${r.qty} sh · ${r.weight.toFixed(1)}%</div></div>`,
+        statsHtml: `<div class="dm-stat"><div class="dm-lbl">1Y Price Return</div><div class="dm-val" style="color:${r.return1yPct >= 0 ? "var(--green)" : "var(--red)"}">${r.return1yPct >= 0 ? "+" : ""}${r.return1yPct.toFixed(2)}%</div></div><div class="dm-stat"><div class="dm-lbl">Real 1Y (w/ Div)</div><div class="dm-val" style="color:${realPct >= 0 ? "var(--green)" : "var(--red)"}">${realPct >= 0 ? "+" : ""}${realPct.toFixed(2)}%</div></div><div class="dm-stat"><div class="dm-lbl">Dividend (1Y)</div><div class="dm-val" style="font-size:12.5px;color:var(--green)">₹${r.div1y.toFixed(2)} (${r.divYieldPct.toFixed(2)}%)</div></div><div class="dm-stat"><div class="dm-lbl">P/E Ratio</div><div class="dm-val">${r.pe.toFixed(1)}x</div></div><div class="dm-stat"><div class="dm-lbl">Day Range</div><div class="dm-val" style="font-size:12.5px">₹${r.dayLow.toFixed(0)} – ₹${r.dayHigh.toFixed(0)}</div></div><div class="dm-stat"><div class="dm-lbl">Allocation</div><div class="dm-val" style="font-size:13px">${r.qty} sh · ${r.weight.toFixed(1)}%</div></div>`,
         newsQuery: `${r.name} NSE stock`
       });
     }
@@ -1852,6 +2136,19 @@
       btn.classList.add("active"); heroRange = btn.dataset.range; loadHeroHistory(heroRange);
     }));
     document.getElementById("chartCompareSelect").addEventListener("change", (e) => { heroCompare = e.target.value; renderHeroChart(); });
+    document.getElementById("jumpRealReturn").addEventListener("click", () => {
+      document.querySelectorAll(".gf-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "insights"));
+      document.querySelectorAll(".section-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-insights"));
+      document.getElementById("realReturnPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("rrInf").addEventListener("input", (e) => { rrCfg.inf = Number(e.target.value); saveRrCfg(); renderRealReturn(); });
+    document.getElementById("rrDivTax").addEventListener("input", (e) => { rrCfg.divTax = Number(e.target.value); saveRrCfg(); renderRealReturn(); });
+    document.getElementById("rrFees").addEventListener("input", (e) => { rrCfg.fees = Number(e.target.value); saveRrCfg(); renderRealReturn(); });
+    document.getElementById("rrLtcgOff").addEventListener("click", () => { rrCfg.ltcg = false; saveRrCfg(); renderRealReturn(); });
+    document.getElementById("rrLtcgOn").addEventListener("click", () => { rrCfg.ltcg = true; saveRrCfg(); renderRealReturn(); });
+    document.querySelectorAll("[data-rrinf]").forEach((b) => b.addEventListener("click", () => { rrCfg.inf = Number(b.dataset.rrinf); saveRrCfg(); renderRealReturn(); }));
+    document.querySelectorAll("[data-rrdt]").forEach((b) => b.addEventListener("click", () => { rrCfg.divTax = Number(b.dataset.rrdt); saveRrCfg(); renderRealReturn(); }));
+    document.querySelectorAll("[data-rrfee]").forEach((b) => b.addEventListener("click", () => { rrCfg.fees = Number(b.dataset.rrfee); saveRrCfg(); renderRealReturn(); }));
     document.getElementById("hmToggleBtn").addEventListener("click", () => {
       hmOpen = !hmOpen;
       applyHeatmapVisibility();

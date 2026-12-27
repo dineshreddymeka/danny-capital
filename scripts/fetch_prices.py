@@ -14,14 +14,15 @@ BENCHMARKS = [
     ("SENSEX", "^BSESN", "Sensex"),
 ]
 
-def fetch_raw(yahoo_sym, rng="1y", interval="1d"):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(yahoo_sym)}?range={rng}&interval={interval}"
+def fetch_raw(yahoo_sym, rng="1y", interval="1d", events=False):
+    ev = "&events=div" if events else ""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(yahoo_sym)}?range={rng}&interval={interval}{ev}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     return data["chart"]["result"][0]
 
-def summarize(res):
+def summarize(res, include_divs=False):
     meta = res["meta"]
     ts = res.get("timestamp", [])
     raw_closes = res["indicators"]["quote"][0].get("close", [])
@@ -47,14 +48,20 @@ def summarize(res):
         "volume": int(meta.get("regularMarketVolume") or 0),
         "marketTime": int(meta.get("regularMarketTime") or 0),
     }
+    if include_divs:
+        cutoff = int(datetime.now(timezone.utc).timestamp()) - 365 * 86400
+        divs = res.get("events", {}).get("dividends", {}) or {}
+        div1y = round(sum(float(v.get("amount") or 0) for v in divs.values() if int(v.get("date") or 0) >= cutoff), 2)
+        summary["div1y"] = div1y
+        summary["divYieldPct"] = round((div1y / price * 100.0), 2) if price else 0.0
     return summary, pairs
 
 quotes = {}
 series_map = {}
 for sym, qty in HOLDINGS:
     try:
-        res = fetch_raw(f"{sym}.NS")
-        s, pairs = summarize(res)
+        res = fetch_raw(f"{sym}.NS", events=True)
+        s, pairs = summarize(res, include_divs=True)
         quotes[sym] = s
         series_map[sym] = (qty, {datetime.fromtimestamp(t, tz=timezone.utc).strftime("%Y-%m-%d"): c for t, c in pairs})
     except Exception as e:
