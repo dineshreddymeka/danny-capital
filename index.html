@@ -942,7 +942,7 @@
 
         <div class="rr-kpis">
           <div class="rr-kpi"><div class="l">Price Return (1Y)</div><div class="v" id="rrPricePct">—</div><div class="s" id="rrPriceAmt">—</div></div>
-          <div class="rr-kpi"><div class="l">Dividends (Net 1Y)</div><div class="v" id="rrDivPct">—</div><div class="s" id="rrDivAmt">—</div></div>
+          <div class="rr-kpi"><div class="l">Dividends (Net · on 1Y Cost)</div><div class="v" id="rrDivPct">—</div><div class="s" id="rrDivAmt">—</div></div>
           <div class="rr-kpi"><div class="l">After-Tax Nominal</div><div class="v" id="rrNomPct">—</div><div class="s" id="rrNomAmt">—</div></div>
           <div class="rr-kpi highlight"><div class="l">Real Return (Inflation-Adj.)</div><div class="v" id="rrRealPct">—</div><div class="s" id="rrRealAmt">—</div></div>
         </div>
@@ -1369,20 +1369,23 @@
         drawAreaChart(svg, tip, [], []);
         return;
       }
-      const vals = heroHistory.portfolio;
+      const valsRaw = heroHistory.portfolio;
       const dates = heroHistory.dates;
+      const curPortTotal = !customLedgerMode ? compute(BASE_BUDGET).reduce((a, r) => a + r.amount, 0) : valsRaw[valsRaw.length - 1];
+      const vals = valsRaw.map((v, i) => (i === valsRaw.length - 1 && !customLedgerMode && heroRange === "1y") ? curPortTotal : v);
       const startV = vals[0] * scale, endV = vals[vals.length - 1] * scale;
       const diff = endV - startV;
       const pct = startV > 0 ? (diff / startV) * 100 : 0;
       const sign = diff >= 0 ? "+" : "";
-      pEl.textContent = `${heroRange.toUpperCase()}: ${sign}${fmtINR(diff, 0)} (${sign}${pct.toFixed(2)}%)`;
+      const pLabel = heroRange === "1d" ? "1D Intraday" : heroRange.toUpperCase();
+      pEl.textContent = `${pLabel}: ${sign}${fmtINR(diff, 0)} (${sign}${pct.toFixed(2)}%)`;
       pEl.style.color = diff > 0 ? "var(--green)" : diff < 0 ? "var(--red)" : "var(--muted)";
 
       const cmpObj = heroCompare && heroHistory.benchmarks ? heroHistory.benchmarks[heroCompare] : null;
       const cmpMeta = BENCH_META.find((b) => b.key === heroCompare);
       drawAreaChart(svg, tip, dates, vals, { scale, compareVals: cmpObj, compareLabel: cmpMeta ? cmpMeta.name : heroCompare });
 
-      let legHtml = `<span><span class="cl-dot" style="background:${diff >= 0 ? "#137333" : "#c5221f"}"></span>Danny Capital (${sign}${pct.toFixed(2)}%)</span>`;
+      let legHtml = `<span><span class="cl-dot" style="background:${diff >= 0 ? "#248a3d" : "#d70015"}"></span>Danny Capital (${sign}${pct.toFixed(2)}%)</span>`;
       if (cmpObj && cmpObj.length) {
         const f = cmpObj.find((x) => typeof x === "number");
         const l = [...cmpObj].reverse().find((x) => typeof x === "number");
@@ -1610,6 +1613,8 @@
       };
       setKpi("rrPricePct", "rrPriceAmt", pricePct, priceGain);
       setKpi("rrDivPct", "rrDivAmt", divNetPct, divNetAmt);
+      const rrDivAmtEl = document.getElementById("rrDivAmt");
+      if (rrDivAmtEl) rrDivAmtEl.textContent = `${sgn(divNetAmt)}${fmtINR(divNetAmt, 0)} on 1Y cost · ${divYieldNow.toFixed(2)}% yield`;
       setKpi("rrNomPct", "rrNomAmt", nomNetPct, nomNetAmt);
       setKpi("rrRealPct", "rrRealAmt", realPct, realAmt);
 
