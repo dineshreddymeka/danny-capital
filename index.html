@@ -790,6 +790,20 @@
     .cmp-table tr:last-child td { border-bottom: none; }
     .cmp-metric-lbl { font-weight: 600; color: var(--ink-2); width: 28%; }
 
+    .disclaimer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.045);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
     @media (max-width: 860px) {
       .bento { grid-template-columns: 1fr; }
       .principles { grid-template-columns: 1fr; }
@@ -821,12 +835,13 @@
   <main>
     <section class="hero">
       <div>
-        <div class="eyebrow">Nifty 500 · Intelligent Research</div>
+        <div class="eyebrow">Personal Portfolio Tracker · Nifty 500 Research</div>
         <h1>Danny Capital</h1>
         <p class="lead">
-          15 high-conviction Indian large-cap businesses selected through intelligent Nifty 500 research
-          for six-quarter quality persistence and valuation discipline.
+          Personal portfolio tracker following 15 Indian large-cap businesses selected through intelligent
+          Nifty 500 research for six-quarter quality persistence and valuation discipline.
         </p>
+        <div class="disclaimer-pill">Personal portfolio tracker only — not financial or investment advice.</div>
       </div>
       <div class="sync-meta" id="syncMeta">NSE quotes synced · Auto-updates during market hours</div>
     </section>
@@ -966,8 +981,8 @@
   </main>
 
   <footer>
-    <span>Danny Capital · Nifty 500 Intelligent Research</span>
-    <span>Educational &amp; informational use only · Not investment advice</span>
+    <span>Danny Capital · Personal Portfolio Tracker</span>
+    <span>Personal portfolio tracker only — not financial or investment advice</span>
   </footer>
 
   <!-- Stock Detail Modal -->
