@@ -245,6 +245,49 @@
     .card { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
     .card h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
 
+    /* Redesigned Compare Tab — Zero Horizontal Scroll */
+    .horizon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+    .h-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .h-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .h-title { font-size: 14px; font-weight: 750; color: var(--ink); }
+    .h-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .h-cov { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--canvas); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+    .h-val-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .h-amount { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .h-cum { font-size: 12.5px; font-weight: 750; color: var(--green); background: var(--green-soft); padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+    .h-bars { display: flex; flex-direction: column; gap: 7px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .hb-row { display: grid; grid-template-columns: 76px 1fr 72px; align-items: center; gap: 8px; font-size: 11.5px; }
+    .hb-lbl { color: var(--muted); font-weight: 600; }
+    .hb-track { height: 7px; background: var(--canvas); border-radius: 999px; overflow: hidden; }
+    .hb-fill { height: 100%; border-radius: 999px; }
+    .hb-fill.g { background: var(--green); }
+    .hb-fill.c { background: var(--blue); }
+    .hb-fill.n { background: var(--muted); opacity: 0.55; }
+    .hb-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .h-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .hs-box { background: var(--canvas); border-radius: 8px; padding: 8px 10px; }
+    .hs-l { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .hs-v { font-size: 13px; font-weight: 750; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .no-scroll-wrap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+    .cmp-clean { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; }
+    .cmp-clean th, .cmp-clean td { padding: 10px 10px; border-bottom: 1px solid var(--line); white-space: normal; word-break: break-word; }
+    .cmp-clean th { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--canvas); cursor: default; }
+    .cmp-clean td.num, .cmp-clean th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .cmp-clean tr:last-child td { border-bottom: none; }
+    .p-name { font-weight: 650; color: var(--ink); display: block; line-height: 1.3; }
+    .p-cat { font-size: 11px; color: var(--muted); display: block; margin-top: 1px; }
+    .p-sub-num { font-size: 11px; color: var(--muted); display: block; font-weight: 500; margin-top: 1px; }
+
+    @media (max-width: 900px) {
+      .horizon-grid { grid-template-columns: 1fr; }
+      .cmp-clean { font-size: 11.5px; }
+      .cmp-clean th, .cmp-clean td { padding: 8px 6px; }
+    }
+
     .funnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .step-card { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
     .step-num { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--cta-bg); color: var(--cta-fg); margin-bottom: 8px; }
@@ -457,79 +500,175 @@
       </p>
     </div>
 
-    <!-- TAB 2: COMPARE (1Y / 3Y / 5Y) -->
+    <!-- TAB 2: COMPARE (1Y / 3Y / 5Y) — REDESIGNED, ZERO HORIZONTAL SCROLL -->
     <div class="tab-pane" id="tab-compare">
+      <div class="horizon-grid">
+        <!-- 1-Year Card -->
+        <div class="h-card">
+          <div class="h-head">
+            <div>
+              <div class="h-title">1-Year Wealth Growth</div>
+              <div class="h-sub">Dec '25 – Dec '26 · ₹1,00,000 Base</div>
+            </div>
+            <span class="h-cov">20/20 stocks</span>
+          </div>
+          <div class="h-val-row">
+            <div class="h-amount">₹1,48,991</div>
+            <span class="h-cum">+48.99% Total</span>
+          </div>
+          <div class="h-bars">
+            <div class="hb-row">
+              <span class="hb-lbl">Growth 20</span>
+              <div class="hb-track"><div class="hb-fill g" style="width:100%"></div></div>
+              <span class="hb-val pos-txt">₹1,48,991</span>
+            </div>
+            <div class="hb-row">
+              <span class="hb-lbl">Core 15</span>
+              <div class="hb-track"><div class="hb-fill c" style="width:66%"></div></div>
+              <span class="hb-val neg-txt">₹98,705</span>
+            </div>
+            <div class="hb-row">
+              <span class="hb-lbl">Nifty 50</span>
+              <div class="hb-track"><div class="hb-fill n" style="width:65%"></div></div>
+              <span class="hb-val neg-txt">₹96,700</span>
+            </div>
+          </div>
+          <div class="h-stats">
+            <div class="hs-box"><div class="hs-l">Real INR (5% CPI)</div><div class="hs-v pos-txt">+41.90%/yr</div></div>
+            <div class="hs-box"><div class="hs-l">Real USD (FX+CPI)</div><div class="hs-v pos-txt">+40.54%/yr</div></div>
+            <div class="hs-box"><div class="hs-l">Alpha (α) / Beta (β)</div><div class="hs-v pos-txt">+50.7% / 0.84</div></div>
+            <div class="hs-box"><div class="hs-l">R:R · Sharpe</div><div class="hs-v pos-txt">3.96x · 2.21</div></div>
+          </div>
+        </div>
+
+        <!-- 3-Year Card -->
+        <div class="h-card">
+          <div class="h-head">
+            <div>
+              <div class="h-title">3-Year Wealth Growth</div>
+              <div class="h-sub">Dec '23 – Dec '26 · ₹1,00,000 Base</div>
+            </div>
+            <span class="h-cov">17/20 seasoned*</span>
+          </div>
+          <div class="h-val-row">
+            <div class="h-amount">₹3,46,730</div>
+            <span class="h-cum">+246.73%</span>
+          </div>
+          <div class="h-bars">
+            <div class="hb-row">
+              <span class="hb-lbl">Growth 20</span>
+              <div class="hb-track"><div class="hb-fill g" style="width:100%"></div></div>
+              <span class="hb-val pos-txt">₹3,46,730</span>
+            </div>
+            <div class="hb-row">
+              <span class="hb-lbl">Core 15</span>
+              <div class="hb-track"><div class="hb-fill c" style="width:39%"></div></div>
+              <span class="hb-val">₹1,35,983</span>
+            </div>
+            <div class="hb-row">
+              <span class="hb-lbl">Nifty 50</span>
+              <div class="hb-track"><div class="hb-fill n" style="width:34%"></div></div>
+              <span class="hb-val">₹1,18,413</span>
+            </div>
+          </div>
+          <div class="h-stats">
+            <div class="hs-box"><div class="hs-l">Annualized CAGR</div><div class="hs-v pos-txt">+51.36%/yr</div></div>
+            <div class="hs-box"><div class="hs-l">Real INR (5% CPI)</div><div class="hs-v pos-txt">+44.15%/yr</div></div>
+            <div class="hs-box"><div class="hs-l">Alpha (α) / Beta (β)</div><div class="hs-v pos-txt">+45.6% / 1.03</div></div>
+            <div class="hs-box"><div class="hs-l">R:R · Sharpe</div><div class="hs-v pos-txt">2.02x · 1.97</div></div>
+          </div>
+        </div>
+
+        <!-- 5-Year Card -->
+        <div class="h-card">
+          <div class="h-head">
+            <div>
+              <div class="h-title">5-Year Wealth Growth</div>
+              <div class="h-sub">Dec '21 – Dec '26 · ₹1,00,000 Base</div>
+            </div>
+            <span class="h-cov">16/20 seasoned**</span>
+          </div>
+          <div class="h-val-row">
+            <div class="h-amount">₹9,60,696</div>
+            <span class="h-cum">+860.70%</span>
+          </div>
+          <div class="h-bars">
+            <div class="hb-row">
+              <span class="hb-lbl">Growth 20</span>
+              <div class="hb-track"><div class="hb-fill g" style="width:100%"></div></div>
+              <span class="hb-val pos-txt">₹9,60,696</span>
+            </div>
+            <div class="hb-row">
+              <span class="hb-lbl">Core 15</span>
+              <div class="hb-track"><div class="hb-fill c" style="width:22%"></div></div>
+              <span class="hb-val">₹2,13,106</span>
+            </div>
+            <div class="hb-row">
+              <span class="hb-lbl">Nifty 50</span>
+              <div class="hb-track"><div class="hb-fill n" style="width:15%"></div></div>
+              <span class="hb-val">₹1,48,675</span>
+            </div>
+          </div>
+          <div class="h-stats">
+            <div class="hs-box"><div class="hs-l">Annualized CAGR</div><div class="hs-v pos-txt">+57.22%/yr</div></div>
+            <div class="hs-box"><div class="hs-l">Real INR (5% CPI)</div><div class="hs-v pos-txt">+49.74%/yr</div></div>
+            <div class="hs-box"><div class="hs-l">Alpha (α) / Beta (β)</div><div class="hs-v pos-txt">+48.9% / 1.02</div></div>
+            <div class="hs-box"><div class="hs-l">R:R · Sharpe</div><div class="hs-v pos-txt">2.21x · 2.24</div></div>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:11.5px; color:var(--muted); margin:-4px 0 18px;">
+        Methodology: ₹1,00,000 Equal-Weight Buy &amp; Hold (cash dividends added on ex-date; R<sub>f</sub> = 6.5%). Cross-check — Daily-Rebalanced: +48.00% (1Y) / 48.25%/yr (3Y) / 55.11%/yr (5Y); Conservative Fixed-Shares (today's 112 shares held back): +35.02% (₹1,35,019) / +143.22% (₹2,43,220) / +420.73% (₹5,20,729). *3Y excludes post-Dec-2023 IPOs (PREMIERENE, RUBICON, GROWW). **5Y also excludes NETWEB (Jul-2023 IPO).
+      </p>
+
+      <!-- Head-to-Head Summary -->
       <div class="card" style="margin-bottom:16px;">
-        <h3>Danny Growth 20 — Trailing 1Y, 3Y &amp; 5Y Wealth Growth (₹1,00,000 Equal-Weight Base, incl. Dividends)</h3>
-        <div class="table-wrap" style="border:none;">
-          <table>
+        <h3>Head-to-Head: Danny Growth 20 vs Core 15 vs Nifty 50 (5Y Risk-Adjusted)</h3>
+        <div class="no-scroll-wrap" style="border:none;">
+          <table class="cmp-clean">
+            <colgroup>
+              <col style="width:28%" /><col style="width:24%" /><col style="width:24%" /><col style="width:24%" />
+            </colgroup>
             <thead>
               <tr>
-                <th>Horizon</th>
-                <th>Portfolio Coverage</th>
-                <th class="num">Cumulative Return</th>
-                <th class="num">Annualized CAGR</th>
-                <th class="num">Real INR CAGR (5% CPI)</th>
-                <th class="num">Alpha (α) / Beta (β)</th>
-                <th class="num">R:R (Calmar)</th>
-                <th class="num">₹1,00,000 → Today</th>
-                <th class="num">Nifty 50 (Same Window)</th>
+                <th>Metric (incl. Dividends)</th>
+                <th class="num">Danny Growth 20</th>
+                <th class="num">Danny Core 15</th>
+                <th class="num">Nifty 50</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>1-Year</strong> (Dec '25 – Dec '26)</td>
-                <td>All 20/20 stocks (100% wt)</td>
-                <td class="num pos-txt">+48.99% (total)</td>
-                <td class="num pos-txt">+48.99%/yr</td>
-                <td class="num pos-txt">+41.90%/yr</td>
-                <td class="num pos-txt">+50.68% / 0.84</td>
-                <td class="num pos-txt">3.96x</td>
-                <td class="num"><strong>₹1,48,991</strong></td>
-                <td class="num neg-txt">-3.30% (₹96,700)</td>
-              </tr>
-              <tr>
-                <td><strong>3-Year</strong> (Dec '23 – Dec '26)</td>
-                <td>17/20 seasoned stocks (85.1% wt)*</td>
-                <td class="num pos-txt">+246.73%</td>
-                <td class="num pos-txt">+51.36%/yr</td>
-                <td class="num pos-txt">+44.15%/yr</td>
-                <td class="num pos-txt">+45.58% / 1.03</td>
-                <td class="num pos-txt">2.02x</td>
-                <td class="num"><strong>₹3,46,730</strong></td>
-                <td class="num">+18.41% / 5.80%/yr (₹1,18,413)</td>
-              </tr>
-              <tr>
-                <td><strong>5-Year</strong> (Dec '21 – Dec '26)</td>
-                <td>16/20 seasoned stocks (80.6% wt)**</td>
-                <td class="num pos-txt">+860.70%</td>
-                <td class="num pos-txt">+57.22%/yr</td>
-                <td class="num pos-txt">+49.74%/yr</td>
-                <td class="num pos-txt">+48.93% / 1.02</td>
-                <td class="num pos-txt">2.21x</td>
-                <td class="num"><strong>₹9,60,696</strong></td>
-                <td class="num">+48.68% / 8.25%/yr (₹1,48,675)</td>
-              </tr>
+              <tr><td><strong>1Y Total Return</strong></td><td class="num pos-txt"><strong>+48.99%</strong></td><td class="num neg-txt">-1.29%</td><td class="num neg-txt">-3.30%</td></tr>
+              <tr><td><strong>3Y / 5Y CAGR</strong></td><td class="num pos-txt"><strong>51.4% / 57.2%</strong></td><td class="num pos-txt">10.8% / 16.3%</td><td class="num">5.8% / 8.3%</td></tr>
+              <tr><td><strong>5Y Alpha (α) / Beta (β)</strong></td><td class="num pos-txt"><strong>+48.9% / 1.02</strong></td><td class="num pos-txt">+8.3% / 0.89</td><td class="num">0.0% / 1.00</td></tr>
+              <tr><td><strong>5Y Sharpe / Calmar R:R</strong></td><td class="num pos-txt"><strong>2.24 / 2.21x</strong></td><td class="num">0.73 / 1.20x</td><td class="num">0.12 / 0.50x</td></tr>
+              <tr><td><strong>5Y Max Drawdown</strong></td><td class="num neg-txt">-25.86%</td><td class="num pos-txt"><strong>-13.67%</strong></td><td class="num neg-txt">-16.4%</td></tr>
+              <tr><td><strong>Up / Down Capture (5Y)</strong></td><td class="num pos-txt"><strong>123% / 73%</strong></td><td class="num pos-txt">93% / 83%</td><td class="num">100% / 100%</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
-          Methodology: ₹1,00,000 split equally at the start of each window (Buy &amp; Hold, cash dividends added on ex-date; R<sub>f</sub> = 6.5% India G-Sec). Cross-check: Daily-Rebalanced = +48.00% (1Y) / 48.25%/yr (3Y) / 55.11%/yr (5Y); Conservative Fixed-Shares (today's 112 shares held back) = +35.02% (₹1,35,019) / +143.22% (₹2,43,220) / +420.73% (₹5,20,729). *3Y excludes post-Dec-2023 IPOs (PREMIERENE, RUBICON, GROWW). **5Y also excludes NETWEB (Jul-2023 IPO) — zero back-extrapolation.
-        </p>
       </div>
 
+      <!-- All Portfolios & Benchmarks — Clean 6-Column Zero-Scroll Table -->
       <div class="card">
-        <h3>All Portfolios, Indices &amp; Benchmark Funds — Last Year (1Y), 3Y &amp; 5Y</h3>
-        <div class="table-wrap" style="border:none;">
-          <table>
+        <h3>All Portfolios, Indices &amp; Benchmark Funds — 1Y, 3Y &amp; 5Y</h3>
+        <div class="no-scroll-wrap" style="border:none;">
+          <table class="cmp-clean">
+            <colgroup>
+              <col style="width:36%" />
+              <col style="width:15%" />
+              <col style="width:12%" />
+              <col style="width:12%" />
+              <col style="width:12.5%" />
+              <col style="width:12.5%" />
+            </colgroup>
             <thead>
               <tr>
                 <th>Portfolio / Benchmark</th>
-                <th>Category</th>
-                <th class="num">1Y Return</th>
-                <th class="num">₹1L → Today</th>
-                <th class="num">INR Real 1Y</th>
-                <th class="num">USD Real 1Y</th>
+                <th class="num">1Y · ₹1L →</th>
+                <th class="num">INR Real</th>
+                <th class="num">USD Real</th>
                 <th class="num">3Y CAGR</th>
                 <th class="num">5Y CAGR</th>
               </tr>
@@ -819,8 +958,8 @@
       { name: "HDFC Mid Cap Fund (Direct)", type: "Active Mid Cap MF", r1y: 3.27, c3: 13.20, c5: 19.30 },
       { name: "Parag Parikh Flexi Cap Fund (Direct)", type: "Active Flexi Cap MF", r1y: 0.31, c3: 11.07, c5: 12.35 },
       { name: "Nifty 500 (^CRSLDX)", type: "Broad Market Index", r1y: -0.78, c3: 7.49, c5: 10.04 },
+      { name: "Danny Capital Core (15)", type: "Our Core Portfolio (incl. div)", r1y: -1.29, c3: 10.79, c5: 16.34, core: true },
       { name: "Nifty 50 (^NSEI)", type: "Large Cap Index", r1y: -3.30, c3: 5.80, c5: 8.25 },
-      { name: "Danny Capital Core (15)", type: "Our Core Portfolio", r1y: -3.73, c3: null, c5: 10.15, core: true },
       { name: "Sensex (^BSESN)", type: "Large Cap Index", r1y: -3.78, c3: null, c5: null }
     ];
 
@@ -942,14 +1081,12 @@
         const style = p.hi ? 'style="background:var(--green-soft);font-weight:700;"' : (p.core ? 'style="background:var(--canvas);font-weight:600;"' : "");
         return `
           <tr ${style}>
-            <td>${p.name}</td>
-            <td style="color:var(--muted);font-size:12px;">${p.type}</td>
-            <td class="num ${p.r1y >= 0 ? "pos-txt" : "neg-txt"}">${p.r1y >= 0 ? "+" : ""}${p.r1y.toFixed(2)}%</td>
-            <td class="num">${fmtINR(val1L, 0)}</td>
-            <td class="num ${inrReal >= 0 ? "pos-txt" : "neg-txt"}">${inrReal >= 0 ? "+" : ""}${inrReal.toFixed(2)}%</td>
-            <td class="num ${usdReal >= 0 ? "pos-txt" : "neg-txt"}">${usdReal >= 0 ? "+" : ""}${usdReal.toFixed(2)}%</td>
-            <td class="num">${p.c3 != null ? p.c3.toFixed(2) + "%" : "—"}</td>
-            <td class="num">${p.c5 != null ? p.c5.toFixed(2) + "%" : "—"}</td>
+            <td><span class="p-name">${p.name}</span><span class="p-cat">${p.type}</span></td>
+            <td class="num"><span class="${p.r1y >= 0 ? "pos-txt" : "neg-txt"}">${p.r1y >= 0 ? "+" : ""}${p.r1y.toFixed(2)}%</span><span class="p-sub-num">${fmtINR(val1L, 0)}</span></td>
+            <td class="num ${inrReal >= 0 ? "pos-txt" : "neg-txt"}">${inrReal >= 0 ? "+" : ""}${inrReal.toFixed(1)}%</td>
+            <td class="num ${usdReal >= 0 ? "pos-txt" : "neg-txt"}">${usdReal >= 0 ? "+" : ""}${usdReal.toFixed(1)}%</td>
+            <td class="num">${p.c3 != null ? p.c3.toFixed(1) + "%" : "—"}</td>
+            <td class="num">${p.c5 != null ? p.c5.toFixed(1) + "%" : "—"}</td>
           </tr>
         `;
       }).join("");

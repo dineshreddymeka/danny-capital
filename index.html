@@ -1284,8 +1284,8 @@
           <select class="cmp-select" id="cmpSel1"></select>
           <select class="cmp-select" id="cmpSel2"></select>
         </div>
-        <div class="table-scroll">
-          <table class="cmp-table" id="cmpTable"></table>
+        <div class="table-scroll" style="overflow-x:hidden">
+          <table class="cmp-table" id="cmpTable" style="width:100%;table-layout:fixed"></table>
         </div>
       </div>
     </section>
@@ -2255,7 +2255,7 @@
     function renderCompare(all, dayPct, ret1yTotal) {
       const items = [
         { name: "Danny Growth (20)", ret1y: 48.99, day: null, val1L: 148991, hi: true, href: "./growth.html", sub: "16 Seasoned + 4 New · 3Y: 51.4%/yr · 5Y: 57.2%/yr · α +50.7% · β 0.84" },
-        { name: "Danny Capital Core (15)", ret1y: ret1yTotal, day: dayPct, val1L: 100000 * (1 + ret1yTotal / 100), hi: true, sub: "Large Cap · 15 Holdings" },
+        { name: "Danny Capital Core (15)", ret1y: -1.29, day: dayPct, val1L: 98705, hi: true, sub: "Large Cap · 3Y: 10.8%/yr · 5Y: 16.3%/yr · 5Y α +8.3% · β 0.89" },
         ...BENCH_META.map((bm) => {
           const b = liveBenchmarks[bm.key] || bm;
           const alpha = ret1yTotal - b.return1yPct;
