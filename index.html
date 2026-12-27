@@ -1126,27 +1126,27 @@
 
     const STOCKS = [
       {rank:1,symbol:"HDFCBANK",abbr:"HB",name:"HDFC Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:16.7,ltp:859.8,baseQty:14,change:-5.2,changePct:-0.6,price1yAgo:997.2,return1yPct:-13.78,div1y:13.0,divYieldPct:1.51,dayHigh:865.0,dayLow:854.0,high52:1006.4,low52:669.2,volume:15537659},
-      {rank:2,symbol:"ICICIBANK",abbr:"IB",name:"ICICI Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:20.6,ltp:1630.0,baseQty:7,change:-2.1,changePct:-0.13,price1yAgo:1359.8,return1yPct:19.87,div1y:12.0,divYieldPct:0.74,dayHigh:1639.3,dayLow:1622.5,high52:1685.1,low52:1187.6,volume:0},
-      {rank:3,symbol:"POWERGRID",abbr:"PG",name:"Power Grid Corp",sector:"Utilities",cap:"Large Cap",tier:"Core",pe:14.1,ltp:267.8,baseQty:30,change:-0.4,changePct:-0.15,price1yAgo:268.05,return1yPct:-0.09,div1y:7.5,divYieldPct:2.8,dayHigh:271.0,dayLow:266.0,high52:324.95,low52:242.3,volume:0},
-      {rank:4,symbol:"ITC",abbr:"IT",name:"ITC",sector:"Consumer Staples",cap:"Large Cap",tier:"Core",pe:19.7,ltp:296.5,baseQty:26,change:-7.4,changePct:-2.44,price1yAgo:406.6,return1yPct:-27.08,div1y:14.5,divYieldPct:4.89,dayHigh:304.0,dayLow:295.0,high52:404.8,low52:252.8,volume:0},
-      {rank:5,symbol:"HCLTECH",abbr:"HC",name:"HCL Technologies",sector:"IT Services",cap:"Large Cap",tier:"Core",pe:20.7,ltp:1394.0,baseQty:5,change:-31.0,changePct:-2.18,price1yAgo:1674.7,return1yPct:-16.76,div1y:60.0,divYieldPct:4.3,dayHigh:1425.0,dayLow:1388.0,high52:1780.1,low52:1030.0,volume:0},
-      {rank:6,symbol:"KOTAKBANK",abbr:"KB",name:"Kotak Mahindra Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:24.0,ltp:510.0,baseQty:13,change:-0.6,changePct:-0.12,price1yAgo:432.74,return1yPct:17.85,div1y:0.65,divYieldPct:0.13,dayHigh:513.0,dayLow:506.0,high52:537.05,low52:345.5,volume:0},
-      {rank:7,symbol:"BAJAJHLDNG",abbr:"BH",name:"Bajaj Holdings & Inv.",sector:"Financial Services",cap:"Large Cap",tier:"Growth",pe:13.8,ltp:11375.0,baseQty:1,change:-173.0,changePct:-1.5,price1yAgo:11224.0,return1yPct:1.35,div1y:195.0,divYieldPct:1.71,dayHigh:11548.0,dayLow:11300.0,high52:12899.0,low52:8588.0,volume:0},
-      {rank:8,symbol:"M&M",abbr:"MM",name:"Mahindra & Mahindra",sector:"Automobiles",cap:"Large Cap",tier:"Growth",pe:20.8,ltp:3442.0,baseQty:2,change:-62.6,changePct:-1.79,price1yAgo:3636.7,return1yPct:-5.35,div1y:33.0,divYieldPct:0.96,dayHigh:3504.0,dayLow:3420.0,high52:3839.9,low52:2744.3,volume:0},
-      {rank:9,symbol:"COALINDIA",abbr:"CI",name:"Coal India",sector:"Energy & Mining",cap:"Large Cap",tier:"Growth",pe:7.2,ltp:383.0,baseQty:17,change:0.6,changePct:0.16,price1yAgo:402.35,return1yPct:-4.81,div1y:26.5,divYieldPct:6.92,dayHigh:385.0,dayLow:380.05,high52:491.25,low52:380.05,volume:0},
-      {rank:10,symbol:"INFY",abbr:"IN",name:"Infosys",sector:"IT Services",cap:"Large Cap",tier:"Growth",pe:14.3,ltp:1083.5,baseQty:4,change:-22.5,changePct:-2.03,price1yAgo:1663.4,return1yPct:-34.86,div1y:51.0,divYieldPct:4.71,dayHigh:1106.0,dayLow:1080.0,high52:1728.0,low52:980.4,volume:0},
-      {rank:11,symbol:"AXISBANK",abbr:"AB",name:"Axis Bank",sector:"Banking",cap:"Large Cap",tier:"Growth",pe:14.5,ltp:1393.3,baseQty:3,change:-7.8,changePct:-0.56,price1yAgo:1226.3,return1yPct:13.62,div1y:1.0,divYieldPct:0.07,dayHigh:1405.0,dayLow:1388.0,high52:1481.0,low52:1150.3,volume:0},
-      {rank:12,symbol:"BHARTIARTL",abbr:"BA",name:"Bharti Airtel",sector:"Telecom",cap:"Large Cap",tier:"Select",pe:36.2,ltp:1940.0,baseQty:2,change:-50.0,changePct:-2.51,price1yAgo:2123.7,return1yPct:-8.65,div1y:24.0,divYieldPct:1.24,dayHigh:1990.0,dayLow:1932.0,high52:2172.9,low52:1726.3,volume:0},
-      {rank:13,symbol:"SBILIFE",abbr:"SL",name:"SBI Life Insurance",sector:"Insurance",cap:"Large Cap",tier:"Select",pe:65.7,ltp:1739.5,baseQty:2,change:-4.4,changePct:-0.25,price1yAgo:2025.4,return1yPct:-14.12,div1y:2.7,divYieldPct:0.16,dayHigh:1752.0,dayLow:1728.0,high52:2132.0,low52:1607.7,volume:0},
-      {rank:14,symbol:"SBIN",abbr:"SB",name:"State Bank of India",sector:"Banking",cap:"Large Cap",tier:"Select",pe:11.8,ltp:1092.0,baseQty:3,change:0.2,changePct:0.02,price1yAgo:968.95,return1yPct:12.7,div1y:17.35,divYieldPct:1.59,dayHigh:1100.0,dayLow:1084.0,high52:1234.7,low52:933.9,volume:0},
-      {rank:15,symbol:"CIPLA",abbr:"CP",name:"Cipla",sector:"Healthcare",cap:"Large Cap",tier:"Select",pe:40.0,ltp:1536.6,baseQty:2,change:-27.9,changePct:-1.78,price1yAgo:1496.3,return1yPct:2.69,div1y:13.0,divYieldPct:0.85,dayHigh:1564.5,dayLow:1530.0,high52:1594.9,low52:1165.7,volume:0}
+      {rank:2,symbol:"ICICIBANK",abbr:"IB",name:"ICICI Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:20.6,ltp:1630.0,baseQty:7,change:-2.1,changePct:-0.13,price1yAgo:1359.8,return1yPct:19.87,div1y:12.0,divYieldPct:0.74,dayHigh:1639.3,dayLow:1622.5,high52:1685.1,low52:1187.6,volume:8030941},
+      {rank:3,symbol:"POWERGRID",abbr:"PG",name:"Power Grid Corp",sector:"Utilities",cap:"Large Cap",tier:"Core",pe:14.1,ltp:267.8,baseQty:30,change:-0.4,changePct:-0.15,price1yAgo:268.05,return1yPct:-0.09,div1y:7.5,divYieldPct:2.8,dayHigh:271.0,dayLow:265.8,high52:324.95,low52:242.3,volume:5152781},
+      {rank:4,symbol:"ITC",abbr:"IT",name:"ITC",sector:"Consumer Staples",cap:"Large Cap",tier:"Core",pe:19.7,ltp:296.5,baseQty:26,change:-7.4,changePct:-2.44,price1yAgo:406.6,return1yPct:-27.08,div1y:14.5,divYieldPct:4.89,dayHigh:304.3,dayLow:295.45,high52:404.8,low52:252.8,volume:13117553},
+      {rank:5,symbol:"HCLTECH",abbr:"HC",name:"HCL Technologies",sector:"IT Services",cap:"Large Cap",tier:"Core",pe:20.7,ltp:1394.0,baseQty:5,change:-31.0,changePct:-2.18,price1yAgo:1674.7,return1yPct:-16.76,div1y:60.0,divYieldPct:4.3,dayHigh:1430.6,dayLow:1385.8,high52:1780.1,low52:1030.0,volume:1514113},
+      {rank:6,symbol:"KOTAKBANK",abbr:"KB",name:"Kotak Mahindra Bank",sector:"Banking",cap:"Large Cap",tier:"Core",pe:24.0,ltp:510.0,baseQty:13,change:-0.6,changePct:-0.12,price1yAgo:432.74,return1yPct:17.85,div1y:0.65,divYieldPct:0.13,dayHigh:515.7,dayLow:507.2,high52:537.05,low52:345.5,volume:8475761},
+      {rank:7,symbol:"BAJAJHLDNG",abbr:"BH",name:"Bajaj Holdings & Inv.",sector:"Financial Services",cap:"Large Cap",tier:"Growth",pe:13.8,ltp:11375.0,baseQty:1,change:-173.0,changePct:-1.5,price1yAgo:11224.0,return1yPct:1.35,div1y:195.0,divYieldPct:1.71,dayHigh:11612.0,dayLow:11257.0,high52:12899.0,low52:8588.0,volume:17650},
+      {rank:8,symbol:"M&M",abbr:"MM",name:"Mahindra & Mahindra",sector:"Automobiles",cap:"Large Cap",tier:"Growth",pe:20.8,ltp:3442.0,baseQty:2,change:-62.6,changePct:-1.79,price1yAgo:3636.7,return1yPct:-5.35,div1y:33.0,divYieldPct:0.96,dayHigh:3510.3,dayLow:3434.0,high52:3839.9,low52:2744.3,volume:1581139},
+      {rank:9,symbol:"COALINDIA",abbr:"CI",name:"Coal India",sector:"Energy & Mining",cap:"Large Cap",tier:"Growth",pe:7.2,ltp:383.0,baseQty:17,change:0.6,changePct:0.16,price1yAgo:402.35,return1yPct:-4.81,div1y:26.5,divYieldPct:6.92,dayHigh:384.1,dayLow:380.95,high52:491.25,low52:380.05,volume:3730560},
+      {rank:10,symbol:"INFY",abbr:"IN",name:"Infosys",sector:"IT Services",cap:"Large Cap",tier:"Growth",pe:14.3,ltp:1083.5,baseQty:4,change:-22.5,changePct:-2.03,price1yAgo:1663.4,return1yPct:-34.86,div1y:51.0,divYieldPct:4.71,dayHigh:1109.5,dayLow:1079.0,high52:1728.0,low52:980.4,volume:6044106},
+      {rank:11,symbol:"AXISBANK",abbr:"AB",name:"Axis Bank",sector:"Banking",cap:"Large Cap",tier:"Growth",pe:14.5,ltp:1393.3,baseQty:3,change:-7.8,changePct:-0.56,price1yAgo:1226.3,return1yPct:13.62,div1y:1.0,divYieldPct:0.07,dayHigh:1403.8,dayLow:1389.5,high52:1481.0,low52:1150.3,volume:4304562},
+      {rank:12,symbol:"BHARTIARTL",abbr:"BA",name:"Bharti Airtel",sector:"Telecom",cap:"Large Cap",tier:"Select",pe:36.2,ltp:1940.0,baseQty:2,change:-50.0,changePct:-2.51,price1yAgo:2123.7,return1yPct:-8.65,div1y:24.0,divYieldPct:1.24,dayHigh:1985.0,dayLow:1930.6,high52:2172.9,low52:1726.3,volume:6523761},
+      {rank:13,symbol:"SBILIFE",abbr:"SL",name:"SBI Life Insurance",sector:"Insurance",cap:"Large Cap",tier:"Select",pe:65.7,ltp:1739.5,baseQty:2,change:-4.4,changePct:-0.25,price1yAgo:2025.4,return1yPct:-14.12,div1y:2.7,divYieldPct:0.16,dayHigh:1754.4,dayLow:1729.0,high52:2132.0,low52:1607.7,volume:455397},
+      {rank:14,symbol:"SBIN",abbr:"SB",name:"State Bank of India",sector:"Banking",cap:"Large Cap",tier:"Select",pe:11.8,ltp:1092.0,baseQty:3,change:0.2,changePct:0.02,price1yAgo:968.95,return1yPct:12.7,div1y:17.35,divYieldPct:1.59,dayHigh:1096.0,dayLow:1085.3,high52:1234.7,low52:933.9,volume:6214124},
+      {rank:15,symbol:"CIPLA",abbr:"CP",name:"Cipla",sector:"Healthcare",cap:"Large Cap",tier:"Select",pe:40.0,ltp:1536.6,baseQty:2,change:-27.9,changePct:-1.78,price1yAgo:1496.3,return1yPct:2.69,div1y:13.0,divYieldPct:0.85,dayHigh:1558.8,dayLow:1529.3,high52:1594.9,low52:1165.7,volume:1890179}
     ];
 
     const BENCH_META = [
       { key: "NIFTY50",   ysym: "^NSEI",    name: "Nifty 50",   ltp: 25280.4,  changePct: -0.96, return1yPct: -3.30 },
       { key: "NIFTY500",  ysym: "^CRSLDX",  name: "Nifty 500",  ltp: 23664.05, changePct: -0.90, return1yPct: -0.78 },
       { key: "NIFTYBANK", ysym: "^NSEBANK", name: "Nifty Bank", ltp: 62977.1,  changePct: -0.02, return1yPct:  6.41 },
-      { key: "SENSEX",    ysym: "^BSESN",   name: "Sensex",     ltp: 82179.2,  changePct: -0.95, return1yPct: -3.00 }
+      { key: "SENSEX",    ysym: "^BSESN",   name: "Sensex",     ltp: 82179.2,  changePct: -0.95, return1yPct: -3.78 }
     ];
 
     const PALETTE = ["#1d1d1f", "#1a73e8", "#5856d6", "#137333", "#e37400", "#0284c7", "#8430ce", "#5f6368", "#c5221f"];
@@ -1168,7 +1168,7 @@
     let customLedgerMode = false;
     let lastModalChart = null;
 
-    const fmtINR = (n, d = 2) => "₹" + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+    const fmtINR = (n, d = 2) => { const v = Number(n || 0); return (v < 0 ? "-" : "") + "₹" + Math.abs(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }); };
     const fmtCompact = (n) => {
       if (!n) return "—";
       if (n >= 1e7) return (n / 1e7).toFixed(2) + " Cr";
@@ -1397,7 +1397,7 @@
           if (!resp.ok) continue;
           const data = await resp.json();
           if (data && data.quotes && Object.keys(data.quotes).length > 0) {
-            liveQuotes = data.quotes;
+            for (const [k, v] of Object.entries(data.quotes)) { liveQuotes[k] = { ...(liveQuotes[k] || {}), ...v }; }
             if (data.benchmarks) liveBenchmarks = { ...liveBenchmarks, ...data.benchmarks };
             if (!heroHistory && data.history1y && data.history1y.portfolio && data.history1y.portfolio.length > 1) heroHistory = data.history1y;
             if (data.updatedAt) {
