@@ -337,6 +337,34 @@
       </div>
     </div>
 
+    <!-- SECTION 0: ALL PORTFOLIOS 1Y RETURN -->
+    <section>
+      <div class="sec-head">
+        <h2>All Portfolios &amp; Benchmarks — Last Year (1Y) Return</h2>
+        <span class="sec-note">Trailing 1Y to 2026-12-24 · Real returns adjusted for 5.0% IN CPI &amp; USD/INR 90.11→92.93 (+2.8% US CPI)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Portfolio / Benchmark</th>
+              <th>Type</th>
+              <th class="num">1Y Return</th>
+              <th class="num">₹1L → Today</th>
+              <th class="num">INR Real 1Y</th>
+              <th class="num">USD Real 1Y</th>
+              <th class="num">3Y CAGR</th>
+              <th class="num">5Y CAGR</th>
+            </tr>
+          </thead>
+          <tbody id="allPort1YBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">
+        Danny Growth 20 (+38.38%) and Danny Capital Core 15 (-3.73%) are fixed-share total returns (price + trailing 12M dividends). Index figures are price returns; MF/ETF figures are Direct Growth / NSE ETF 1Y returns from the mined dataset.
+      </p>
+    </section>
+
     <!-- SECTION 1: FUNNEL -->
     <section>
       <div class="sec-head">
@@ -756,6 +784,46 @@
       }
     });
 
+    const ALL_PORTFOLIOS_1Y = [
+      { name: "Mirae Asset NYSE FANG+ ETF (MAFANG)", type: "Global US Tech ETF", r1y: 38.47, c3: 48.88, c5: 32.70 },
+      { name: "Danny Growth 20 (Cap-Agnostic)", type: "Our Growth Portfolio", r1y: 38.38, c3: null, c5: null, hi: true },
+      { name: "Motilal Oswal Nasdaq 100 ETF (MON100)", type: "Global US Tech ETF", r1y: 20.67, c3: 29.08, c5: 18.60 },
+      { name: "Quant Small Cap Fund (Direct)", type: "Active Small Cap MF", r1y: 11.98, c3: 11.13, c5: 18.08 },
+      { name: "Nippon India Small Cap Fund (Direct)", type: "Active Small Cap MF", r1y: 9.65, c3: 10.53, c5: 17.54 },
+      { name: "Nifty Bank (^NSEBANK)", type: "Sector Index", r1y: 6.41, c3: null, c5: null },
+      { name: "Motilal Oswal Midcap Fund (Direct)", type: "Active Mid Cap MF", r1y: 4.71, c3: 14.29, c5: 19.60 },
+      { name: "HDFC Mid Cap Fund (Direct)", type: "Active Mid Cap MF", r1y: 3.27, c3: 13.20, c5: 19.30 },
+      { name: "Parag Parikh Flexi Cap Fund (Direct)", type: "Active Flexi Cap MF", r1y: 0.31, c3: 11.07, c5: 12.35 },
+      { name: "Nifty 500 (^CRSLDX)", type: "Broad Market Index", r1y: -0.78, c3: 7.49, c5: 10.04 },
+      { name: "Nifty 50 (^NSEI)", type: "Large Cap Index", r1y: -3.30, c3: 5.80, c5: 8.25 },
+      { name: "Danny Capital Core (15)", type: "Our Core Portfolio", r1y: -3.73, c3: null, c5: 10.15, core: true },
+      { name: "Sensex (^BSESN)", type: "Large Cap Index", r1y: -3.78, c3: null, c5: null }
+    ];
+
+    function renderAllPort1Y() {
+      const fxRatio = 90.11 / 92.93;
+      document.getElementById("allPort1YBody").innerHTML = ALL_PORTFOLIOS_1Y.map(p => {
+        const val1L = 100000 * (1 + p.r1y / 100);
+        const inrReal = ((1 + p.r1y / 100) / 1.05 - 1) * 100;
+        const usdReal = (((1 + p.r1y / 100) * fxRatio) / 1.028 - 1) * 100;
+        const cls = p.r1y >= 0 ? "pos-txt" : "neg-txt";
+        const rowStyle = p.hi ? 'style="background:var(--green-soft);font-weight:700;"' : (p.core ? 'style="background:var(--canvas);font-weight:600;"' : "");
+        return `
+          <tr ${rowStyle}>
+            <td>${p.name}</td>
+            <td style="color:var(--muted);font-size:12px;">${p.type}</td>
+            <td class="num ${cls}">${p.r1y >= 0 ? "+" : ""}${p.r1y.toFixed(2)}%</td>
+            <td class="num">${fmtINR(val1L)}</td>
+            <td class="num ${inrReal >= 0 ? "pos-txt" : "neg-txt"}">${inrReal >= 0 ? "+" : ""}${inrReal.toFixed(2)}%</td>
+            <td class="num ${usdReal >= 0 ? "pos-txt" : "neg-txt"}">${usdReal >= 0 ? "+" : ""}${usdReal.toFixed(2)}%</td>
+            <td class="num">${p.c3 != null ? p.c3.toFixed(2) + "%" : "—"}</td>
+            <td class="num">${p.c5 != null ? p.c5.toFixed(2) + "%" : "—"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    renderAllPort1Y();
     renderSectors();
     renderTable();
   </script>
