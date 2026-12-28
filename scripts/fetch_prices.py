@@ -2,10 +2,13 @@
 from datetime import datetime, timezone
 
 HOLDINGS = [
-    ("HDFCBANK", 14), ("ICICIBANK", 7), ("POWERGRID", 30), ("ITC", 26),
-    ("HCLTECH", 5), ("KOTAKBANK", 13), ("BAJAJHLDNG", 1), ("M&M", 2),
-    ("COALINDIA", 17), ("INFY", 4), ("AXISBANK", 3), ("BHARTIARTL", 2),
-    ("SBILIFE", 2), ("SBIN", 3), ("CIPLA", 2)
+    ("GVT&D", 1), ("TDPOWERSYS", 8), ("PREMIERENE", 7),
+    ("BEL", 12), ("COFORGE", 2), ("NETWEB", 1),
+    ("BSE", 1), ("MCX", 1), ("GROWW", 21),
+    ("ACUTAAS", 1), ("AJANTPHARM", 2), ("RUBICON", 2),
+    ("TVSMOTOR", 1), ("MINDACORP", 6), ("SJS", 2),
+    ("TITAN", 1), ("KALYANKJIL", 7), ("INDHOTEL", 6),
+    ("ADANIPOWER", 26), ("ACE", 4),
 ]
 BENCHMARKS = [
     ("NIFTY50", "^NSEI", "Nifty 50"),

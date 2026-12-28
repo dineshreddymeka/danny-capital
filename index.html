@@ -117,8 +117,18 @@
     .asof-pill {
       font-size: 11.5px; color: var(--muted); background: var(--canvas);
       border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px;
-      font-variant-numeric: tabular-nums;
+      font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px;
     }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); display: inline-block; }
+    .live-dot.ok { background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+    .sync-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+      background: var(--canvas); color: var(--ink); display: inline-flex;
+      align-items: center; justify-content: center; cursor: pointer; font-size: 13px;
+    }
+    .sync-btn:hover { border-color: var(--brand-border); color: var(--brand); }
+    .sync-btn.spin svg { animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .theme-btn {
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
       background: var(--canvas); color: var(--ink); display: inline-flex;
@@ -619,7 +629,10 @@
 
       <div class="nav-right">
         <span class="ticker-pill">DGF20 · Growth Fund</span>
-        <span class="asof-pill">NSE Close · 24 Dec 2026</span>
+        <span class="asof-pill" id="syncStatus"><span class="live-dot" id="liveDot"></span><span id="syncText">Syncing NSE…</span></span>
+        <button class="sync-btn" id="syncBtn" type="button" title="Refresh live NSE quotes" aria-label="Refresh live quotes">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
         <button class="theme-btn" id="themeToggle" type="button" title="Switch light or dark theme" aria-label="Switch theme">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -644,7 +657,8 @@
         </p>
         <div class="fund-meta-row">
           <div class="hero-amount" id="heroDeployed">₹94,924</div>
-          <span class="delta-pill">1Y: +48.99%</span>
+          <span class="delta-pill" id="hero1Y">1Y: +48.99%</span>
+          <span class="delta-pill" id="hero1D" style="display:none;">1D: 0.00%</span>
           <span class="delta-plain">3Y: +51.36%/yr · 5Y: +57.22%/yr · α +50.7% · β 0.84</span>
         </div>
         <div class="hero-sub" id="heroCash">₹5,076 cash buffer · 112 NSE shares · Equal-weight ~5% target across 7 sectors · Max sector 16.2%</div>
@@ -668,8 +682,8 @@
     <div class="metric-strip">
       <div class="m-card accent">
         <div class="m-lbl">1Y Real (INR / USD)</div>
-        <div class="m-val pos">+41.9% / +40.5%</div>
-        <div class="m-sub">5% IN CPI · FX ₹92.93</div>
+        <div class="m-val pos" id="kpiReal">+41.9% / +40.5%</div>
+        <div class="m-sub" id="kpiFxSub">5% IN CPI · FX ₹92.93</div>
       </div>
       <div class="m-card accent">
         <div class="m-lbl">Alpha (α) / Beta (β)</div>
@@ -1315,6 +1329,103 @@
 
     renderStatic();
     render();
+
+    // Live NSE Quote & FX Sync (/api/quotes on Cloudflare Pages -> fallback ./prices.json)
+    const FEED_URLS = ["/api/quotes", "./prices.json", "https://dineshreddymeka.github.io/danny-capital/prices.json"];
+
+    function isNseOpenNow() {
+      const now = new Date();
+      const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      const day = ist.getDay();
+      const mins = ist.getHours() * 60 + ist.getMinutes();
+      return day >= 1 && day <= 5 && mins >= 555 && mins <= 930;
+    }
+
+    function fmtIstTime(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true }) + " IST";
+      } catch { return "Synced"; }
+    }
+
+    async function syncLiveQuotes(manual = false) {
+      const btn = document.getElementById("syncBtn");
+      const dot = document.getElementById("liveDot");
+      const txt = document.getElementById("syncText");
+      if (btn) btn.classList.add("spin");
+      let payload = null;
+      for (const u of FEED_URLS) {
+        try {
+          const r = await fetch(`${u}${u.includes("?") ? "&" : "?"}t=${Date.now()}`, { cache: "no-store" });
+          if (r.ok) {
+            const j = await r.json();
+            if (j && j.quotes && Object.keys(j.quotes).length >= 10) { payload = j; break; }
+          }
+        } catch {}
+      }
+      if (btn) btn.classList.remove("spin");
+      if (!payload) {
+        if (txt) txt.textContent = "Cached · 24 Dec 2026";
+        return;
+      }
+
+      let updated = 0;
+      let daySumAmt = 0;
+      let prevSumAmt = 0;
+      let eq1ySum = 0;
+      let eq1yCount = 0;
+      HOLDINGS.forEach(h => {
+        const q = payload.quotes[h.Ticker];
+        if (q && q.ltp > 0) {
+          h.Price = Number(q.ltp);
+          if (typeof q.return1yPct === "number") {
+            const divPct = q.price1yAgo > 0 && q.div1y ? (q.div1y / q.price1yAgo * 100) : 0;
+            h.Tot1Y = +(q.return1yPct + (payload.source === "cloudflare-live" ? 0 : divPct)).toFixed(2);
+          }
+          const prevP = q.prevClose > 0 ? q.prevClose : h.Price;
+          daySumAmt += h.Qty1L * (h.Price - prevP);
+          prevSumAmt += h.Qty1L * prevP;
+          eq1ySum += h.Tot1Y;
+          eq1yCount++;
+          updated++;
+        }
+      });
+
+      if (updated > 0) {
+        render();
+        const avg1y = eq1yCount ? eq1ySum / eq1yCount : 48.99;
+        const h1y = document.getElementById("hero1Y");
+        if (h1y) {
+          h1y.textContent = `1Y: ${avg1y >= 0 ? "+" : ""}${avg1y.toFixed(2)}%`;
+          h1y.style.background = avg1y >= 0 ? "var(--green-soft)" : "var(--red-soft)";
+          h1y.style.color = avg1y >= 0 ? "var(--green)" : "var(--red)";
+        }
+        const dayPct = prevSumAmt > 0 ? (daySumAmt / prevSumAmt * 100) : 0;
+        const h1d = document.getElementById("hero1D");
+        if (h1d) {
+          h1d.style.display = "inline-flex";
+          h1d.textContent = `1D: ${dayPct >= 0 ? "+" : ""}${dayPct.toFixed(2)}%`;
+          h1d.style.background = dayPct >= 0 ? "var(--green-soft)" : "var(--red-soft)";
+          h1d.style.color = dayPct >= 0 ? "var(--green)" : "var(--red)";
+        }
+        if (payload.fx && payload.fx.rate > 0) {
+          const fxRatio = (payload.fx.rate1yAgo || 90.11) / payload.fx.rate;
+          const inrReal = ((1 + avg1y / 100) / 1.05 - 1) * 100;
+          const usdReal = (((1 + avg1y / 100) * fxRatio) / 1.028 - 1) * 100;
+          const kpiR = document.getElementById("kpiReal");
+          const kpiF = document.getElementById("kpiFxSub");
+          if (kpiR) kpiR.textContent = `${inrReal >= 0 ? "+" : ""}${inrReal.toFixed(1)}% / ${usdReal >= 0 ? "+" : ""}${usdReal.toFixed(1)}%`;
+          if (kpiF) kpiF.textContent = `5% IN CPI · Live FX ₹${payload.fx.rate.toFixed(2)}`;
+        }
+        if (dot) dot.classList.add("ok");
+        const mode = isNseOpenNow() ? "Live" : "Synced";
+        if (txt) txt.textContent = `${mode} · ${fmtIstTime(payload.updatedAt)}`;
+      }
+    }
+
+    document.getElementById("syncBtn").addEventListener("click", () => syncLiveQuotes(true));
+    syncLiveQuotes(false);
+    setInterval(() => { if (!document.hidden && isNseOpenNow()) syncLiveQuotes(false); }, 60000);
   </script>
 </body>
 </html>
