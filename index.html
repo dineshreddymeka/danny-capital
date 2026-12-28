@@ -1330,8 +1330,8 @@
     renderStatic();
     render();
 
-    // Live NSE Quote & FX Sync (/api/quotes on Cloudflare Pages -> fallback ./prices.json)
-    const FEED_URLS = ["/api/quotes", "./prices.json", "https://dineshreddymeka.github.io/danny-capital/prices.json"];
+    // Live NSE Quote & FX Sync (/api/dgf20 on Cloudflare Pages -> fallback ./prices.json)
+    const FEED_URLS = ["/api/dgf20", "/api/quotes", "./prices.json", "https://dineshreddymeka.github.io/danny-capital/prices.json"];
 
     function isNseOpenNow() {
       const now = new Date();
@@ -1359,7 +1359,7 @@
           const r = await fetch(`${u}${u.includes("?") ? "&" : "?"}t=${Date.now()}`, { cache: "no-store" });
           if (r.ok) {
             const j = await r.json();
-            if (j && j.quotes && Object.keys(j.quotes).length >= 10) { payload = j; break; }
+            if (j && j.quotes && j.quotes["GVT&D"] && j.quotes["BEL"]) { payload = j; break; }
           }
         } catch {}
       }
