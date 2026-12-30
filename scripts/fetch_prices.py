@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_FILE = ROOT / "portfolios_data.json"
+DATA_FILE = ROOT / "compounder_data.json"
 
 BENCHMARKS = [
     ("NIFTY50", "^NSEI", "Nifty 50"),
@@ -14,12 +14,13 @@ BENCHMARKS = [
 
 
 def load_tickers():
-    """Collect unique (ticker, market) pairs across all portfolios in portfolios_data.json."""
+    """Collect unique (ticker, market) pairs from compounder_data.json."""
     bundle = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     pairs = {}
-    for pid in bundle.get("order", []):
-        for h in bundle["portfolios"][pid]["holdings"]:
-            pairs[h["Ticker"]] = h.get("Market", "IN")
+    for h in bundle.get("holdings", []):
+        tk = h.get("ticker") or h.get("Ticker")
+        if tk:
+            pairs[tk] = h.get("market") or h.get("Market") or "IN"
     return sorted(pairs.items())
 
 
@@ -106,7 +107,7 @@ def main():
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "github-actions-unified",
         "currency": "INR",
-        "exchange": "NSE+US",
+        "exchange": "NSE",
         "quotes": quotes,
         "benchmarks": benchmarks,
         "fx": fx,

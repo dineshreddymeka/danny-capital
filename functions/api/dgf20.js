@@ -1,14 +1,9 @@
-// Unified live feed for all 45 Danny Capital suite tickers (41 NSE + 4 US) + FX + Nifty 50 (47 total subrequests).
+// Unified live feed for Danny Capital Compounder Engine (12 NSE Compounders + FX + Nifty 50).
 const NSE_TICKERS = [
-  "ABBOTINDIA", "ACUTAAS", "ADANIPOWER", "AJANTPHARM", "APARINDS", "APLAPOLLO",
-  "AXISBANK", "BAJAJ-AUTO", "BEL", "CAMS", "EICHERMOT", "ELGIEQUIP",
-  "GOLDBEES", "GROWW", "HDFCAMC", "HDFCBANK", "HINDCOPPER", "JSWSTEEL",
-  "KALYANKJIL", "KARURVYSYA", "LIQUIDBEES", "LODHA", "LTTS", "MINDACORP",
-  "MPHASIS", "NBCC", "NETWEB", "OFSS", "PAGEIND", "PETRONET",
-  "PIDILITIND", "POWERGRID", "PREMIERENE", "REDINGTON", "SBIN", "SHRIPISTON",
-  "SOLARINDS", "TCS", "TDPOWERSYS", "TITAN", "TRENT"
+  "ABBOTINDIA", "AJANTPHARM", "APARINDS", "BAJAJ-AUTO", "BAJFINANCE", "BEL",
+  "CHOLAFIN", "EICHERMOT", "HDFCAMC", "HEROMOTOCO", "OFSS", "VBL"
 ];
-const US_TICKERS = ["AVGO", "GOOGL", "MSFT", "NVDA"];
+const US_TICKERS = [];
 
 async function fetchYahoo(sym, includeDivs = false) {
   const ev = includeDivs ? "&events=div" : "";
@@ -83,7 +78,7 @@ export async function onRequestGet() {
       updatedAt: new Date().toISOString(),
       source: "cloudflare-live",
       currency: "INR",
-      exchange: "NSE+US",
+      exchange: "NSE",
       quotes,
       fx,
       benchmarks: nifty ? { NIFTY50: nifty } : {}
