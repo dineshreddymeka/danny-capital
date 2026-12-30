@@ -14,13 +14,15 @@ BENCHMARKS = [
 
 
 def load_tickers():
-    """Collect unique (ticker, market) pairs from compounder_data.json."""
+    """Collect unique (ticker, market) pairs across all portfolios in compounder_data.json."""
     bundle = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     pairs = {}
-    for h in bundle.get("holdings", []):
-        tk = h.get("ticker") or h.get("Ticker")
-        if tk:
-            pairs[tk] = h.get("market") or h.get("Market") or "IN"
+    ports = bundle.get("portfolios", {"compounder": bundle})
+    for p in ports.values():
+        for h in p.get("holdings", []):
+            tk = h.get("ticker") or h.get("Ticker")
+            if tk:
+                pairs[tk] = h.get("market") or h.get("Market") or "IN"
     return sorted(pairs.items())
 
 

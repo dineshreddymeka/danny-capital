@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danny Capital — The Compounder Engine</title>
+  <title>Danny Capital — 9-Skill Compounder &amp; Value-Yield Engine</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <script>
     (function(){
@@ -36,10 +36,7 @@
       --amber: #9a5b00;
       --amber-soft: rgba(154, 91, 0, 0.11);
       --radius: 10px;
-      --sidebar-w: 252px;
-      --rail-line: rgba(20, 20, 19, 0.16);
-      --rocket-stroke: rgba(20, 20, 19, 0.52);
-      --rocket-fill: rgba(20, 20, 19, 0.12);
+      --sidebar-w: 258px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
     [data-theme="dark"] {
@@ -65,9 +62,6 @@
       --blue-soft: rgba(96, 165, 250, 0.14);
       --amber: #fbbf24;
       --amber-soft: rgba(251, 191, 36, 0.14);
-      --rail-line: rgba(255, 255, 255, 0.16);
-      --rocket-stroke: rgba(255, 255, 255, 0.58);
-      --rocket-fill: rgba(255, 255, 255, 0.24);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -80,7 +74,7 @@
       width: var(--sidebar-w); flex-shrink: 0; background: var(--canvas); border-right: 1px solid var(--line);
       position: fixed; top: 4px; left: 0; bottom: 0; display: flex; flex-direction: column; z-index: 40; overflow-y: auto;
     }
-    .sb-head { padding: 16px 16px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sb-head { padding: 15px 15px 13px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand-group { display: flex; align-items: center; gap: 10px; color: var(--ink); cursor: pointer; text-decoration: none; }
     .brand-mark { width: 30px; height: 30px; border-radius: 7px; background: #000; display: grid; place-items: center; flex-shrink: 0; }
     .brand-name { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; display: block; line-height: 1.1; }
@@ -91,26 +85,30 @@
     .icon-btn.spin svg { animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .sb-nav { padding: 14px 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
-    .sb-group-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding: 10px 10px 4px; }
+    .sb-nav { padding: 12px 10px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .sb-group-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding: 10px 10px 4px; }
     .sb-group-lbl:first-child { padding-top: 2px; }
+    .sb-divider { height: 1px; background: var(--line); margin: 8px 6px 4px; }
+
     .nav-item {
       width: 100%; border: 1px solid transparent; background: transparent; color: var(--ink-2);
-      text-align: left; padding: 9px 11px; border-radius: 8px; cursor: pointer;
+      text-align: left; padding: 8px 11px; border-radius: 8px; cursor: pointer;
       display: flex; flex-direction: column; gap: 2px; position: relative; font-family: inherit;
     }
     .nav-item:hover { background: var(--subtle); color: var(--ink); }
     .nav-item.active { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
     .nav-item.active::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: var(--brand); }
+    .nav-item.port-item.active { border-color: var(--brand-border); background: var(--surface); }
     .nav-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
-    .nav-title { font-size: 13px; font-weight: 750; letter-spacing: -0.01em; }
+    .nav-title { font-size: 12.8px; font-weight: 750; letter-spacing: -0.01em; }
     .nav-item.active .nav-title { color: var(--brand); }
     .nav-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--pill-bg); color: var(--muted); }
     .nav-badge.rec { background: var(--brand-soft); color: var(--brand); }
     .nav-badge.ok { background: var(--green-soft); color: var(--green); }
+    .nav-badge.bl { background: var(--blue-soft); color: var(--blue); }
     .nav-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-    .sb-foot { padding: 12px 14px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; font-variant-numeric: tabular-nums; }
+    .sb-foot { padding: 11px 14px 13px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 5px; font-variant-numeric: tabular-nums; }
     .sb-stat { display: flex; justify-content: space-between; align-items: center; }
     .live-row { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); display: inline-block; }
@@ -118,16 +116,17 @@
 
     .mob-nav { display: none; }
     .content { margin-left: var(--sidebar-w); flex: 1; min-width: 0; padding: 26px 32px 64px; max-width: calc(100% - var(--sidebar-w)); position: relative; z-index: 1; }
-    .content-inner { max-width: 1140px; margin: 0 auto; }
+    .content-inner { max-width: 1150px; margin: 0 auto; }
 
     .fund-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
     .fund-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); margin-bottom: 5px; }
-    .fund-title { font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; }
-    .fund-desc { font-size: 13px; color: var(--muted); margin-top: 6px; max-width: 710px; }
-    .fund-meta-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 12px; }
+    .fund-title { font-size: clamp(23px, 3vw, 31px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; }
+    .fund-desc { font-size: 13px; color: var(--muted); margin-top: 6px; max-width: 725px; }
+    .fund-meta-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; margin-top: 12px; }
     .hero-amount { font-size: 29px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-    .delta-pill { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 750; padding: 3px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-variant-numeric: tabular-nums; }
+    .delta-pill { display: inline-flex; align-items: center; font-size: 12px; font-weight: 750; padding: 3px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-variant-numeric: tabular-nums; }
     .delta-pill.neg { background: var(--red-soft); color: var(--red); }
+    .delta-pill.div-pill { background: var(--blue-soft); color: var(--blue); }
     .delta-plain { font-size: 12px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
     .hero-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
 
@@ -144,7 +143,7 @@
     .m-card { background: var(--canvas); border: 1px solid var(--line); border-top: 2px solid var(--line-strong); border-radius: var(--radius); padding: 11px 12px; }
     .m-card.accent { border-top-color: var(--brand); }
     .m-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .m-val { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .m-val { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
     .m-val.pos { color: var(--green); }
     .m-val.neg { color: var(--red); }
     .m-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
@@ -152,7 +151,7 @@
     .ns-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
     .ns-card { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: var(--radius); padding: 13px 14px; }
     .ns-k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .ns-t { font-size: 13px; font-weight: 750; margin-top: 3px; color: var(--ink); }
+    .ns-t { font-size: 12.8px; font-weight: 750; margin-top: 3px; color: var(--ink); }
     .ns-a { font-size: 18px; font-weight: 800; margin-top: 5px; color: var(--green); font-variant-numeric: tabular-nums; }
     .ns-s { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
@@ -231,16 +230,22 @@
     .caveat-list li::before { content: "•"; position: absolute; left: 0; color: var(--brand); font-weight: 700; }
     .formula-box { margin-top: 10px; padding: 9px 11px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--ink-2); }
 
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+    .sk-box { background: var(--canvas); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; }
+    .sk-top { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; margin-bottom: 3px; }
+    .sk-track { height: 5px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+    .sk-fill { height: 100%; border-radius: 999px; background: var(--green); }
+
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 80; }
     .modal-bg.open { display: flex; }
-    .modal { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--brand); border-radius: 12px; max-width: 630px; width: 100%; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.24); max-height: 90vh; overflow-y: auto; }
+    .modal { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--brand); border-radius: 12px; max-width: 670px; width: 100%; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.24); max-height: 92vh; overflow-y: auto; }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
     .modal-close { border: 1px solid var(--line); background: var(--canvas); color: var(--ink); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 16px; }
     .modal-why { background: var(--canvas); border-left: 3px solid var(--brand); border-radius: 6px; padding: 10px 13px; font-size: 12px; color: var(--ink-2); margin-bottom: 12px; }
     .modal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .mg-item { background: var(--canvas); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; }
     .mg-l { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 700; }
-    .mg-v { font-size: 12.5px; font-weight: 750; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .mg-v { font-size: 12.2px; font-weight: 750; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
     footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
@@ -254,7 +259,7 @@
       .sidebar { display: none; }
       .mob-nav { display: block; position: sticky; top: 4px; z-index: 45; background: var(--canvas); border-bottom: 1px solid var(--line); padding: 10px 14px; }
       .mob-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-      .mob-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+      .mob-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
       .mob-pill { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer; font-family: inherit; }
       .mob-pill.active { background: var(--brand); color: #fff; border-color: transparent; }
       .content { margin-left: 0; max-width: 100%; padding: 16px 14px 48px; }
@@ -264,7 +269,7 @@
       .budget-controls { align-items: flex-start; }
     }
     @media (max-width: 560px) {
-      .metric-strip, .ns-grid, .modal-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric-strip, .ns-grid, .modal-grid, .skill-grid { grid-template-columns: repeat(2, 1fr); }
       table.clean-tbl { font-size: 11px; }
       table.clean-tbl th, table.clean-tbl td { padding: 7px 4px; }
     }
@@ -273,7 +278,7 @@
 <body>
   <div class="brand-bar"></div>
   <div class="shell">
-    <aside class="sidebar" aria-label="Compounder Engine navigation">
+    <aside class="sidebar" aria-label="Danny Capital navigation">
       <div class="sb-head">
         <div class="brand-group" id="brandHome">
           <div class="brand-mark" aria-hidden="true">
@@ -281,7 +286,7 @@
           </div>
           <div>
             <span class="brand-name">Danny Capital</span>
-            <span class="brand-sub">Compounder Charter</span>
+            <span class="brand-sub">9-Skill Research Engine</span>
           </div>
         </div>
         <div class="sb-actions">
@@ -305,7 +310,7 @@
       <div class="mob-top">
         <div class="brand-group" id="mobHome">
           <div class="brand-mark" style="width:26px;height:26px;"><svg viewBox="0 0 64 64" width="26" height="26"><rect width="64" height="64" rx="12" fill="#000"/><path fill="#fff" d="M30.4 13 15 49l15.4-8.8V13Z"/><path fill="#fff" d="M33.6 13 49 49l-15.4-8.8V13Z"/></svg></div>
-          <span class="brand-name" style="font-size:13.5px;">Danny Capital · Compounders</span>
+          <span class="brand-name" style="font-size:13.5px;">Danny Capital · 9-Skill Engine</span>
         </div>
         <div class="sb-actions">
           <span id="mobSync" style="font-size:10px;color:var(--muted);">Loading…</span>
@@ -313,15 +318,16 @@
           <button class="icon-btn" id="mobThemeBtn" aria-label="Theme">◐</button>
         </div>
       </div>
+      <div class="mob-pills" id="mobPorts"></div>
       <div class="mob-pills" id="mobPills"></div>
     </div>
 
     <main class="content">
       <div class="content-inner" id="app">
-        <div class="card" style="margin-top:24px;">Loading Danny Capital 10Y Compounder Engine…</div>
+        <div class="card" style="margin-top:24px;">Loading Danny Capital 9-Skill Truth Bundle…</div>
       </div>
       <footer class="content-inner">
-        <span>Danny Capital · Zero-Hindsight Indian Compounder Engine (12Y Cash-Flow &amp; ROIIC Verified)</span>
+        <span>Danny Capital · Quota-Free 9-Skill Indian Compounder &amp; Debt-Sustainable Value-Yield Engine</span>
         <span>Personal research program for educational use only — not financial or investment advice.</span>
       </footer>
     </main>
@@ -341,28 +347,32 @@
       </div>
       <div class="modal-why" id="mWhy"></div>
       <div class="modal-grid" id="mGrid"></div>
+      <div id="mSkills"></div>
     </div>
   </div>
 
   <script>
     const state = {
-      d: null,
+      bundle: null,
+      pid: "compounder", // "compounder" | "value_yield"
       live: null,
       view: "overview",
       budget: 500000,
-      sizing: "conv", // "conv" | "eq"
+      sizing: "conv",
       sleeveFilter: "ALL",
       searchQ: "",
       sortKey: "score",
       sortAsc: false,
     };
 
+    const curPort = () => state.bundle && state.bundle.portfolios ? state.bundle.portfolios[state.pid] : state.bundle;
+    const isYieldPort = () => state.pid === "value_yield";
     const fmtINR = (n, dp = 0) => "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: dp, maximumFractionDigits: dp });
     const fmtPct = (v, dp = 1) => v == null ? "—" : `${v >= 0 ? "+" : ""}${Number(v).toFixed(dp)}%`;
     const fmtNum = (v, dp = 1, s = "") => v == null ? "—" : `${Number(v).toFixed(dp)}${s}`;
     const clsPn = (v) => v == null ? "" : (v >= 0 ? "pos-txt" : "neg-txt");
-    const fxRate = () => (state.live && state.live.fx && state.live.fx.rate > 0) ? state.live.fx.rate : (state.d ? state.d.fx.rate : 93.61);
-    const fx1y = () => (state.live && state.live.fx && state.live.fx.rate1yAgo > 0) ? state.live.fx.rate1yAgo : (state.d ? state.d.fx.rate1yAgo : 89.90);
+    const fxRate = () => (state.live && state.live.fx && state.live.fx.rate > 0) ? state.live.fx.rate : (state.bundle ? state.bundle.fx.rate : 93.61);
+    const fx1y = () => (state.live && state.live.fx && state.live.fx.rate1yAgo > 0) ? state.live.fx.rate1yAgo : (state.bundle ? state.bundle.fx.rate1yAgo : 89.90);
 
     function isNseOpenNow() {
       const ist = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
@@ -374,11 +384,11 @@
       catch { return "Synced"; }
     }
 
-    function applyLiveQuotes() {
-      if (!state.d || !state.live || !state.live.quotes) return;
+    function applyLiveQuotesToPort(p) {
+      if (!p || !state.live || !state.live.quotes) return;
       let daySum = 0, wSum = 0, r1Sum = 0, peInv = 0, peW = 0;
       const pes = [];
-      state.d.holdings.forEach(h => {
+      p.holdings.forEach(h => {
         const q = state.live.quotes[h.ticker];
         const w = state.sizing === "conv" ? h.convWt : h.eqWt;
         if (q && q.ltp > 0) {
@@ -396,43 +406,68 @@
         r1Sum += w * (h.tot1Y || 0);
         if (h.pe && h.pe > 0) { peInv += w / h.pe; peW += w; pes.push(h.pe); }
       });
-      const totW = state.d.holdings.reduce((s, h) => s + (state.sizing === "conv" ? h.convWt : h.eqWt), 0) || 100;
-      state.d._live1D = wSum > 0 ? +(daySum / wSum * 100).toFixed(2) : 0;
-      state.d._live1Y = +(r1Sum / totW).toFixed(2);
-      const r = state.d._live1Y / 100;
-      state.d._liveRealInr = +(((1 + r) / 1.05 - 1) * 100).toFixed(2);
-      state.d._liveRealUsd = +((((1 + r) * (fx1y() / fxRate())) / 1.028 - 1) * 100).toFixed(2);
+      const totW = p.holdings.reduce((s, h) => s + (state.sizing === "conv" ? h.convWt : h.eqWt), 0) || 100;
+      p._live1D = wSum > 0 ? +(daySum / wSum * 100).toFixed(2) : 0;
+      p._live1Y = +(r1Sum / totW).toFixed(2);
+      const r = p._live1Y / 100;
+      p._liveRealInr = +(((1 + r) / 1.05 - 1) * 100).toFixed(2);
+      p._liveRealUsd = +((((1 + r) * (fx1y() / fxRate())) / 1.028 - 1) * 100).toFixed(2);
       if (peInv > 0) {
-        state.d.summary.harmPE = +(peW / peInv).toFixed(1);
+        p.summary.harmPE = +(peW / peInv).toFixed(1);
         pes.sort((a, b) => a - b);
         const m = Math.floor(pes.length / 2);
-        state.d.summary.medPE = +(pes.length % 2 ? pes[m] : (pes[m - 1] + pes[m]) / 2).toFixed(1);
+        p.summary.medPE = +(pes.length % 2 ? pes[m] : (pes[m - 1] + pes[m]) / 2).toFixed(1);
       }
     }
 
-    function live1Y() { return state.d._live1Y != null ? state.d._live1Y : state.d.horizons["1y"].cagrPct; }
-    function liveRealInr() { return state.d._liveRealInr != null ? state.d._liveRealInr : state.d.horizons["1y"].realInrPct; }
-    function liveRealUsd() { return state.d._liveRealUsd != null ? state.d._liveRealUsd : state.d.horizons["1y"].realUsdPct; }
+    function applyLiveQuotes() {
+      if (!state.bundle) return;
+      if (state.bundle.portfolios) {
+        Object.values(state.bundle.portfolios).forEach(applyLiveQuotesToPort);
+      } else {
+        applyLiveQuotesToPort(state.bundle);
+      }
+    }
 
-    function navItems() {
-      const d = state.d;
+    const live1Y = (p) => p._live1Y != null ? p._live1Y : p.horizons["1y"].cagrPct;
+    const liveRealInr = (p) => p._liveRealInr != null ? p._liveRealInr : p.horizons["1y"].realInrPct;
+
+    function viewItems(d) {
       const wf = d.walkForward;
+      const yld = isYieldPort();
       return [
-        { id: "overview", group: "The Compounder Goal", title: "North Star & Charter", badge: d.code, bc: "rec", m1: `Natural N = ${d.count}`, m2: `5Y ${fmtPct(d.horizons["5y"].cagrPct)}/yr` },
-        { id: "holdings", group: "Portfolio & Evidence", title: `Compounders (${d.count})`, badge: "Scorecard", bc: "", m1: `ROIC ${d.summary.wtdROIC}%`, m2: `${d.summary.harmPE}x P/E` },
-        { id: "walkforward", group: null, title: "Walk-Forward Proof", badge: "0 Hindsight", bc: "ok", m1: `2021→26 ${fmtPct(wf.compounderStats.cagrPct)}/yr`, m2: `Hit ${wf.hitRate}` },
-        { id: "engines", group: null, title: "5-Engine Logic & Traps", badge: `${d.killedTraps26.length} Killed`, bc: "", m1: "ROIIC · CFO/PAT", m2: "Own 5Y P/E Band" },
-        { id: "risk", group: null, title: "Risk & Thesis Triggers", badge: `Down ${d.horizons["5y"].dnCapPct}%`, bc: "", m1: "4 Crash Replays", m2: `Fin ${d.summary.finClusterPct.toFixed(0)}%` },
+        { id: "overview", title: "North Star & Charter", badge: d.code, bc: "rec", m1: `Dynamic N = ${d.count}`, m2: yld ? `Div ${d.summary.wtdDivYieldPct}%` : `5Y ${fmtPct(d.horizons["5y"].cagrPct)}/yr` },
+        { id: "holdings", title: `Qualified Set (${d.count})`, badge: "Scorecard", bc: "", m1: yld ? `Chowder ${d.summary.wtdChowderPct}%` : `ROIC ${d.summary.wtdROIC}%`, m2: `${d.summary.harmPE}x P/E` },
+        { id: "walkforward", title: "Walk-Forward Proof", badge: "0 Hindsight", bc: "ok", m1: `'21→'26 ${fmtPct(wf.compounderStats.cagrPct)}/yr`, m2: `Hit ${wf.hitRate}` },
+        { id: "engines", title: "9-Skill Gates & Traps", badge: `${d.killedTraps26.length} Killed`, bc: "", m1: yld ? "Debt · FCF/Div" : "ROIIC · 9Y P/E", m2: yld ? "Lynch PEGY" : "CFO/PAT" },
+        { id: "risk", title: "Risk & Debt Discipline", badge: `Down ${d.horizons["5y"].dnCapPct}%`, bc: "", m1: "4 Crash Replays", m2: `Fin ${d.summary.finClusterPct.toFixed(0)}%` },
       ];
     }
 
     function renderNav() {
-      if (!state.d) return;
-      const items = navItems();
+      const d = curPort();
+      if (!d) return;
       const sb = [];
+      const mobPorts = [];
+      if (state.bundle.portfolios) {
+        sb.push(`<div class="sb-group-lbl">Portfolios · No Fixed Quota</div>`);
+        state.bundle.portfolioOrder.forEach(pid => {
+          const p = state.bundle.portfolios[pid];
+          const act = state.pid === pid;
+          const bCls = pid === "value_yield" ? "bl" : "rec";
+          sb.push(`
+            <button class="nav-item port-item ${act ? "active" : ""}" data-p="${pid}">
+              <div class="nav-top"><span class="nav-title">${p.shortName}</span><span class="nav-badge ${bCls}">${p.code} · N=${p.count}</span></div>
+              <div class="nav-meta"><span>${p.summary.harmPE}x P/E · DY ${p.summary.wtdDivYieldPct}%</span><span>'21→'26 ${fmtPct(p.walkForward.compounderStats.cagrPct,1)}</span></div>
+            </button>`);
+          mobPorts.push(`<button class="mob-pill ${act ? "active" : ""}" data-p="${pid}">${p.shortName} (N=${p.count})</button>`);
+        });
+        sb.push(`<div class="sb-divider"></div>`);
+      }
+      sb.push(`<div class="sb-group-lbl">${d.shortName} Views</div>`);
+      const items = viewItems(d);
       const mob = [];
       items.forEach(it => {
-        if (it.group) sb.push(`<div class="sb-group-lbl">${it.group}</div>`);
         sb.push(`
           <button class="nav-item ${state.view === it.id ? "active" : ""}" data-v="${it.id}">
             <div class="nav-top"><span class="nav-title">${it.title}</span><span class="nav-badge ${it.bc}">${it.badge}</span></div>
@@ -441,79 +476,132 @@
         mob.push(`<button class="mob-pill ${state.view === it.id ? "active" : ""}" data-v="${it.id}">${it.title}</button>`);
       });
       document.getElementById("sbNav").innerHTML = sb.join("");
+      document.getElementById("mobPorts").innerHTML = mobPorts.join("");
       document.getElementById("mobPills").innerHTML = mob.join("");
+      document.querySelectorAll("[data-p]").forEach(el => el.addEventListener("click", () => selectPortfolio(el.dataset.p)));
       document.querySelectorAll("[data-v]").forEach(el => el.addEventListener("click", () => selectView(el.dataset.v)));
-      const nLtp = (state.live && state.live.benchmarks && state.live.benchmarks.NIFTY50) ? state.live.benchmarks.NIFTY50.ltp : state.d.benchmarks.NIFTY50.ltp;
+
+      const nLtp = (state.live && state.live.benchmarks && state.live.benchmarks.NIFTY50) ? state.live.benchmarks.NIFTY50.ltp : state.bundle.benchmarks.NIFTY50.ltp;
       document.getElementById("sbNifty").textContent = Number(nLtp).toLocaleString("en-IN", { maximumFractionDigits: 0 });
       document.getElementById("sbFx").textContent = `₹${fxRate().toFixed(2)}`;
     }
 
+    function updateHash() {
+      window.location.hash = `${state.pid}/${state.view}`;
+    }
+
+    function selectPortfolio(pid) {
+      if (!state.bundle.portfolios || !state.bundle.portfolios[pid]) return;
+      state.pid = pid;
+      state.sleeveFilter = "ALL";
+      state.searchQ = "";
+      updateHash();
+      renderNav();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
     function selectView(v) {
       state.view = v;
-      window.location.hash = v;
+      updateHash();
       renderNav();
       renderMain();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function computeAlloc() {
-      const rows = state.d.holdings.map(h => {
+      const d = curPort();
+      let divRupees = 0;
+      const rows = d.holdings.map(h => {
         const tgtPct = state.sizing === "conv" ? h.convWt : h.eqWt;
         const tgtAmt = state.budget * (tgtPct / 100);
         const qty = Math.max(1, Math.round(tgtAmt / h.price));
         const amt = qty * h.price;
+        divRupees += amt * ((h.dy || 0) / 100);
         return { ...h, tgtPct, qty, amt, lotWarn: h.price > tgtAmt * 1.35 };
       });
       const total = rows.reduce((s, r) => s + r.amt, 0);
       rows.forEach(r => r.actualWt = total > 0 ? (r.amt / total * 100) : r.tgtPct);
-      return { rows, total, cash: state.budget - total, lotFlags: rows.filter(r => r.lotWarn).length };
+      return { rows, total, cash: state.budget - total, divRupees, lotFlags: rows.filter(r => r.lotWarn).length };
     }
 
     function tierClass(t) { return t.startsWith("Tier 1") ? "T1" : (t.startsWith("Tier 2") ? "T2" : "T3"); }
 
+    function debtCellText(h) {
+      if (h.isLender) return `CASA Bank<span class="sub-num">ROA ${h.roa}%</span>`;
+      const deb = h.debtEbitda != null ? `${h.debtEbitda}x D/EB` : `D/E ${fmtNum(h.de,2)}`;
+      const cov = h.fcfDivCov != null ? `FCF/Div ${h.fcfDivCov}x` : `ICR ${fmtNum(h.icr,1,"x")}`;
+      return `${deb}<span class="sub-num">${cov}</span>`;
+    }
+
     function openModal(h) {
       document.getElementById("mTicker").textContent = `#${h.rank} ${h.ticker}`;
       const tb = document.getElementById("mTier");
-      tb.textContent = `${h.tier} · Score ${h.score}`;
+      tb.textContent = `${h.tier} · 9-Skill Score ${h.score}`;
       tb.className = "badge " + tierClass(h.tier);
       document.getElementById("mName").textContent = `${h.company} · ${h.sleeve} (${h.industry})`;
       document.getElementById("mWhy").innerHTML =
-        `<strong>Economic Compounding Thesis:</strong> ${h.thesis}<br/>` +
+        `<strong>9-Skill Investment Thesis:</strong> ${h.thesis}<br/>` +
         `<strong style="color:var(--brand);">Thesis Kill / Trim Trigger:</strong> ${h.killTrigger}`;
+
+      const debtLine = h.isLender
+        ? `CASA Deposit Bank · ROA ${fmtNum(h.roa,2,"%")}`
+        : `D/E ${fmtNum(h.de,2)} · Debt/EB ${fmtNum(h.debtEbitda,2,"x")} · ICR ${fmtNum(h.icr,1,"x")}`;
+      const fcfDivLine = h.isLender || h.isTollbooth
+        ? "Financial / Asset-Light"
+        : (h.rawTicker === "BAJAJ_AUTO" ? "Captive Auto-Fin · Buyback" : `FCF/Div ${fmtNum(h.fcfDivCov,2,"x")} · CFO/PAT ${fmtNum(h.cfoPat,1,"%")}`);
+
       const items = [
         ["Live Price · Alloc", `${fmtINR(h.price, 2)} (${h.qty} sh · ${h.actualWt.toFixed(1)}%)`],
-        ["P/E · vs Own 5Y Med", `${fmtNum(h.pe,1,"x")} · ${h.ownMedPE ? `${h.rerate}x of ${h.ownMedPE}x` : `PEG ${fmtNum(h.adjPeg,2,"x")}`}`],
-        ["ROIC · Incr. ROIIC", h.isLender ? `ROA ${fmtNum(h.roa,2,"%")} · ROE ${fmtNum(h.roe,1,"%")}` : `${fmtNum(h.roic,1,"%")} · ${fmtNum(h.roiic,1,"%")} (Min ${fmtNum(h.minRoce,0,"%")})`],
-        ["5Y Cash Conv (CFO/PAT)", h.isLender || h.isTollbooth ? "Financial / Asset-Light" : (h.rawTicker === "BAJAJ_AUTO" ? "Captive Auto-Fin Adj" : `${fmtNum(h.cfoPat,1,"%")} (${h.posCfoYrs}/5 +yrs)`)],
+        ["P/E · vs Own 9Y Med", `${fmtNum(h.pe,1,"x")} · ${h.ownMedPE ? `${h.rerate}x of ${h.ownMedPE}x` : "—"}`],
+        ["Div Yld · Shareholder Yld", `${fmtNum(h.dy,2,"%")} · ${fmtNum(h.tsy,2,"%")} (${fmtINR(h.amt * (h.dy || 0) / 100, 0)}/yr)`],
+        ["Chowder · Lynch PEGY", `${fmtNum(h.chowder,1,"%")} · ${fmtNum(h.pegy,2,"x")}`],
+        ["Debt Sustainability", debtLine],
+        ["FCF / Div & Cash Conv", fcfDivLine],
+        ["ROE · ROIC / ROIIC", h.isLender ? `ROE ${fmtNum(h.roe,1,"%")} · ROA ${fmtNum(h.roa,2,"%")}` : `ROE ${fmtNum(h.roe,1,"%")} · ROIC ${fmtNum(h.roic,1,"%")}`],
         ["5Y Equity Dilution", h.dilution5Y == null ? "—" : `${h.dilution5Y >= 0 ? "+" : ""}${h.dilution5Y.toFixed(2)}%`],
-        ["FCF Conv · Exp Yield", `${fmtNum(h.fcfConvPct,1,"%")} · ${fmtNum(h.expCompYield,1,"%/yr")}`],
         ["3Y / 5Y Revenue CAGR", `${fmtNum(h.rev3Y,1,"%")} / ${fmtNum(h.rev5Y,1,"%")}`],
         ["3Y / 5Y Profit CAGR", `${fmtNum(h.prof3Y,1,"%")} / ${fmtNum(h.prof5Y,1,"%")}`],
-        ["Latest Qtr Rev / Prof", `${fmtPct(h.qtrRevYoY)} / ${fmtPct(h.qtrProfYoY)}`],
         ["MFs (2Q+) · Exits", `${h.schemes} (${h.schemes2Q}) · ${h.exits3M} exits`],
-        ["1Y / 3Y / 5Y Stock", `${fmtPct(h.tot1Y)} / ${fmtNum(h.cagr3Y,1,"%")} / ${fmtNum(h.cagr5Y,1,"%")}`],
-        ["5Y Down Cap · Calmar", `${fmtNum(h.dnCap5Y,1,"%")} · ${fmtNum(h.calmar5Y,2,"x")}`],
+        ["1Y / 3Y / 5Y Total Ret", `${fmtPct(h.tot1Y)} / ${fmtNum(h.cagr3Y,1,"%")} / ${fmtNum(h.cagr5Y,1,"%")}`],
       ];
       document.getElementById("mGrid").innerHTML = items.map(([l, v]) => `<div class="mg-item"><div class="mg-l">${l}</div><div class="mg-v">${v}</div></div>`).join("");
+
+      const cat = (state.bundle && state.bundle.skillCatalog) || [];
+      if (h.skills && cat.length) {
+        document.getElementById("mSkills").innerHTML =
+          `<div style="font-size:10.5px;font-weight:750;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-top:14px;">9-Skill Ensemble Breakdown (0–10 per Installed Skill)</div>` +
+          `<div class="skill-grid">` +
+          cat.map(c => {
+            const sv = h.skills[c.key] != null ? h.skills[c.key] : 0;
+            return `<div class="sk-box" title="${c.desc}"><div class="sk-top"><span>${c.name}</span><span>${sv.toFixed(1)}/10</span></div><div class="sk-track"><div class="sk-fill" style="width:${Math.min(100, sv * 10)}%"></div></div></div>`;
+          }).join("") +
+          `</div>`;
+      } else {
+        document.getElementById("mSkills").innerHTML = "";
+      }
       document.getElementById("stockModal").classList.add("open");
     }
 
     function renderKpiStrip() {
-      const d = state.d, s = d.summary, s5 = d.horizons["5y"], wf = d.walkForward;
-      const rInr = liveRealInr(), rUsd = liveRealUsd();
+      const d = curPort(), s = d.summary, s5 = d.horizons["5y"], wf = d.walkForward;
+      const rInr = liveRealInr(d);
+      const yld = isYieldPort();
       return `
         <div class="metric-strip">
-          <div class="m-card accent"><div class="m-lbl">Natural Count (No Quota)</div><div class="m-val">${d.count} Stocks</div><div class="m-sub">ENP ${s.enp} · Fin ${s.finClusterPct.toFixed(0)}%</div></div>
+          <div class="m-card accent"><div class="m-lbl">Dynamic Count (No Quota)</div><div class="m-val">${d.count} Qualified</div><div class="m-sub">ENP ${s.enp} · Fin ${s.finClusterPct.toFixed(0)}%</div></div>
           <div class="m-card accent"><div class="m-lbl">Out-of-Sample '21→'26</div><div class="m-val pos">${fmtPct(wf.compounderStats.cagrPct)}/yr</div><div class="m-sub">α ${fmtPct(wf.compounderStats.alphaPct)} · Hit ${wf.hitRate}</div></div>
-          <div class="m-card accent"><div class="m-lbl">ROIC / Incr. ROIIC</div><div class="m-val pos">${s.wtdROIC}% / ${s.wtdROIIC}%</div><div class="m-sub">Wtd ROE ${s.wtdROE}%</div></div>
-          <div class="m-card"><div class="m-lbl">5Y Cash Conv (CFO/PAT)</div><div class="m-val pos">${s.wtdCfoEbitda}%</div><div class="m-sub">Audited 12Y Statements</div></div>
-          <div class="m-card"><div class="m-lbl">Harmonic / Med P/E</div><div class="m-val">${s.harmPE}x</div><div class="m-sub">Med ${s.medPE}x · g_sust ${s.wtdGSust}%</div></div>
+          ${yld
+            ? `<div class="m-card accent"><div class="m-lbl">Cash Div · Shareholder Yld</div><div class="m-val pos">${s.wtdDivYieldPct}% · ${s.wtdTsyPct}%</div><div class="m-sub">Chowder (Yld+Grw) ${s.wtdChowderPct}%</div></div>`
+            : `<div class="m-card accent"><div class="m-lbl">ROIC / Incr. ROIIC</div><div class="m-val pos">${s.wtdROIC}% / ${s.wtdROIIC}%</div><div class="m-sub">Wtd ROE ${s.wtdROE}% · DY ${s.wtdDivYieldPct}%</div></div>`}
+          <div class="m-card"><div class="m-lbl">5Y Cash Conv (CFO/PAT)</div><div class="m-val pos">${s.wtdCfoEbitda}%</div><div class="m-sub">0 Debt-Funded Dividends</div></div>
+          <div class="m-card"><div class="m-lbl">Harmonic P/E · Lynch PEGY</div><div class="m-val">${s.harmPE}x</div><div class="m-sub">Med ${s.medPE}x · PEGY ${s.wtdPegy}x</div></div>
           <div class="m-card"><div class="m-lbl">1Y Real · 5Y Real INR</div><div class="m-val ${rInr >= 0 ? "pos" : "neg"}">${fmtPct(rInr)} · ${fmtPct(s5.realInrPct)}</div><div class="m-sub">5Y Down Cap ${s5.dnCapPct}%</div></div>
         </div>`;
     }
 
     function renderHero(title, kicker, desc, showBudget = false, alloc = null) {
-      const d = state.d, r1 = live1Y(), d1 = d._live1D || 0, s3 = d.horizons["3y"], s5 = d.horizons["5y"];
+      const d = curPort(), r1 = live1Y(d), d1 = d._live1D || 0, s3 = d.horizons["3y"], s5 = d.horizons["5y"];
       const presets = [100000, 500000, 1000000, 2500000];
       return `
         <section class="fund-hero">
@@ -526,9 +614,10 @@
                 <div class="hero-amount">${fmtINR(alloc.total, 0)}</div>
                 <span class="delta-pill ${r1 < 0 ? "neg" : ""}">1Y: ${fmtPct(r1, 2)}</span>
                 ${state.live ? `<span class="delta-pill ${d1 < 0 ? "neg" : ""}">1D: ${fmtPct(d1, 2)}</span>` : ""}
-                <span class="delta-plain">3Y: ${fmtPct(s3.cagrPct)}/yr · 5Y: ${fmtPct(s5.cagrPct)}/yr (EqWt ${fmtPct(d.summary.eqWt5yCagrPct)}/yr)</span>
+                <span class="delta-pill div-pill">Cash Div: ~${fmtINR(alloc.divRupees, 0)}/yr (${d.summary.wtdDivYieldPct}%)</span>
+                <span class="delta-plain">3Y: ${fmtPct(s3.cagrPct)}/yr · 5Y: ${fmtPct(s5.cagrPct)}/yr</span>
               </div>
-              <div class="hero-sub">${alloc.cash >= 0 ? fmtINR(alloc.cash,0)+" cash buffer" : fmtINR(Math.abs(alloc.cash),0)+" above budget (lot rounding)"} · ${state.sizing === "conv" ? "Conviction-weighted by 5-Engine Score" : "Equal-weighted"} · ${alloc.lotFlags ? `<strong style="color:var(--amber);">${alloc.lotFlags} lot-heavy stock(s) at ${fmtINR(state.budget,0)} — use ₹10L+</strong>` : "Clean integer lot sizing"}</div>
+              <div class="hero-sub">${alloc.cash >= 0 ? fmtINR(alloc.cash,0)+" cash buffer" : fmtINR(Math.abs(alloc.cash),0)+" above budget (lot rounding)"} · ${state.sizing === "conv" ? "Conviction-weighted by 9-Skill Ensemble" : "Equal-weighted"} · Dynamic N = ${d.count} (never padded to a fixed 12 or 20 quota)</div>
             ` : ""}
           </div>
           ${showBudget ? `
@@ -549,11 +638,11 @@
     }
 
     function renderOverview() {
-      const d = state.d, ns = d.northStar, wf = d.walkForward, alloc = computeAlloc();
+      const d = curPort(), ns = d.northStar, wf = d.walkForward, alloc = computeAlloc(), yld = isYieldPort();
       return renderHero(
-        `${d.name} — The Compounder Charter`,
-        `Natural Count N = ${d.count} (Not Forced to 20) · Zero-Hindsight Verified`,
-        `Our goal is enduring purchasing-power compounding — not filling an arbitrary 20-stock quota. Every holding cleared 12-year audited cash conversion (CFO/PAT), cycle-proof ROCE & Incremental ROIIC, split-adjusted non-dilution, active 3Y/5Y growth, and Self-Valuation Anchoring (0.56x–1.32x own 5Y median P/E) — validated out-of-sample on Dec 2021 → Dec 2026.`,
+        `${d.shortName} — ${d.tagline}`,
+        `Dynamic N = ${d.count} Qualified (No Fixed Stock-Count Quota)`,
+        d.charterDesc,
         true, alloc
       ) + renderKpiStrip() + `
         <div class="ns-grid">
@@ -570,14 +659,14 @@
             <div class="ns-s">Out-of-sample Jensen's α · Hit rate ${ns.achievedWfHitRate}</div>
           </div>
           <div class="ns-card">
-            <div class="ns-k">North Star #3 · Asymmetry</div>
-            <div class="ns-t">Target: Down Capture ${ns.targetDownCapPct}</div>
-            <div class="ns-a">${ns.achievedWfDownCapPct.toFixed(1)}%</div>
-            <div class="ns-s">Out-of-sample down-market capture vs ^NSEI</div>
+            <div class="ns-k">${yld ? "North Star #3 · Growth + Yield" : "North Star #3 · Asymmetry"}</div>
+            <div class="ns-t">${yld ? "Chowder (TSY + PAT Growth)" : `Target: Down Cap ${ns.targetDownCapPct}`}</div>
+            <div class="ns-a">${yld ? `${d.summary.wtdChowderPct}%/yr` : `${ns.achievedWfDownCapPct.toFixed(1)}%`}</div>
+            <div class="ns-s">${yld ? `Peter Lynch PEGY ${d.summary.wtdPegy}x · 0 Borrowed Divs` : "Out-of-sample down-market capture vs ^NSEI"}</div>
           </div>
           <div class="ns-card">
-            <div class="ns-k">North Star #4 · Beat BAAP Traps</div>
-            <div class="ns-t">'21 Engine vs '21 >60x BAAP</div>
+            <div class="ns-k">North Star #4 · Trap Avoidance</div>
+            <div class="ns-t">'21 Engine vs '21 Killed Traps</div>
             <div class="ns-a">+${(wf.compounderStats.cagrPct - wf.baapTrapStats.cagrPct).toFixed(1)}%/yr</div>
             <div class="ns-s">${fmtPct(wf.compounderStats.cagrPct)}/yr vs ${fmtPct(wf.baapTrapStats.cagrPct)}/yr over 2022–26</div>
           </div>
@@ -585,19 +674,19 @@
 
         <div class="two-col">
           <div class="card">
-            <h3>5 Risk-Capped Economic Sleeves (${d.count} Qualifying Compounders)</h3>
+            <h3>Weight-Capped Economic Sleeves (${d.count} Qualified Stocks)</h3>
             ${d.sleeves.map(s => `
               <div class="bar-row">
                 <div class="bar-top"><strong>${s.name} (${s.count})</strong><span>${s.wtPct.toFixed(1)}%</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:${(s.wtPct / 35 * 100).toFixed(1)}%"></div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, s.wtPct / 38 * 100).toFixed(1)}%"></div></div>
               </div>`).join("")}
-            <p style="font-size:11px;color:var(--muted);margin-top:10px;">Deep cyclicals (Steel, Copper, Oil/Gas, Merchant Power, EPC, Real Estate) and Holding Companies are structurally excluded.</p>
+            <p style="font-size:11px;color:var(--muted);margin-top:10px;">${yld ? "Debt-funded dividend traps (VEDL, NHPC, CESC, GAIL), oil-refining whipsaws, and wholesale NBFC bond walls (D/E > 4x) are strictly excluded." : "Deep commodity cyclicals, utilities, holding companies, and >1.32x 9Y cycle P/E re-raters (BEL, APARINDS) are structurally excluded."}</p>
           </div>
           <div class="card">
-            <h3>Top Conviction Compounders Today (Click to Open Scorecard)</h3>
+            <h3>Top Conviction Holdings Today (Click Any Row for 9-Skill Audit)</h3>
             <div class="no-scroll-wrap" style="border:none;">
               <table class="clean-tbl">
-                <thead><tr><th class="nosort"># · Ticker</th><th class="nosort">Sleeve</th><th class="nosort num">Score</th><th class="nosort num">Wt %</th><th class="nosort num">ROIC / ROIIC</th><th class="nosort num">P/E</th></tr></thead>
+                <thead><tr><th class="nosort"># · Ticker</th><th class="nosort">Sleeve</th><th class="nosort num">Score</th><th class="nosort num">Wt %</th><th class="nosort num">${yld ? "DY · Chowder" : "ROIC / ROIIC"}</th><th class="nosort num">P/E</th></tr></thead>
                 <tbody>
                   ${alloc.rows.slice(0, 7).map(h => `
                     <tr class="clickable" data-tk="${h.ticker}">
@@ -605,22 +694,22 @@
                       <td style="font-size:11px;color:var(--muted);">${h.sleeve}</td>
                       <td class="num pos-txt">${h.score}</td>
                       <td class="num">${h.tgtPct.toFixed(1)}%</td>
-                      <td class="num">${h.isLender ? h.roa+"% ROA" : h.roic+"% / "+h.roiic+"%"}</td>
+                      <td class="num">${yld ? `${h.dy}% · ${h.chowder}%` : (h.isLender ? h.roa+"% ROA" : h.roic+"% / "+h.roiic+"%")}</td>
                       <td class="num">${h.pe}x</td>
                     </tr>`).join("")}
                 </tbody>
               </table>
             </div>
             <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="seg-btn active" data-go="holdings">View All ${d.count} Holdings →</button>
-              <button class="seg-btn" data-go="walkforward">See 2021→2026 Out-of-Sample Proof →</button>
+              <button class="seg-btn active" data-go="holdings">Open All ${d.count} Qualified Stocks →</button>
+              <button class="seg-btn" data-go="walkforward">See 2021→2026 Zero-Hindsight Proof →</button>
             </div>
           </div>
         </div>`;
     }
 
     function renderHoldings() {
-      const d = state.d, alloc = computeAlloc();
+      const d = curPort(), alloc = computeAlloc(), yld = isYieldPort();
       const sleeves = ["ALL", ...d.sleeves.map(s => s.name)];
       const q = state.searchQ.trim().toLowerCase();
       const list = alloc.rows.filter(h => {
@@ -636,16 +725,16 @@
       });
 
       return renderHero(
-        `${d.name} — Cash-Flow & ROIIC Scorecard`,
-        `Only ${d.count} Stocks Cleared All 5 Economic Engines`,
-        `Click any stock tile or row to inspect its 12-year cash conversion (CFO/PAT), cycle-proof ROCE & Incremental ROIIC, 5Y split-adjusted equity dilution, current P/E vs own 5Y historical median P/E, and explicit thesis-invalidation trigger.`,
+        `${d.shortName} — 9-Skill & Debt-Sustainability Scorecard`,
+        `${d.count} Stocks Cleared Every Gate (No Fixed Count Target)`,
+        `Click any tile or row to inspect its 9-Skill Ensemble Breakdown (Buffett, Graham, Lynch PEGY, Damodaran, Dividend/Chowder, Credit-Check Debt Sustainability, Forensic Cash, Jhunjhunwala Growth, Taleb/MF Flow) and thesis kill trigger.`,
         true, alloc
       ) + renderKpiStrip() + `
         <div class="hm-grid">
           ${alloc.rows.map(h => `
             <div class="hm-tile ${(h.tot1Y||0) >= 0 ? "up" : "dn"}" data-tk="${h.ticker}">
-              <div class="hm-t"><span>#${h.rank} ${h.ticker}</span><span class="hm-r ${clsPn(h.tot1Y)}">1Y ${fmtPct(h.tot1Y)}</span></div>
-              <div class="hm-s"><span>Score ${h.score} · ${h.tgtPct.toFixed(1)}%</span><span>${h.isLender ? "ROA "+h.roa+"%" : "ROIIC "+h.roiic+"%"} · ${h.pe}x</span></div>
+              <div class="hm-t"><span>#${h.rank} ${h.ticker}</span><span class="hm-r ${yld ? "pos-txt" : clsPn(h.tot1Y)}">${yld ? `DY ${h.dy}%` : `1Y ${fmtPct(h.tot1Y)}`}</span></div>
+              <div class="hm-s"><span>Sc ${h.score} · ${h.tgtPct.toFixed(1)}%</span><span>${yld ? `PEGY ${h.pegy}x` : (h.isLender ? "ROA "+h.roa+"%" : "ROIIC "+h.roiic+"%")} · ${h.pe}x</span></div>
             </div>`).join("")}
         </div>
 
@@ -659,17 +748,17 @@
         <div class="no-scroll-wrap">
           <table class="clean-tbl">
             <colgroup>
-              <col style="width:21%"/><col class="hide-sm" style="width:14%"/><col style="width:8%"/><col style="width:11%"/><col style="width:10%"/><col class="hide-sm" style="width:11%"/><col class="hide-sm" style="width:10%"/><col style="width:8%"/><col style="width:7%"/>
+              <col style="width:20%"/><col class="hide-sm" style="width:14%"/><col style="width:8%"/><col style="width:11%"/><col style="width:10%"/><col class="hide-sm" style="width:11%"/><col class="hide-sm" style="width:11%"/><col style="width:8%"/><col style="width:7%"/>
             </colgroup>
             <thead>
               <tr>
                 <th data-sk="rank">Company · Tier</th>
                 <th class="hide-sm" data-sk="sleeve">Economic Sleeve</th>
-                <th class="num" data-sk="score">Score</th>
+                <th class="num" data-sk="score">9-Skill</th>
                 <th class="num" data-sk="actualWt">Alloc · Wt</th>
-                <th class="num" data-sk="pe">P/E · Own 5Y</th>
-                <th class="hide-sm num" data-sk="roiic">ROIC · ROIIC</th>
-                <th class="hide-sm num" data-sk="cfoEbitda">CFO/PAT · Dil</th>
+                <th class="num" data-sk="pe">P/E · 9Y Med</th>
+                <th class="hide-sm num" data-sk="${yld ? "dy" : "roiic"}">${yld ? "Div · Chowder" : "ROIC · ROIIC"}</th>
+                <th class="hide-sm num" data-sk="${yld ? "fcfDivCov" : "cfoPat"}">${yld ? "Debt · FCF/Div" : "CFO/PAT · Dil"}</th>
                 <th class="num" data-sk="prof3Y">3Y/5Y Prf</th>
                 <th class="num" data-sk="cagr5Y">1Y · 5Y</th>
               </tr>
@@ -679,11 +768,11 @@
                 <tr class="clickable" data-tk="${h.ticker}">
                   <td class="ticker-cell">#${h.rank} ${h.ticker}<span class="badge ${tierClass(h.tier)}">T${h.tier[5]}</span>${h.lotWarn?`<span class="badge LOT">LOT</span>`:""}<span class="sub-txt">${h.company}</span></td>
                   <td class="hide-sm" style="font-size:11px;color:var(--muted);">${h.sleeve}<span class="sub-num">${h.industry.slice(0,22)}</span></td>
-                  <td class="num pos-txt"><strong>${h.score}</strong><span class="sub-num">E[R] ${h.expCompYield}%</span></td>
+                  <td class="num pos-txt"><strong>${h.score}</strong><span class="sub-num">PEGY ${h.pegy}x</span></td>
                   <td class="num">${fmtINR(h.amt,0)}<span class="sub-num">${h.qty} sh · ${h.actualWt.toFixed(1)}%</span></td>
-                  <td class="num">${h.pe}x<span class="sub-num">${h.ownMedPE ? `${h.rerate}x (${h.ownMedPE}x)` : `PEG ${h.adjPeg}x`}</span></td>
-                  <td class="num hide-sm">${h.isLender ? `ROA ${h.roa}%<span class="sub-num">ROE ${h.roe}%</span>` : `${h.roic}%<span class="sub-num">Incr ${h.roiic}%</span>`}</td>
-                  <td class="num hide-sm">${h.rawTicker === "BAJAJ_AUTO" ? "Captive" : (h.cfoPat != null ? `${h.cfoPat}%` : "Fin")}<span class="sub-num">Dil ${h.dilution5Y != null ? (h.dilution5Y>=0?"+":"")+h.dilution5Y+"%" : "—"}</span></td>
+                  <td class="num">${h.pe}x<span class="sub-num">${h.ownMedPE ? `${h.rerate}x (${h.ownMedPE}x)` : "—"}</span></td>
+                  <td class="num hide-sm">${yld ? `<span class="pos-txt">${h.dy}%</span><span class="sub-num">Chow ${h.chowder}%</span>` : (h.isLender ? `ROA ${h.roa}%<span class="sub-num">ROE ${h.roe}%</span>` : `${h.roic}%<span class="sub-num">Incr ${h.roiic}%</span>`)}</td>
+                  <td class="num hide-sm">${yld ? debtCellText(h) : `${h.rawTicker === "BAJAJ_AUTO" ? "Captive" : (h.cfoPat != null ? `${h.cfoPat}%` : "Fin")}<span class="sub-num">Dil ${h.dilution5Y != null ? (h.dilution5Y>=0?"+":"")+h.dilution5Y+"%" : "—"}</span>`}</td>
                   <td class="num">${fmtNum(h.prof3Y,0,"%")}<span class="sub-num">5Y ${fmtNum(h.prof5Y,0,"%")}</span></td>
                   <td class="num"><span class="${clsPn(h.tot1Y)}">${fmtPct(h.tot1Y,0)}</span><span class="sub-num">5Y ${fmtNum(h.cagr5Y,0,"%")}</span></td>
                 </tr>`).join("")}
@@ -693,15 +782,15 @@
     }
 
     function renderWalkForward() {
-      const wf = state.d.walkForward, cs = wf.compounderStats, ts = wf.baapTrapStats;
+      const d = curPort(), wf = d.walkForward, cs = wf.compounderStats, ts = wf.baapTrapStats, yld = isYieldPort();
       return renderHero(
-        `Out-of-Sample Walk-Forward Proof (${wf.window})`,
-        `Zero Look-Ahead Bias · Selected Using ONLY FY16–FY21 Statements & Dec 2021 P/E`,
-        `Trailing backtests on today's winners suffer from survivorship bias. To prove real predictive edge, we froze time at Dec 2021, ran the exact 5-Engine Compounder rules on 206 unbiased institutional stocks using only FY16–FY21 data, and tracked untouched 2022–2026 forward returns.`
+        `${d.shortName} — Out-of-Sample Walk-Forward (${wf.window})`,
+        `Zero Look-Ahead Bias · Frozen at Dec 2021 Using ONLY FY16–FY21 Statements & Dec '21 Prices`,
+        `To prove real predictive edge without hindsight bias, we froze time at Dec 2021, ran ${d.shortName}'s exact 9-Skill & Debt-Sustainability gates across 228 stocks using only FY16–FY21 data (natural N = ${wf.vintageCount}), and tracked untouched 2022–2026 dividend-reinvested returns.`
       ) + `
         <div class="horizon-grid">
           <div class="h-card">
-            <div class="h-head"><div><div class="h-title">Danny Dec '21 Vintage (${wf.vintageCount})</div><div class="h-sub">Cleared All 5 Engines in Dec 2021</div></div><span class="h-cov">Hit ${wf.hitRate}</span></div>
+            <div class="h-head"><div><div class="h-title">Dec '21 Qualified Vintage (N = ${wf.vintageCount})</div><div class="h-sub">Cleared All Gates in Dec 2021</div></div><span class="h-cov">Hit ${wf.hitRate}</span></div>
             <div class="h-val-row"><div class="h-amount">${fmtINR(cs.endVal1L,0)}</div><span class="h-cum">${fmtPct(cs.cagrPct,2)}/yr</span></div>
             <div class="h-stats">
               <div class="hs-box"><div class="hs-l">5Y Cumulative</div><div class="hs-v pos-txt">${fmtPct(cs.cumPct,1)}</div></div>
@@ -712,7 +801,7 @@
           </div>
 
           <div class="h-card red-top">
-            <div class="h-head"><div><div class="h-title">Rejected '21 BAAP / Peak Traps (${wf.baapTrapCount})</div><div class="h-sub">ROE ≥18% in '21, Killed by P/E &gt;60x or OPM Spike</div></div><span class="h-cov">Avoided</span></div>
+            <div class="h-head"><div><div class="h-title">${wf.trapTitle} (${wf.baapTrapCount})</div><div class="h-sub">${wf.trapSub}</div></div><span class="h-cov">Avoided</span></div>
             <div class="h-val-row"><div class="h-amount">${fmtINR(ts.endVal1L,0)}</div><span class="h-cum ${ts.cagrPct < cs.niftyCagrPct ? "neg" : ""}">${fmtPct(ts.cagrPct,2)}/yr</span></div>
             <div class="h-stats">
               <div class="hs-box"><div class="hs-l">5Y Cumulative</div><div class="hs-v">${fmtPct(ts.cumPct,1)}</div></div>
@@ -739,13 +828,13 @@
             <h3>Dec 2021 Engine Picks → Untouched 2022–2026 Forward Returns</h3>
             <div class="no-scroll-wrap" style="border:none;">
               <table class="clean-tbl">
-                <thead><tr><th class="nosort">Ticker</th><th class="nosort num">P/E '21</th><th class="nosort num">ROCE '21</th><th class="nosort num">CFO/PAT</th><th class="nosort num">Fwd 5Y CAGR</th></tr></thead>
+                <thead><tr><th class="nosort">Ticker</th><th class="nosort num">P/E '21</th><th class="nosort num">${yld ? "Div '21" : "ROCE '21"}</th><th class="nosort num">CFO/PAT</th><th class="nosort num">Fwd 5Y CAGR</th></tr></thead>
                 <tbody>
                   ${wf.picks.map(r => `
                     <tr>
                       <td><strong>${r.ticker}</strong><span class="sub-txt">${r.sleeve}</span></td>
-                      <td class="num">${r.peDec21}x${r.rerate21 ? `<span class="sub-num">${r.rerate21}x own</span>` : ""}</td>
-                      <td class="num">${r.roic21 != null ? r.roic21+"%" : "Lender"}</td>
+                      <td class="num">${r.peDec21}x${r.rerate21 ? `<span class="sub-num">${r.rerate21}x 9Y</span>` : ""}</td>
+                      <td class="num">${yld ? `${fmtNum(r.dy21,1,"%")}` : (r.roic21 != null ? r.roic21+"%" : "Lender")}</td>
                       <td class="num">${r.cfoEbitda21 != null ? r.cfoEbitda21+"%" : "—"}</td>
                       <td class="num ${clsPn(r.fwd5yCagrPct)}"><strong>${fmtPct(r.fwd5yCagrPct,1)}/yr</strong><span class="sub-num">${fmtPct(r.fwd5yCumPct,0)} cum</span></td>
                     </tr>`).join("")}
@@ -755,15 +844,15 @@
           </div>
 
           <div class="card">
-            <h3>Famous 2021 Darlings Killed Out-of-Sample Before 2022–26 Lag</h3>
+            <h3>2021 Traps Killed Out-of-Sample Before 2022–26 Lag</h3>
             <div class="no-scroll-wrap" style="border:none;">
               <table class="clean-tbl">
-                <thead><tr><th class="nosort">2021 Darling</th><th class="nosort num">P/E '21</th><th class="nosort">Why Engine Killed It in '21</th><th class="nosort num">Fwd '22–'26</th></tr></thead>
+                <thead><tr><th class="nosort">2021 Stock</th><th class="nosort num">P/E · DY '21</th><th class="nosort">Why Engine Killed It in '21</th><th class="nosort num">Fwd '22–'26</th></tr></thead>
                 <tbody>
                   ${wf.rejectedBaap.map(r => `
                     <tr>
-                      <td><strong>${r.ticker}</strong><span class="sub-txt">ROE '21: ${r.roe21}%</span></td>
-                      <td class="num">${r.peDec21}x</td>
+                      <td><strong>${r.ticker}</strong><span class="sub-txt">ROE '21: ${fmtNum(r.roe21,1,"%")}</span></td>
+                      <td class="num">${r.peDec21 ? r.peDec21+"x" : "—"}<span class="sub-num">DY ${fmtNum(r.dy21,1,"%")}</span></td>
                       <td style="font-size:11px;color:var(--muted);">${r.killReason}</td>
                       <td class="num ${clsPn(r.fwd5yCagrPct)}">${fmtPct(r.fwd5yCagrPct,1)}/yr</td>
                     </tr>`).join("")}
@@ -775,40 +864,33 @@
     }
 
     function renderEngines() {
-      const d = state.d;
+      const d = curPort();
       return renderHero(
-        `The 5 Economic Engines & Killed FY26 Traps`,
-        `First-Principles Compounder Architecture · No Arbitrary 20-Stock Padding`,
-        `A stock enters Danny Compounders only if all 5 economic engines fire simultaneously. Below are the exact mathematical gates and the popular institutional holdings rejected today.`
+        `${d.shortName} — 9-Skill Qualification Gates & Killed Traps`,
+        `Dynamic Hurdle-Driven Count (Currently N = ${d.count}) · Zero Fixed Quota`,
+        `Every stock is evaluated across 9 specialized investing skills (Buffett, Graham, Peter Lynch PEGY, Damodaran FCFE, Dividend-Analysis Chowder, Credit-Check Debt Sustainability, Forensic Cash, Jhunjhunwala Growth, and Taleb/MF Flow).`
       ) + `
         <div class="two-col">
           <div class="card">
-            <h3>5-Engine Qualification Gates (Zero-Hindsight Verified)</h3>
+            <h3>${d.shortName} Qualification Gates</h3>
             <ul class="rule-list">
-              <li><span>1. Cycle-Proof Moat</span><span class="rule-val">5Y Med ROCE ≥18%, Min ≥10%, ROIIC ≥14% (Lenders ROA ≥1.6%)</span></li>
-              <li><span>2. Cash &amp; Non-Dilution</span><span class="rule-val">5Y CFO/PAT ≥58% (≥3/5 +yrs) · 5Y Share Dil ≤7.5%</span></li>
-              <li><span>3. Active Compounding</span><span class="rule-val">3Y Rev ≥8.5% &amp; 3Y PAT ≥10% (5Y Rev ≥6.5%) · OPM Δ &lt;9pp</span></li>
-              <li><span>4. Self-Valuation Band</span><span class="rule-val">P/E ≤54x · 0.56x–1.32x Own 5Y Med P/E · 1Y Trend ≥−25%</span></li>
-              <li><span>5. Smart-Money &amp; Qtr</span><span class="rule-val">≥5 MFs · Exits ≤2 (≤12%) · 5Q MF Δ ≥−2.5% · Qtr PAT ≥−12%</span></li>
-              <li><span>6. Natural N &amp; Caps</span><span class="rule-val">Natural N = ${d.count} (No 20 Quota) · Fin ≤30% · 0 Commodities</span></li>
+              ${d.rulesUi.map(r => `<li><span>${r.label}</span><span class="rule-val">${r.val}</span></li>`).join("")}
             </ul>
             <div class="formula-box">
-              Rerate = PE_today / Median(PE_hist, t−4..t−1) ∈ [0.56x, 1.32x]<br/>
-              c_FCF  = 1 − min(g_sust / ROIIC, 0.82)<br/>
-              E[R]   = (100 / PE)·c_FCF + g_sust + DivYield
+              ${d.formulaLines.join("<br/>")}
             </div>
           </div>
 
           <div class="card">
-            <h3>Popular Institutional Holdings Rejected by 5-Engine Hurdles (FY26)</h3>
+            <h3>Notable Stocks Rejected by ${d.shortName} Gates Today (FY26)</h3>
             <div class="no-scroll-wrap" style="border:none;">
               <table class="clean-tbl">
-                <thead><tr><th class="nosort">Rejected Stock</th><th class="nosort num">P/E · Own</th><th class="nosort num">3Y Rev/Prf</th><th class="nosort">Exact Rejection Reason(s)</th></tr></thead>
+                <thead><tr><th class="nosort">Rejected Stock</th><th class="nosort num">P/E · DY</th><th class="nosort num">3Y Rev/Prf</th><th class="nosort">Exact Rejection Reason(s)</th></tr></thead>
                 <tbody>
                   ${d.killedTraps26.map(k => `
                     <tr>
                       <td><strong>${k.ticker}</strong></td>
-                      <td class="num">${k.pe ? k.pe+"x" : "—"}${k.rerate ? `<span class="sub-num">${k.rerate}x own</span>` : ""}</td>
+                      <td class="num">${k.pe ? k.pe+"x" : "—"}<span class="sub-num">${k.dy ? `DY ${k.dy}%` : (k.rerate ? `${k.rerate}x 9Y` : "")}</span></td>
                       <td class="num">${fmtNum(k.rev3Y,0,"%")} / ${fmtNum(k.prof3Y,0,"%")}</td>
                       <td style="font-size:11px;color:var(--red);">${k.reasons.join(" · ")}</td>
                     </tr>`).join("")}
@@ -820,11 +902,11 @@
     }
 
     function renderRisk() {
-      const d = state.d, s1 = d.horizons["1y"], s3 = d.horizons["3y"], s5 = d.horizons["5y"];
+      const d = curPort(), s1 = d.horizons["1y"], s3 = d.horizons["3y"], s5 = d.horizons["5y"];
       return renderHero(
-        `Risk Asymmetry, Crash Replays & Operating Loop`,
-        `Down-Market Capture ${s5.dnCapPct}% (5Y) · Financials Capped at ${d.summary.finClusterPct.toFixed(1)}%`,
-        `True compounders win by losing less in drawdowns and compounding uninterrupted through recoveries — paired with unemotional exit discipline when a moat breaks.`
+        `${d.shortName} — Risk, Debt Sustainability & Crash Replays`,
+        `5Y Down-Market Capture ${s5.dnCapPct}% · Financials ${d.summary.finClusterPct.toFixed(1)}%`,
+        `Dividends and growth only compound wealth if the balance sheet never blows up. Below are the 1Y/3Y/5Y risk ratios, 4 historical Nifty peak-to-trough crash replays, and strict debt-sustainability exit rules.`
       ) + `
         <div class="card">
           <h3>1Y / 3Y / 5Y Risk-Adjusted Matrix vs Nifty 50 (R<sub>f</sub> = 6.5%)</h3>
@@ -870,12 +952,12 @@
           </div>
 
           <div class="card">
-            <h3>Living Operating Loop &amp; Exit Discipline</h3>
+            <h3>Debt-Sustainability &amp; Exit Operating Loop</h3>
             <ul class="caveat-list">
-              <li><strong>Quarterly Earnings &amp; Cash Audit:</strong> Re-run 5-Engine truth every quarter. Exit/halve on 2 straight negative YoY profit quarters or cumulative 5Y CFO/PAT falling below 55%.</li>
-              <li><strong>Self-Valuation Trim Band:</strong> If a winner re-rates above 54x P/E or &gt; 1.35x its own 5Y historical median P/E (without &gt; 25% growth) or drifts above 12% portfolio weight, trim back using FIFO LTCG awareness.</li>
-              <li><strong>Smart-Money Early Warning:</strong> Trigger immediate forensic review (<code>india-thesis-audit-exit</code>) if ≥3 pure-equity MFs exit in a single quarter.</li>
-              <li><strong>Fresh-Cash-First Rebalancing:</strong> Direct new savings into under-weight Tier-1 compounders to avoid unnecessary 20% STCG / 12.5% LTCG tax drag.</li>
+              <li><strong>Zero Borrowed Dividends (<code>credit-check</code>):</strong> Immediate exit if 5Y Free Cash Flow / Dividends Paid drops below 0.85x while D/E rises, or if non-utility Debt/EBITDA exceeds 1.8x (utilities: ICR &lt; 2.1x or rising D/E).</li>
+              <li><strong>9-Year Cycle Self-Valuation Trim:</strong> Trim/exit if a holding re-rates past 50x P/E (Compounders) or 25x P/E (Value &amp; Yield Growth), or &gt; 1.35x its own 9-year historical median P/E without accelerating earnings.</li>
+              <li><strong>Dynamic Hurdle Count (Never Pad):</strong> Never add filler stocks to hit 12, 15, or 20. Hold only what clears every gate, letting cash dividends &amp; fresh savings compound into top-ranked qualifiers.</li>
+              <li><strong>Smart-Money &amp; Tax Discipline:</strong> Run <code>india-thesis-audit-exit</code> on ≥3 pure-equity MF exits; rebalance via fresh cash + incoming dividends first to minimize 20% STCG / 12.5% LTCG tax drag.</li>
             </ul>
           </div>
         </div>`;
@@ -915,7 +997,7 @@
     }
 
     function renderMain() {
-      if (!state.d) return;
+      if (!curPort()) return;
       const app = document.getElementById("app");
       if (state.view === "holdings") app.innerHTML = renderHoldings();
       else if (state.view === "walkforward") app.innerHTML = renderWalkForward();
@@ -946,7 +1028,7 @@
       }
       if (btn) btn.classList.remove("spin");
       if (!payload) {
-        const msg = `Baseline · ${state.d ? state.d.asOf : "—"}`;
+        const msg = `Baseline · ${curPort() ? curPort().asOf : "—"}`;
         if (txt) txt.textContent = msg;
         if (mTxt) mTxt.textContent = msg;
         return;
@@ -979,9 +1061,17 @@
     async function boot() {
       try {
         const r = await fetch(`./compounder_data.json?t=${Date.now()}`, { cache: "no-store" });
-        state.d = await r.json();
-        const h = (window.location.hash || "").replace("#", "");
-        if (["overview", "holdings", "walkforward", "engines", "risk"].includes(h)) state.view = h;
+        state.bundle = await r.json();
+        const rawH = (window.location.hash || "").replace("#", "");
+        if (rawH.includes("/")) {
+          const [hp, hv] = rawH.split("/");
+          if (state.bundle.portfolios && state.bundle.portfolios[hp]) state.pid = hp;
+          if (["overview", "holdings", "walkforward", "engines", "risk"].includes(hv)) state.view = hv;
+        } else if (state.bundle.portfolios && state.bundle.portfolios[rawH]) {
+          state.pid = rawH;
+        } else if (["overview", "holdings", "walkforward", "engines", "risk"].includes(rawH)) {
+          state.view = rawH;
+        }
         renderNav();
         renderMain();
         syncLive(false);

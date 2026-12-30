@@ -1,7 +1,9 @@
-// Unified live feed for Danny Capital Compounder Engine (12 NSE Compounders + FX + Nifty 50).
+// Unified live feed for Danny Capital 9-Skill Dual Engine (DCOMP + DVYG = 20 unique NSE tickers + FX + Nifty 50).
 const NSE_TICKERS = [
-  "ABBOTINDIA", "AJANTPHARM", "APARINDS", "BAJAJ-AUTO", "BAJFINANCE", "BEL",
-  "CHOLAFIN", "EICHERMOT", "HDFCAMC", "HEROMOTOCO", "OFSS", "VBL"
+  "ABBOTINDIA", "AJANTPHARM", "BAJAJ-AUTO", "BAJFINANCE", "CAMS",
+  "COALINDIA", "EICHERMOT", "HCLTECH", "HDFCAMC", "HEROMOTOCO",
+  "INDUSTOWER", "INFY", "ITC", "MAHABANK", "NATIONALUM",
+  "NTPC", "OFSS", "POWERGRID", "TCS", "VBL"
 ];
 const US_TICKERS = [];
 
