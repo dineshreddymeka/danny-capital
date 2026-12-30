@@ -36,14 +36,15 @@ def summarize(res, include_divs=False):
     first_1y = closes[0] if closes else price
     chg = round(price - prev, 2)
     chg_pct = round((chg / prev * 100.0), 2) if prev else 0.0
-    ret_1y = round(((price - first_1y) / first_1y * 100.0), 2) if first_1y else 0.0
+    ret_1y_price = round(((price - first_1y) / first_1y * 100.0), 2) if first_1y else 0.0
     summary = {
         "ltp": round(price, 2),
         "prevClose": round(prev, 2),
         "change": chg,
         "changePct": chg_pct,
         "price1yAgo": round(first_1y, 2),
-        "return1yPct": ret_1y,
+        "return1yPricePct": ret_1y_price,
+        "return1yPct": ret_1y_price,
         "dayHigh": round(float(meta.get("regularMarketDayHigh") or price), 2),
         "dayLow": round(float(meta.get("regularMarketDayLow") or price), 2),
         "high52": round(float(meta.get("fiftyTwoWeekHigh") or price), 2),
@@ -57,6 +58,8 @@ def summarize(res, include_divs=False):
         div1y = round(sum(float(v.get("amount") or 0) for v in divs.values() if int(v.get("date") or 0) >= cutoff), 2)
         summary["div1y"] = div1y
         summary["divYieldPct"] = round((div1y / price * 100.0), 2) if price else 0.0
+        # Total return (price + trailing 12M cash dividends) — matches /api/dgf20 & /api/quotes
+        summary["return1yPct"] = round(((price + div1y - first_1y) / first_1y * 100.0), 2) if first_1y else 0.0
     return summary, pairs
 
 quotes = {}

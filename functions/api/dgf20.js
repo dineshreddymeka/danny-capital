@@ -34,6 +34,7 @@ async function fetchYahoo(sym, includeDivs = false) {
     }
     div1y = +div1y.toFixed(2);
   }
+  const ret1yPrice = first1y ? +(((price - first1y) / first1y) * 100).toFixed(2) : 0;
   const ret1y = first1y ? +(((price + div1y - first1y) / first1y) * 100).toFixed(2) : 0;
   return {
     ltp: +price.toFixed(2),
@@ -41,8 +42,10 @@ async function fetchYahoo(sym, includeDivs = false) {
     change: chg,
     changePct: chgPct,
     price1yAgo: +first1y.toFixed(2),
+    return1yPricePct: ret1yPrice,
     return1yPct: ret1y,
     div1y,
+    divYieldPct: price ? +((div1y / price) * 100).toFixed(2) : 0,
     marketTime: Number(meta.regularMarketTime || 0)
   };
 }
@@ -64,7 +67,8 @@ export async function onRequestGet() {
       pair: "USD/INR",
       rate: f.ltp,
       rate1yAgo: f.price1yAgo,
-      usdChangePct: f.price1yAgo ? +(((f.ltp - f.price1yAgo) / f.price1yAgo) * 100).toFixed(2) : 0
+      usdChangePct: f.price1yAgo ? +(((f.ltp - f.price1yAgo) / f.price1yAgo) * 100).toFixed(2) : 0,
+      depPct: f.ltp ? +((1 - (f.price1yAgo / f.ltp)) * 100).toFixed(2) : 0
     };
   } catch (_) {}
 
