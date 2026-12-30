@@ -1,12 +1,14 @@
-const TICKERS = [
-  "GVT&D", "TDPOWERSYS", "PREMIERENE",
-  "BEL", "COFORGE", "NETWEB",
-  "BSE", "MCX", "GROWW",
-  "ACUTAAS", "AJANTPHARM", "RUBICON",
-  "TVSMOTOR", "MINDACORP", "SJS",
-  "TITAN", "KALYANKJIL", "INDHOTEL",
-  "ADANIPOWER", "ACE"
+// Unified live feed for all 45 Danny Capital suite tickers (41 NSE + 4 US) + FX + Nifty 50 (47 total subrequests).
+const NSE_TICKERS = [
+  "ABBOTINDIA", "ACUTAAS", "ADANIPOWER", "AJANTPHARM", "APARINDS", "APLAPOLLO",
+  "AXISBANK", "BAJAJ-AUTO", "BEL", "CAMS", "EICHERMOT", "ELGIEQUIP",
+  "GOLDBEES", "GROWW", "HDFCAMC", "HDFCBANK", "HINDCOPPER", "JSWSTEEL",
+  "KALYANKJIL", "KARURVYSYA", "LIQUIDBEES", "LODHA", "LTTS", "MINDACORP",
+  "MPHASIS", "NBCC", "NETWEB", "OFSS", "PAGEIND", "PETRONET",
+  "PIDILITIND", "POWERGRID", "PREMIERENE", "REDINGTON", "SBIN", "SHRIPISTON",
+  "SOLARINDS", "TCS", "TDPOWERSYS", "TITAN", "TRENT"
 ];
+const US_TICKERS = ["AVGO", "GOOGL", "MSFT", "NVDA"];
 
 async function fetchYahoo(sym, includeDivs = false) {
   const ev = includeDivs ? "&events=div" : "";
@@ -46,43 +48,42 @@ async function fetchYahoo(sym, includeDivs = false) {
     return1yPct: ret1y,
     div1y,
     divYieldPct: price ? +((div1y / price) * 100).toFixed(2) : 0,
+    currency: meta.currency || "INR",
     marketTime: Number(meta.regularMarketTime || 0)
   };
 }
 
 export async function onRequestGet() {
   const quotes = {};
-  await Promise.all(
-    TICKERS.map(async (tk) => {
-      try {
-        quotes[tk] = await fetchYahoo(`${tk}.NS`, true);
-      } catch (_) {}
-    })
-  );
-
+  const tasks = [
+    ...NSE_TICKERS.map(async (tk) => { try { quotes[tk] = await fetchYahoo(`${tk}.NS`, true); } catch (_) {} }),
+    ...US_TICKERS.map(async (tk) => { try { quotes[tk] = await fetchYahoo(tk, true); } catch (_) {} })
+  ];
   let fx = null;
-  try {
-    const f = await fetchYahoo("INR=X", false);
-    fx = {
-      pair: "USD/INR",
-      rate: f.ltp,
-      rate1yAgo: f.price1yAgo,
-      usdChangePct: f.price1yAgo ? +(((f.ltp - f.price1yAgo) / f.price1yAgo) * 100).toFixed(2) : 0,
-      depPct: f.ltp ? +((1 - (f.price1yAgo / f.ltp)) * 100).toFixed(2) : 0
-    };
-  } catch (_) {}
-
   let nifty = null;
-  try {
-    nifty = await fetchYahoo("^NSEI", false);
-  } catch (_) {}
+  tasks.push((async () => {
+    try {
+      const f = await fetchYahoo("INR=X", false);
+      fx = {
+        pair: "USD/INR",
+        rate: f.ltp,
+        rate1yAgo: f.price1yAgo,
+        usdChangePct: f.price1yAgo ? +(((f.ltp - f.price1yAgo) / f.price1yAgo) * 100).toFixed(2) : 0,
+        depPct: f.ltp ? +((1 - (f.price1yAgo / f.ltp)) * 100).toFixed(2) : 0
+      };
+    } catch (_) {}
+  })());
+  tasks.push((async () => {
+    try { nifty = await fetchYahoo("^NSEI", false); } catch (_) {}
+  })());
+  await Promise.all(tasks);
 
   return new Response(
     JSON.stringify({
       updatedAt: new Date().toISOString(),
       source: "cloudflare-live",
       currency: "INR",
-      exchange: "NSE",
+      exchange: "NSE+US",
       quotes,
       fx,
       benchmarks: nifty ? { NIFTY50: nifty } : {}
