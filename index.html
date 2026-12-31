@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danny Capital — 9-Skill Compounder &amp; Value-Yield Engine</title>
+  <title>Danny — Danny Growth Fund &amp; Danny Dividend Growth Fund</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <script>
     (function(){
@@ -139,14 +139,14 @@
     .budget-input-wrap { display: inline-flex; align-items: center; gap: 4px; background: var(--canvas); border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
     .budget-input-wrap input { border: none; background: transparent; color: var(--ink); font-size: 12.5px; font-weight: 700; width: 84px; outline: none; font-variant-numeric: tabular-nums; font-family: inherit; }
 
-    .metric-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 20px; }
-    .m-card { background: var(--canvas); border: 1px solid var(--line); border-top: 2px solid var(--line-strong); border-radius: var(--radius); padding: 11px 12px; }
+    .metric-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+    .m-card { background: var(--canvas); border: 1px solid var(--line); border-top: 2px solid var(--line-strong); border-radius: var(--radius); padding: 14px 15px; }
     .m-card.accent { border-top-color: var(--brand); }
-    .m-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .m-val { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .m-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .m-val { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
     .m-val.pos { color: var(--green); }
     .m-val.neg { color: var(--red); }
-    .m-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .m-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
 
     .ns-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
     .ns-card { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--brand); border-radius: var(--radius); padding: 13px 14px; }
@@ -216,9 +216,9 @@
     .hs-v { font-size: 12.5px; font-weight: 750; margin-top: 1px; font-variant-numeric: tabular-nums; }
 
     .rule-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .rule-list li { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+    .rule-list li { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
     .rule-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .rule-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--green); font-weight: 650; text-align: right; }
+    .rule-val { font-size: 11.8px; color: var(--green); font-weight: 600; text-align: left; }
     .bar-row { margin-bottom: 9px; }
     .bar-row:last-child { margin-bottom: 0; }
     .bar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
@@ -228,7 +228,7 @@
     .caveat-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: var(--ink-2); }
     .caveat-list li { padding-left: 13px; position: relative; }
     .caveat-list li::before { content: "•"; position: absolute; left: 0; color: var(--brand); font-weight: 700; }
-    .formula-box { margin-top: 10px; padding: 9px 11px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--ink-2); }
+    .formula-box { margin-top: 12px; padding: 11px 13px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--green); font-size: 12px; color: var(--ink-2); line-height: 1.65; }
 
     .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
     .sk-box { background: var(--canvas); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; }
@@ -250,7 +250,7 @@
     footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
     @media (max-width: 1180px) {
-      .metric-strip { grid-template-columns: repeat(3, 1fr); }
+      .metric-strip { grid-template-columns: repeat(2, 1fr); }
       .ns-grid { grid-template-columns: repeat(2, 1fr); }
       .hm-grid { grid-template-columns: repeat(3, 1fr); }
     }
@@ -278,15 +278,15 @@
 <body>
   <div class="brand-bar"></div>
   <div class="shell">
-    <aside class="sidebar" aria-label="Danny Capital navigation">
+    <aside class="sidebar" aria-label="Danny Investment Funds navigation">
       <div class="sb-head">
         <div class="brand-group" id="brandHome">
           <div class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="30" height="30"><rect width="64" height="64" rx="12" fill="#000"/><path fill="#fff" d="M30.4 13 15 49l15.4-8.8V13Z"/><path fill="#fff" d="M33.6 13 49 49l-15.4-8.8V13Z"/></svg>
           </div>
           <div>
-            <span class="brand-name">Danny Capital</span>
-            <span class="brand-sub">9-Skill Research Engine</span>
+            <span class="brand-name">Danny</span>
+            <span class="brand-sub">Investment Funds</span>
           </div>
         </div>
         <div class="sb-actions">
@@ -302,7 +302,7 @@
       <div class="sb-foot">
         <div class="sb-stat"><span>Nifty 50</span><strong id="sbNifty">—</strong></div>
         <div class="sb-stat"><span>USD / INR</span><strong id="sbFx">—</strong></div>
-        <div class="live-row"><span class="live-dot" id="liveDot"></span><span id="syncText">Loading truth…</span></div>
+        <div class="live-row"><span class="live-dot" id="liveDot"></span><span id="syncText">Loading data…</span></div>
       </div>
     </aside>
 
@@ -310,7 +310,7 @@
       <div class="mob-top">
         <div class="brand-group" id="mobHome">
           <div class="brand-mark" style="width:26px;height:26px;"><svg viewBox="0 0 64 64" width="26" height="26"><rect width="64" height="64" rx="12" fill="#000"/><path fill="#fff" d="M30.4 13 15 49l15.4-8.8V13Z"/><path fill="#fff" d="M33.6 13 49 49l-15.4-8.8V13Z"/></svg></div>
-          <span class="brand-name" style="font-size:13.5px;">Danny Capital · 9-Skill Engine</span>
+          <span class="brand-name" style="font-size:13.5px;">Danny · Investment Funds</span>
         </div>
         <div class="sb-actions">
           <span id="mobSync" style="font-size:10px;color:var(--muted);">Loading…</span>
@@ -324,10 +324,10 @@
 
     <main class="content">
       <div class="content-inner" id="app">
-        <div class="card" style="margin-top:24px;">Loading Danny Capital 9-Skill Truth Bundle…</div>
+        <div class="card" style="margin-top:24px;">Loading Danny Investment Funds…</div>
       </div>
       <footer class="content-inner">
-        <span>Danny Capital · Quota-Free 9-Skill Indian Compounder &amp; Debt-Sustainable Value-Yield Engine</span>
+        <span>Danny Investment Funds · Danny Growth Fund (DGRW) &amp; Danny Dividend Growth Fund (DDGF)</span>
         <span>Personal research program for educational use only — not financial or investment advice.</span>
       </footer>
     </main>
@@ -432,15 +432,28 @@
     const live1Y = (p) => p._live1Y != null ? p._live1Y : p.horizons["1y"].cagrPct;
     const liveRealInr = (p) => p._liveRealInr != null ? p._liveRealInr : p.horizons["1y"].realInrPct;
 
+    const dispName = (h) => h.displayName || h.company || h.ticker;
+
+    const PORT_SLUGS = { compounder: "growth", value_yield: "dividend-growth" };
+    const PORT_ALIASES = {
+      compounder: "compounder", growth: "compounder", dgrw: "compounder", dcomp: "compounder",
+      value_yield: "value_yield", "dividend-growth": "value_yield", dividend: "value_yield", ddgf: "value_yield", dvyg: "value_yield",
+    };
+    const VIEW_SLUGS = { overview: "overview", holdings: "holdings", walkforward: "performance", engines: "how-it-works", risk: "safety" };
+    const VIEW_ALIASES = {
+      overview: "overview", holdings: "holdings", portfolio: "holdings", "buy-list": "holdings",
+      walkforward: "walkforward", performance: "walkforward", proof: "walkforward",
+      engines: "engines", strategy: "engines", selection: "engines", "how-it-works": "engines",
+      risk: "risk", stress: "risk", safety: "risk",
+    };
+
     function viewItems(d) {
-      const wf = d.walkForward;
-      const yld = isYieldPort();
       return [
-        { id: "overview", title: "North Star & Charter", badge: d.code, bc: "rec", m1: `Dynamic N = ${d.count}`, m2: yld ? `Div ${d.summary.wtdDivYieldPct}%` : `5Y ${fmtPct(d.horizons["5y"].cagrPct)}/yr` },
-        { id: "holdings", title: `Qualified Set (${d.count})`, badge: "Scorecard", bc: "", m1: yld ? `Chowder ${d.summary.wtdChowderPct}%` : `ROIC ${d.summary.wtdROIC}%`, m2: `${d.summary.harmPE}x P/E` },
-        { id: "walkforward", title: "Walk-Forward Proof", badge: "0 Hindsight", bc: "ok", m1: `'21→'26 ${fmtPct(wf.compounderStats.cagrPct)}/yr`, m2: `Hit ${wf.hitRate}` },
-        { id: "engines", title: "9-Skill Gates & Traps", badge: `${d.killedTraps26.length} Killed`, bc: "", m1: yld ? "Debt · FCF/Div" : "ROIIC · 9Y P/E", m2: yld ? "Lynch PEGY" : "CFO/PAT" },
-        { id: "risk", title: "Risk & Debt Discipline", badge: `Down ${d.horizons["5y"].dnCapPct}%`, bc: "", m1: "4 Crash Replays", m2: `Fin ${d.summary.finClusterPct.toFixed(0)}%` },
+        { id: "overview", title: "Overview", sub: "What this fund owns & why" },
+        { id: "holdings", title: "Holdings & Buy List", sub: `All ${d.count} stocks & shares to buy` },
+        { id: "walkforward", title: "Past Performance", sub: "How ₹1,00,000 grew (2021–26)" },
+        { id: "engines", title: "How Stocks Are Picked", sub: "Simple rules & skipped stocks" },
+        { id: "risk", title: "Safety & Market Crashes", sub: "Debt check & crash protection" },
       ];
     }
 
@@ -450,28 +463,31 @@
       const sb = [];
       const mobPorts = [];
       if (state.bundle.portfolios) {
-        sb.push(`<div class="sb-group-lbl">Portfolios · No Fixed Quota</div>`);
+        sb.push(`<div class="sb-group-lbl">Danny Funds</div>`);
         state.bundle.portfolioOrder.forEach(pid => {
           const p = state.bundle.portfolios[pid];
           const act = state.pid === pid;
           const bCls = pid === "value_yield" ? "bl" : "rec";
+          const subLine = pid === "value_yield"
+            ? `Yearly cash income + growth · ${p.count} stocks`
+            : `Long-term wealth growth · ${p.count} stocks`;
           sb.push(`
             <button class="nav-item port-item ${act ? "active" : ""}" data-p="${pid}">
-              <div class="nav-top"><span class="nav-title">${p.shortName}</span><span class="nav-badge ${bCls}">${p.code} · N=${p.count}</span></div>
-              <div class="nav-meta"><span>${p.summary.harmPE}x P/E · DY ${p.summary.wtdDivYieldPct}%</span><span>'21→'26 ${fmtPct(p.walkForward.compounderStats.cagrPct,1)}</span></div>
+              <div class="nav-top"><span class="nav-title">${p.shortName}</span><span class="nav-badge ${bCls}">${p.code}</span></div>
+              <div class="nav-meta"><span>${subLine}</span></div>
             </button>`);
-          mobPorts.push(`<button class="mob-pill ${act ? "active" : ""}" data-p="${pid}">${p.shortName} (N=${p.count})</button>`);
+          mobPorts.push(`<button class="mob-pill ${act ? "active" : ""}" data-p="${pid}">${p.shortName}</button>`);
         });
         sb.push(`<div class="sb-divider"></div>`);
       }
-      sb.push(`<div class="sb-group-lbl">${d.shortName} Views</div>`);
+      sb.push(`<div class="sb-group-lbl">Fund Guide</div>`);
       const items = viewItems(d);
       const mob = [];
       items.forEach(it => {
         sb.push(`
           <button class="nav-item ${state.view === it.id ? "active" : ""}" data-v="${it.id}">
-            <div class="nav-top"><span class="nav-title">${it.title}</span><span class="nav-badge ${it.bc}">${it.badge}</span></div>
-            <div class="nav-meta"><span>${it.m1}</span><span>${it.m2}</span></div>
+            <div class="nav-top"><span class="nav-title">${it.title}</span></div>
+            <div class="nav-meta"><span>${it.sub}</span></div>
           </button>`);
         mob.push(`<button class="mob-pill ${state.view === it.id ? "active" : ""}" data-v="${it.id}">${it.title}</button>`);
       });
@@ -487,7 +503,9 @@
     }
 
     function updateHash() {
-      window.location.hash = `${state.pid}/${state.view}`;
+      const ps = PORT_SLUGS[state.pid] || state.pid;
+      const vs = VIEW_SLUGS[state.view] || state.view;
+      window.location.hash = `${ps}/${vs}`;
     }
 
     function selectPortfolio(pid) {
@@ -525,53 +543,52 @@
       return { rows, total, cash: state.budget - total, divRupees, lotFlags: rows.filter(r => r.lotWarn).length };
     }
 
-    function tierClass(t) { return t.startsWith("Tier 1") ? "T1" : (t.startsWith("Tier 2") ? "T2" : "T3"); }
+    function simpleSafetyCell(h) {
+      if (h.isLender) return `Deposit Bank<span class="sub-num">Profitable 5/5 yrs</span>`;
+      if (h.de != null && h.de <= 0.10) return `<span class="pos-txt">Almost Zero Debt</span><span class="sub-num">Debt/Eq ${fmtNum(h.de,2)}</span>`;
+      if (h.isUtility) return `Power Grid Asset<span class="sub-num">${h.fcfDivCov != null ? `Cash covers div ${h.fcfDivCov}x` : `Debt/Eq ${fmtNum(h.de,2)}`}</span>`;
+      return `<span class="pos-txt">Low Debt</span><span class="sub-num">Debt/Eq ${fmtNum(h.de,2)}</span>`;
+    }
 
-    function debtCellText(h) {
-      if (h.isLender) return `CASA Bank<span class="sub-num">ROA ${h.roa}%</span>`;
-      const deb = h.debtEbitda != null ? `${h.debtEbitda}x D/EB` : `D/E ${fmtNum(h.de,2)}`;
-      const cov = h.fcfDivCov != null ? `FCF/Div ${h.fcfDivCov}x` : `ICR ${fmtNum(h.icr,1,"x")}`;
-      return `${deb}<span class="sub-num">${cov}</span>`;
+    function plainPeNote(h) {
+      if (!h.ownMedPE) return "—";
+      if (h.rerate <= 0.90) return `<span class="sub-num pos-txt">Below 9-yr avg ${h.ownMedPE}x</span>`;
+      if (h.rerate <= 1.15) return `<span class="sub-num">Near 9-yr avg ${h.ownMedPE}x</span>`;
+      return `<span class="sub-num">Vs 9-yr avg ${h.ownMedPE}x</span>`;
     }
 
     function openModal(h) {
-      document.getElementById("mTicker").textContent = `#${h.rank} ${h.ticker}`;
+      document.getElementById("mTicker").textContent = dispName(h);
       const tb = document.getElementById("mTier");
-      tb.textContent = `${h.tier} · 9-Skill Score ${h.score}`;
+      tb.textContent = `${h.tier} · Quality Score ${h.score}/100`;
       tb.className = "badge " + tierClass(h.tier);
-      document.getElementById("mName").textContent = `${h.company} · ${h.sleeve} (${h.industry})`;
+      document.getElementById("mName").textContent = `${h.ticker} · ${h.sleeve} · ${h.company}`;
       document.getElementById("mWhy").innerHTML =
-        `<strong>9-Skill Investment Thesis:</strong> ${h.thesis}<br/>` +
-        (h.dpsHistory && Object.keys(h.dpsHistory).length ? `<strong>Audited DPS Progression (₹/sh):</strong> ${Object.entries(h.dpsHistory).map(([y,v]) => `FY${y.slice(2)} ₹${Number(v).toFixed(1)}`).join(" → ")}<br/>` : "") +
-        `<strong style="color:var(--brand);">Thesis Kill / Trim Trigger:</strong> ${h.killTrigger}`;
+        `<strong>Why We Own It:</strong> ${h.thesis}<br/>` +
+        (h.dpsHistory && Object.keys(h.dpsHistory).length ? `<strong>Yearly Cash Dividends Paid Per Share:</strong> ${Object.entries(h.dpsHistory).map(([y,v]) => `FY${y.slice(2)} ₹${Number(v).toFixed(1)}`).join(" → ")}<br/>` : "") +
+        `<strong style="color:var(--brand);">When We Would Sell:</strong> ${h.killTrigger}`;
 
-      const debtLine = h.isLender
-        ? `CASA Deposit Bank · ROA ${fmtNum(h.roa,2,"%")}`
-        : `D/E ${fmtNum(h.de,2)} · Debt/EB ${fmtNum(h.debtEbitda,2,"x")} · ICR ${fmtNum(h.icr,1,"x")}`;
-      const fcfDivLine = h.isLender || h.isTollbooth
-        ? "Financial / Asset-Light"
-        : (h.rawTicker === "BAJAJ_AUTO" ? "Captive Auto-Fin · Buyback" : `FCF/Div ${fmtNum(h.fcfDivCov,2,"x")} · CFO/PAT ${fmtNum(h.cfoPat,1,"%")}`);
+      const debtText = h.isLender
+        ? "Deposit Bank (Regulated)"
+        : (h.de != null && h.de <= 0.10 ? `Almost Zero Debt (${fmtNum(h.de,2)})` : (h.isUtility ? `Manageable Grid Debt (${fmtNum(h.de,2)})` : `Low Debt (${fmtNum(h.de,2)})`));
 
       const items = [
-        ["Live Price · Alloc", `${fmtINR(h.price, 2)} (${h.qty} sh · ${h.actualWt.toFixed(1)}%)`],
-        ["P/E · vs Own 9Y Med", `${fmtNum(h.pe,1,"x")} · ${h.ownMedPE ? `${h.rerate}x of ${h.ownMedPE}x` : "—"}`],
-        ["Div Yld · 5Y Div CAGR", `${fmtNum(h.dy,2,"%")}${h.regDy && (h.dy - h.regDy) > 0.6 ? ` (${h.regDy}% base)` : ""} · ${h.dgr5Y != null ? fmtPct(h.dgr5Y,1)+"/yr" : "—"} (${h.paid5||0}/5 · ${h.paid10||0}/10y)`],
-        ["Chowder · Lynch PEGY", `${fmtNum(h.chowder,1,"%")} · ${fmtNum(h.pegy,2,"x")}`],
-        ["Debt Sustainability", debtLine],
-        ["FCF / Div & Cash Conv", fcfDivLine],
-        ["ROE · ROIC / ROIIC", h.isLender ? `ROE ${fmtNum(h.roe,1,"%")} · ROA ${fmtNum(h.roa,2,"%")}` : `ROE ${fmtNum(h.roe,1,"%")} · ROIC ${fmtNum(h.roic,1,"%")}`],
-        ["5Y Equity Dilution", h.dilution5Y == null ? "—" : `${h.dilution5Y >= 0 ? "+" : ""}${h.dilution5Y.toFixed(2)}%`],
-        ["3Y / 5Y Revenue CAGR", `${fmtNum(h.rev3Y,1,"%")} / ${fmtNum(h.rev5Y,1,"%")}`],
-        ["3Y / 5Y Profit CAGR", `${fmtNum(h.prof3Y,1,"%")} / ${fmtNum(h.prof5Y,1,"%")}`],
-        ["MFs (2Q+) · Exits", `${h.schemes} (${h.schemes2Q}) · ${h.exits3M} exits`],
-        ["1Y / 3Y / 5Y Total Ret", `${fmtPct(h.tot1Y)} / ${fmtNum(h.cagr3Y,1,"%")} / ${fmtNum(h.cagr5Y,1,"%")}`],
+        ["Share Price", fmtINR(h.price, 2)],
+        ["Shares for Your Budget", `${h.qty} shares (${fmtINR(h.amt, 0)} · ${h.actualWt.toFixed(1)}%)`],
+        ["Yearly Cash Dividend", `${fmtNum(h.dy,2,"%")} (${h.paid5||0}/5 recent yrs)`],
+        ["5-Yr Dividend Growth", h.dgr5Y != null ? `${fmtPct(h.dgr5Y,1)} / year` : "—"],
+        ["Price vs Earnings (P/E)", fmtNum(h.pe,1,"x")],
+        ["9-Yr Normal P/E", h.ownMedPE ? `${h.ownMedPE}x` : "—"],
+        ["Debt Level", debtText],
+        ["3-Yr & 5-Yr Profit Growth", `${fmtNum(h.prof3Y,1,"%")} / ${fmtNum(h.prof5Y,1,"%")}`],
+        ["5-Yr Annual Return", `${fmtNum(h.cagr5Y,1,"% / yr")}`],
       ];
       document.getElementById("mGrid").innerHTML = items.map(([l, v]) => `<div class="mg-item"><div class="mg-l">${l}</div><div class="mg-v">${v}</div></div>`).join("");
 
       const cat = (state.bundle && state.bundle.skillCatalog) || [];
       if (h.skills && cat.length) {
         document.getElementById("mSkills").innerHTML =
-          `<div style="font-size:10.5px;font-weight:750;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-top:14px;">9-Skill Ensemble Breakdown (0–10 per Installed Skill)</div>` +
+          `<div style="font-size:10.5px;font-weight:750;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-top:14px;">Quality Checklist (Out of 10)</div>` +
           `<div class="skill-grid">` +
           cat.map(c => {
             const sv = h.skills[c.key] != null ? h.skills[c.key] : 0;
@@ -585,50 +602,57 @@
     }
 
     function renderKpiStrip() {
-      const d = curPort(), s = d.summary, s5 = d.horizons["5y"], wf = d.walkForward;
-      const rInr = liveRealInr(d);
+      const d = curPort(), s = d.summary, wf = d.walkForward;
       const yld = isYieldPort();
       return `
         <div class="metric-strip">
-          <div class="m-card accent"><div class="m-lbl">Dynamic Count (No Quota)</div><div class="m-val">${d.count} Qualified</div><div class="m-sub">ENP ${s.enp} · Fin ${s.finClusterPct.toFixed(0)}%</div></div>
-          <div class="m-card accent"><div class="m-lbl">Out-of-Sample '21→'26</div><div class="m-val pos">${fmtPct(wf.compounderStats.cagrPct)}/yr</div><div class="m-sub">α ${fmtPct(wf.compounderStats.alphaPct)} · Hit ${wf.hitRate}</div></div>
-          ${yld
-            ? `<div class="m-card accent"><div class="m-lbl">Cash Div · Shareholder Yld</div><div class="m-val pos">${s.wtdDivYieldPct}% · ${s.wtdTsyPct}%</div><div class="m-sub">5Y Div Growth +${s.wtdDgr5yPct}%/yr · 5/5 Paid Streak</div></div>`
-            : `<div class="m-card accent"><div class="m-lbl">ROIC / Incr. ROIIC</div><div class="m-val pos">${s.wtdROIC}% / ${s.wtdROIIC}%</div><div class="m-sub">Wtd ROE ${s.wtdROE}% · DY ${s.wtdDivYieldPct}%</div></div>`}
-          <div class="m-card"><div class="m-lbl">5Y Cash Conv (CFO/PAT)</div><div class="m-val pos">${s.wtdCfoEbitda}%</div><div class="m-sub">0 Debt-Funded Dividends</div></div>
-          <div class="m-card"><div class="m-lbl">Harmonic P/E · Lynch PEGY</div><div class="m-val">${s.harmPE}x</div><div class="m-sub">Med ${s.medPE}x · PEGY ${s.wtdPegy}x</div></div>
-          <div class="m-card"><div class="m-lbl">1Y Real · 5Y Real INR</div><div class="m-val ${rInr >= 0 ? "pos" : "neg"}">${fmtPct(rInr)} · ${fmtPct(s5.realInrPct)}</div><div class="m-sub">5Y Down Cap ${s5.dnCapPct}%</div></div>
+          <div class="m-card accent">
+            <div class="m-lbl">₹1,00,000 Grew To (2021–26)</div>
+            <div class="m-val pos">${fmtINR(wf.compounderStats.endVal1L, 0)}</div>
+            <div class="m-sub">${fmtPct(wf.compounderStats.cagrPct, 1)}/yr · Nifty 50 grew to ${fmtINR(wf.compounderStats.niftyEndVal1L, 0)}</div>
+          </div>
+          <div class="m-card accent">
+            <div class="m-lbl">Yearly Cash Dividend</div>
+            <div class="m-val pos">${s.wtdDivYieldPct}% / yr</div>
+            <div class="m-sub">${yld ? `Paid 5 of 5 yrs · Dividends grew +${s.wtdDgr5yPct}%/yr` : "Plus profits reinvested for faster growth"}</div>
+          </div>
+          <div class="m-card">
+            <div class="m-lbl">Stock Valuation (P/E)</div>
+            <div class="m-val">${s.harmPE}x</div>
+            <div class="m-sub">${yld ? "Bargain price vs Nifty 50 (~27.2x)" : "Fair price for high-growth leaders (Nifty ~27.2x)"}</div>
+          </div>
+          <div class="m-card">
+            <div class="m-lbl">Debt &amp; Cash Safety</div>
+            <div class="m-val pos">${d.count} Safe Leaders</div>
+            <div class="m-sub">Low debt · Real cash profits · 0 borrowed dividends</div>
+          </div>
         </div>`;
     }
 
     function renderHero(title, kicker, desc, showBudget = false, alloc = null) {
-      const d = curPort(), r1 = live1Y(d), d1 = d._live1D || 0, s3 = d.horizons["3y"], s5 = d.horizons["5y"];
+      const d = curPort(), r1 = live1Y(d), d1 = d._live1D || 0, s5 = d.horizons["5y"];
       const presets = [100000, 500000, 1000000, 2500000];
       return `
         <section class="fund-hero">
           <div>
-            <div class="fund-kicker"><span>${d.code}</span><span>·</span><span>${kicker}</span><span>·</span><span>As of ${d.asOf}</span></div>
+            <div class="fund-kicker"><span>${d.code}</span><span>·</span><span>${kicker}</span><span>·</span><span>Updated ${d.asOf}</span></div>
             <h1 class="fund-title">${title}</h1>
             <p class="fund-desc">${desc}</p>
             ${alloc ? `
               <div class="fund-meta-row">
                 <div class="hero-amount">${fmtINR(alloc.total, 0)}</div>
-                <span class="delta-pill ${r1 < 0 ? "neg" : ""}">1Y: ${fmtPct(r1, 2)}</span>
-                ${state.live ? `<span class="delta-pill ${d1 < 0 ? "neg" : ""}">1D: ${fmtPct(d1, 2)}</span>` : ""}
-                <span class="delta-pill div-pill">Cash Div: ~${fmtINR(alloc.divRupees, 0)}/yr (${d.summary.wtdDivYieldPct}%)</span>
-                <span class="delta-plain">3Y: ${fmtPct(s3.cagrPct)}/yr · 5Y: ${fmtPct(s5.cagrPct)}/yr</span>
+                <span class="delta-pill div-pill">Yearly Cash Dividends: ~${fmtINR(alloc.divRupees, 0)}/yr (${d.summary.wtdDivYieldPct}%)</span>
+                <span class="delta-pill">5-Yr Avg: ${fmtPct(s5.cagrPct, 1)}/yr</span>
+                <span class="delta-pill ${r1 < 0 ? "neg" : ""}">1-Yr: ${fmtPct(r1, 1)}</span>
+                ${state.live ? `<span class="delta-plain">Today: ${fmtPct(d1, 2)}</span>` : ""}
               </div>
-              <div class="hero-sub">${alloc.cash >= 0 ? fmtINR(alloc.cash,0)+" cash buffer" : fmtINR(Math.abs(alloc.cash),0)+" above budget (lot rounding)"} · ${state.sizing === "conv" ? "Conviction-weighted by 9-Skill Ensemble" : "Equal-weighted"} · Dynamic N = ${d.count} (never padded to a fixed 12 or 20 quota)</div>
+              <div class="hero-sub">Split across ${d.count} carefully selected Indian companies (${alloc.cash >= 0 ? fmtINR(alloc.cash,0)+" leftover cash" : fmtINR(Math.abs(alloc.cash),0)+" above target for whole shares"}). Click any company below for details.</div>
             ` : ""}
           </div>
           ${showBudget ? `
             <div class="budget-controls">
-              <span class="budget-lbl">Model Amount &amp; Sizing</span>
+              <span class="budget-lbl">Your Investment Amount</span>
               <div class="budget-row">
-                <div class="preset-seg">
-                  <button class="preset ${state.sizing==="conv"?"active":""}" data-sz="conv">Conviction</button>
-                  <button class="preset ${state.sizing==="eq"?"active":""}" data-sz="eq">Equal-Wt</button>
-                </div>
                 <div class="preset-seg">
                   ${presets.map(v => `<button class="preset ${state.budget===v?"active":""}" data-b="${v}">₹${v/100000}L</button>`).join("")}
                 </div>
@@ -639,72 +663,60 @@
     }
 
     function renderOverview() {
-      const d = curPort(), ns = d.northStar, wf = d.walkForward, alloc = computeAlloc(), yld = isYieldPort();
+      const d = curPort(), alloc = computeAlloc(), yld = isYieldPort();
+      const otherPid = yld ? "compounder" : "value_yield";
+      const otherName = yld ? "Danny Growth Fund" : "Danny Dividend Growth Fund";
       return renderHero(
-        `${d.shortName} — ${d.tagline}`,
-        `Dynamic N = ${d.count} Qualified (No Fixed Stock-Count Quota)`,
+        d.name,
+        d.tagline,
         d.charterDesc,
         true, alloc
       ) + renderKpiStrip() + `
-        <div class="ns-grid">
-          <div class="ns-card">
-            <div class="ns-k">North Star #1 · Real Wealth</div>
-            <div class="ns-t">Target: ${ns.targetRealInrPct} Real INR</div>
-            <div class="ns-a">${fmtPct(ns.achievedWfRealInrPct, 2)}/yr</div>
-            <div class="ns-s">Achieved out-of-sample ('21→'26 after 5% CPI)</div>
-          </div>
-          <div class="ns-card">
-            <div class="ns-k">North Star #2 · Net Alpha</div>
-            <div class="ns-t">Target: ${ns.targetAlphaPct} vs Nifty</div>
-            <div class="ns-a">${fmtPct(ns.achievedWfAlphaPct, 2)}/yr</div>
-            <div class="ns-s">Out-of-sample Jensen's α · Hit rate ${ns.achievedWfHitRate}</div>
-          </div>
-          <div class="ns-card">
-            <div class="ns-k">${yld ? "North Star #3 · Growth + Yield" : "North Star #3 · Asymmetry"}</div>
-            <div class="ns-t">${yld ? "Chowder (TSY + PAT Growth)" : `Target: Down Cap ${ns.targetDownCapPct}`}</div>
-            <div class="ns-a">${yld ? `${d.summary.wtdChowderPct}%/yr` : `${ns.achievedWfDownCapPct.toFixed(1)}%`}</div>
-            <div class="ns-s">${yld ? `Peter Lynch PEGY ${d.summary.wtdPegy}x · 0 Borrowed Divs` : "Out-of-sample down-market capture vs ^NSEI"}</div>
-          </div>
-          <div class="ns-card">
-            <div class="ns-k">North Star #4 · Trap Avoidance</div>
-            <div class="ns-t">'21 Engine vs '21 Killed Traps</div>
-            <div class="ns-a">+${(wf.compounderStats.cagrPct - wf.baapTrapStats.cagrPct).toFixed(1)}%/yr</div>
-            <div class="ns-s">${fmtPct(wf.compounderStats.cagrPct)}/yr vs ${fmtPct(wf.baapTrapStats.cagrPct)}/yr over 2022–26</div>
-          </div>
-        </div>
-
-        <div class="two-col">
+        <div class="two-col" style="margin-bottom:18px;">
           <div class="card">
-            <h3>Weight-Capped Economic Sleeves (${d.count} Qualified Stocks)</h3>
+            <h3>Who This Fund Is For</h3>
+            <ul class="caveat-list">
+              <li><strong>Best for:</strong> ${yld ? "People who want steady yearly cash income deposited into their bank account, plus long-term share price growth." : "Patient 5+ year investors who want maximum long-term wealth growth from top-quality Indian businesses."}</li>
+              <li><strong>What you own:</strong> ${yld ? "Cash-rich leaders across IT services, energy, consumer staples, power grids, and banking — all paying growing dividends without borrowing money." : "Profitable, low-debt leaders in finance, autos, pharma, beverages, and software that keep reinvesting profits at high returns."}</li>
+              <li><strong>Why ${d.count} stocks (not 20):</strong> We never add weaker filler stocks just to reach a round number. Only companies that pass every safety and quality rule make the list.</li>
+            </ul>
+            <div style="margin-top:12px;">
+              <button class="seg-btn" data-switch-p="${otherPid}">Compare with ${otherName} →</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Where Your Money Goes (By Industry)</h3>
             ${d.sleeves.map(s => `
               <div class="bar-row">
                 <div class="bar-top"><strong>${s.name} (${s.count})</strong><span>${s.wtPct.toFixed(1)}%</span></div>
                 <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, s.wtPct / 38 * 100).toFixed(1)}%"></div></div>
               </div>`).join("")}
-            <p style="font-size:11px;color:var(--muted);margin-top:10px;">${yld ? "Debt-funded dividend traps (VEDL, NHPC, CESC, GAIL), oil-refining whipsaws, and wholesale NBFC bond walls (D/E > 4x) are strictly excluded." : "Deep commodity cyclicals, utilities, holding companies, and >1.32x 9Y cycle P/E re-raters (BEL, APARINDS) are structurally excluded."}</p>
           </div>
-          <div class="card">
-            <h3>Top Conviction Holdings Today (Click Any Row for 9-Skill Audit)</h3>
-            <div class="no-scroll-wrap" style="border:none;">
-              <table class="clean-tbl">
-                <thead><tr><th class="nosort"># · Ticker</th><th class="nosort">Sleeve</th><th class="nosort num">Score</th><th class="nosort num">Wt %</th><th class="nosort num">${yld ? "DY · Chowder" : "ROIC / ROIIC"}</th><th class="nosort num">P/E</th></tr></thead>
-                <tbody>
-                  ${alloc.rows.slice(0, 7).map(h => `
-                    <tr class="clickable" data-tk="${h.ticker}">
-                      <td><strong>#${h.rank} ${h.ticker}</strong></td>
-                      <td style="font-size:11px;color:var(--muted);">${h.sleeve}</td>
-                      <td class="num pos-txt">${h.score}</td>
-                      <td class="num">${h.tgtPct.toFixed(1)}%</td>
-                      <td class="num">${yld ? `${h.dy}% · ${h.chowder}%` : (h.isLender ? h.roa+"% ROA" : h.roic+"% / "+h.roiic+"%")}</td>
-                      <td class="num">${h.pe}x</td>
-                    </tr>`).join("")}
-                </tbody>
-              </table>
-            </div>
-            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="seg-btn active" data-go="holdings">Open All ${d.count} Qualified Stocks →</button>
-              <button class="seg-btn" data-go="walkforward">See 2021→2026 Zero-Hindsight Proof →</button>
-            </div>
+        </div>
+
+        <div class="card">
+          <h3>All ${d.count} Companies in ${d.shortName} (Click Any Row for Details)</h3>
+          <div class="no-scroll-wrap" style="border:none;">
+            <table class="clean-tbl">
+              <colgroup>
+                <col style="width:28%"/><col class="hide-sm" style="width:24%"/><col style="width:14%"/><col style="width:17%"/><col style="width:17%"/>
+              </colgroup>
+              <thead><tr><th class="nosort">Company</th><th class="hide-sm nosort">Industry</th><th class="nosort num">Weight</th><th class="nosort num">Yearly Dividend</th><th class="nosort num">5-Yr Return</th></tr></thead>
+              <tbody>
+                ${alloc.rows.map(h => `
+                  <tr class="clickable" data-tk="${h.ticker}">
+                    <td><strong>${dispName(h)}</strong><span class="sub-txt">${h.ticker}</span></td>
+                    <td class="hide-sm" style="font-size:11.5px;color:var(--muted);">${h.sleeve}</td>
+                    <td class="num">${h.tgtPct.toFixed(1)}%</td>
+                    <td class="num ${h.dy >= 2.5 ? "pos-txt" : ""}">${h.dy}% / yr</td>
+                    <td class="num ${clsPn(h.cagr5Y)}"><strong>${fmtNum(h.cagr5Y,0,"%/yr")}</strong></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="seg-btn active" data-go="holdings">Open Full Buy List (Exact Share Counts) →</button>
+            <button class="seg-btn" data-go="walkforward">See 5-Year ₹1,00,000 Proof →</button>
           </div>
         </div>`;
     }
@@ -715,7 +727,7 @@
       const q = state.searchQ.trim().toLowerCase();
       const list = alloc.rows.filter(h => {
         if (state.sleeveFilter !== "ALL" && h.sleeve !== state.sleeveFilter) return false;
-        if (q && !(h.ticker + " " + h.company + " " + h.sleeve + " " + h.industry + " " + h.thesis).toLowerCase().includes(q)) return false;
+        if (q && !(dispName(h) + " " + h.ticker + " " + h.company + " " + h.sleeve + " " + h.industry + " " + h.thesis).toLowerCase().includes(q)) return false;
         return true;
       });
       list.sort((a, b) => {
@@ -726,16 +738,16 @@
       });
 
       return renderHero(
-        `${d.shortName} — 9-Skill & Debt-Sustainability Scorecard`,
-        `${d.count} Stocks Cleared Every Gate (No Fixed Count Target)`,
-        `Click any tile or row to inspect its 9-Skill Ensemble Breakdown (Buffett, Graham, Lynch PEGY, Damodaran, Dividend/Chowder, Credit-Check Debt Sustainability, Forensic Cash, Jhunjhunwala Growth, Taleb/MF Flow) and thesis kill trigger.`,
+        `${d.shortName} — Holdings & Buy List`,
+        `${d.count} Carefully Selected Companies`,
+        `Enter your investment amount on the right to see exactly how many shares to buy of each company. Click any company to read why we own it, its dividend history, and when we would sell.`,
         true, alloc
-      ) + renderKpiStrip() + `
+      ) + `
         <div class="hm-grid">
           ${alloc.rows.map(h => `
             <div class="hm-tile ${(h.tot1Y||0) >= 0 ? "up" : "dn"}" data-tk="${h.ticker}">
-              <div class="hm-t"><span>#${h.rank} ${h.ticker}</span><span class="hm-r ${yld ? "pos-txt" : clsPn(h.tot1Y)}">${yld ? `DY ${h.dy}%` : `1Y ${fmtPct(h.tot1Y)}`}</span></div>
-              <div class="hm-s"><span>Sc ${h.score} · ${h.tgtPct.toFixed(1)}%</span><span>${yld ? `PEGY ${h.pegy}x` : (h.isLender ? "ROA "+h.roa+"%" : "ROIIC "+h.roiic+"%")} · ${h.pe}x</span></div>
+              <div class="hm-t"><span>${dispName(h)}</span><span class="hm-r ${yld ? "pos-txt" : clsPn(h.tot1Y)}">${yld ? `${h.dy}% / yr` : `1Y ${fmtPct(h.tot1Y,0)}`}</span></div>
+              <div class="hm-s"><span>Buy ${h.qty} sh (${fmtINR(h.amt,0)})</span><span>P/E ${h.pe}x</span></div>
             </div>`).join("")}
         </div>
 
@@ -743,39 +755,35 @@
           <div class="seg-group">
             ${sleeves.map(sl => `<button class="seg-btn ${state.sleeveFilter===sl?"active":""}" data-sl="${sl}">${sl === "ALL" ? `All (${d.count})` : sl}</button>`).join("")}
           </div>
-          <input class="search-box" id="searchInput" type="search" placeholder="Search ticker, industry, thesis..." value="${state.searchQ.replace(/"/g, "&quot;")}" />
+          <input class="search-box" id="searchInput" type="search" placeholder="Search company or industry..." value="${state.searchQ.replace(/"/g, "&quot;")}" />
         </div>
 
         <div class="no-scroll-wrap">
           <table class="clean-tbl">
             <colgroup>
-              <col style="width:20%"/><col class="hide-sm" style="width:14%"/><col style="width:8%"/><col style="width:11%"/><col style="width:10%"/><col class="hide-sm" style="width:11%"/><col class="hide-sm" style="width:11%"/><col style="width:8%"/><col style="width:7%"/>
+              <col style="width:22%"/><col style="width:11%"/><col style="width:15%"/><col class="hide-sm" style="width:14%"/><col class="hide-sm" style="width:14%"/><col class="hide-sm" style="width:13%"/><col style="width:11%"/>
             </colgroup>
             <thead>
               <tr>
-                <th data-sk="rank">Company · Tier</th>
-                <th class="hide-sm" data-sk="sleeve">Economic Sleeve</th>
-                <th class="num" data-sk="score">9-Skill</th>
-                <th class="num" data-sk="actualWt">Alloc · Wt</th>
-                <th class="num" data-sk="pe">P/E · 9Y Med</th>
-                <th class="hide-sm num" data-sk="${yld ? "dy" : "roiic"}">${yld ? "Div · 5Y DGR" : "ROIC · ROIIC"}</th>
-                <th class="hide-sm num" data-sk="${yld ? "fcfDivCov" : "cfoPat"}">${yld ? "Debt · FCF/Div" : "CFO/PAT · Dil"}</th>
-                <th class="num" data-sk="prof3Y">3Y/5Y Prf</th>
-                <th class="num" data-sk="cagr5Y">1Y · 5Y</th>
+                <th data-sk="rank">Company</th>
+                <th class="num" data-sk="price">Share Price</th>
+                <th class="num" data-sk="amt">Shares to Buy</th>
+                <th class="hide-sm num" data-sk="dy">Yearly Dividend</th>
+                <th class="hide-sm num" data-sk="pe">Price vs History (P/E)</th>
+                <th class="hide-sm num" data-sk="de">Debt &amp; Safety</th>
+                <th class="num" data-sk="cagr5Y">5-Yr Return</th>
               </tr>
             </thead>
             <tbody>
               ${list.map(h => `
                 <tr class="clickable" data-tk="${h.ticker}">
-                  <td class="ticker-cell">#${h.rank} ${h.ticker}<span class="badge ${tierClass(h.tier)}">T${h.tier[5]}</span>${h.lotWarn?`<span class="badge LOT">LOT</span>`:""}<span class="sub-txt">${h.company}</span></td>
-                  <td class="hide-sm" style="font-size:11px;color:var(--muted);">${h.sleeve}<span class="sub-num">${h.industry.slice(0,22)}</span></td>
-                  <td class="num pos-txt"><strong>${h.score}</strong><span class="sub-num">PEGY ${h.pegy}x</span></td>
-                  <td class="num">${fmtINR(h.amt,0)}<span class="sub-num">${h.qty} sh · ${h.actualWt.toFixed(1)}%</span></td>
-                  <td class="num">${h.pe}x<span class="sub-num">${h.ownMedPE ? `${h.rerate}x (${h.ownMedPE}x)` : "—"}</span></td>
-                  <td class="num hide-sm">${yld ? `<span class="pos-txt">${h.dy}%</span><span class="sub-num">${h.dgr5Y != null ? `5Y ${fmtPct(h.dgr5Y,0)}` : "—"} (${h.paid10}/10y)</span>` : (h.isLender ? `ROA ${h.roa}%<span class="sub-num">ROE ${h.roe}%</span>` : `${h.roic}%<span class="sub-num">Incr ${h.roiic}%</span>`)}</td>
-                  <td class="num hide-sm">${yld ? debtCellText(h) : `${h.rawTicker === "BAJAJ_AUTO" ? "Captive" : (h.cfoPat != null ? `${h.cfoPat}%` : "Fin")}<span class="sub-num">Dil ${h.dilution5Y != null ? (h.dilution5Y>=0?"+":"")+h.dilution5Y+"%" : "—"}</span>`}</td>
-                  <td class="num">${fmtNum(h.prof3Y,0,"%")}<span class="sub-num">5Y ${fmtNum(h.prof5Y,0,"%")}</span></td>
-                  <td class="num"><span class="${clsPn(h.tot1Y)}">${fmtPct(h.tot1Y,0)}</span><span class="sub-num">5Y ${fmtNum(h.cagr5Y,0,"%")}</span></td>
+                  <td class="ticker-cell">${dispName(h)}<span class="badge ${tierClass(h.tier)}">${tierBadge(h.tier)}</span>${h.lotWarn?`<span class="badge LOT">LOT</span>`:""}<span class="sub-txt">${h.ticker} · ${h.sleeve}</span></td>
+                  <td class="num">${fmtINR(h.price,0)}</td>
+                  <td class="num"><strong>${h.qty} shares</strong><span class="sub-num">${fmtINR(h.amt,0)} (${h.actualWt.toFixed(1)}%)</span></td>
+                  <td class="num hide-sm"><strong class="${h.dy >= 2.5 ? "pos-txt" : ""}">${h.dy}%</strong><span class="sub-num">${h.paid10}/10 yrs paid${h.dgr5Y != null ? ` · ${h.dgr5Y >= 0 ? "+" : ""}${Math.round(h.dgr5Y)}%/yr` : ""}</span></td>
+                  <td class="num hide-sm"><strong>${h.pe}x</strong>${plainPeNote(h)}</td>
+                  <td class="num hide-sm">${simpleSafetyCell(h)}</td>
+                  <td class="num"><strong class="${clsPn(h.cagr5Y)}">${fmtNum(h.cagr5Y,0,"%/yr")}</strong><span class="sub-num">1-Yr ${fmtPct(h.tot1Y,0)}</span></td>
                 </tr>`).join("")}
             </tbody>
           </table>
@@ -784,60 +792,64 @@
 
     function renderWalkForward() {
       const d = curPort(), wf = d.walkForward, cs = wf.compounderStats, ts = wf.baapTrapStats, yld = isYieldPort();
+      const extraVal = cs.endVal1L - cs.niftyEndVal1L;
       return renderHero(
-        `${d.shortName} — Out-of-Sample Walk-Forward (${wf.window})`,
-        `Zero Look-Ahead Bias · Frozen at Dec 2021 Using ONLY FY16–FY21 Statements & Dec '21 Prices`,
-        `To prove real predictive edge without hindsight bias, we froze time at Dec 2021, ran ${d.shortName}'s exact 9-Skill & Debt-Sustainability gates across 228 stocks using only FY16–FY21 data (natural N = ${wf.vintageCount}), and tracked untouched 2022–2026 dividend-reinvested returns.`
+        `${d.shortName} — How ₹1,00,000 Grew (2021–2026 Honest Test)`,
+        `No Cheating · Frozen in December 2021`,
+        `To test whether our rules actually work (instead of picking winners after the fact), we looked ONLY at December 2021 numbers, picked the ${wf.vintageCount} stocks that passed back then, and left them untouched through December 2026.`
       ) + `
         <div class="horizon-grid">
           <div class="h-card">
-            <div class="h-head"><div><div class="h-title">Dec '21 Qualified Vintage (N = ${wf.vintageCount})</div><div class="h-sub">Cleared All Gates in Dec 2021</div></div><span class="h-cov">Hit ${wf.hitRate}</span></div>
+            <div class="h-head"><div><div class="h-title">This Fund's 2021 Picks (${wf.vintageCount} Stocks)</div><div class="h-sub">Bought in Dec 2021, Held 5 Years</div></div><span class="h-cov">${wf.hitRate} beat Nifty</span></div>
             <div class="h-val-row"><div class="h-amount">${fmtINR(cs.endVal1L,0)}</div><span class="h-cum">${fmtPct(cs.cagrPct,2)}/yr</span></div>
             <div class="h-stats">
-              <div class="hs-box"><div class="hs-l">5Y Cumulative</div><div class="hs-v pos-txt">${fmtPct(cs.cumPct,1)}</div></div>
-              <div class="hs-box"><div class="hs-l">Real INR (5% CPI)</div><div class="hs-v pos-txt">${fmtPct(cs.realInrPct,2)}/yr</div></div>
-              <div class="hs-box"><div class="hs-l">Jensen's α / β</div><div class="hs-v pos-txt">${fmtPct(cs.alphaPct,1)} / ${cs.beta}</div></div>
-              <div class="hs-box"><div class="hs-l">Down Cap · Sharpe</div><div class="hs-v pos-txt">${cs.dnCapPct}% · ${cs.sharpe}</div></div>
-            </div>
-          </div>
-
-          <div class="h-card red-top">
-            <div class="h-head"><div><div class="h-title">${wf.trapTitle} (${wf.baapTrapCount})</div><div class="h-sub">${wf.trapSub}</div></div><span class="h-cov">Avoided</span></div>
-            <div class="h-val-row"><div class="h-amount">${fmtINR(ts.endVal1L,0)}</div><span class="h-cum ${ts.cagrPct < cs.niftyCagrPct ? "neg" : ""}">${fmtPct(ts.cagrPct,2)}/yr</span></div>
-            <div class="h-stats">
-              <div class="hs-box"><div class="hs-l">5Y Cumulative</div><div class="hs-v">${fmtPct(ts.cumPct,1)}</div></div>
-              <div class="hs-box"><div class="hs-l">Real INR (5% CPI)</div><div class="hs-v ${clsPn(ts.realInrPct)}">${fmtPct(ts.realInrPct,2)}/yr</div></div>
-              <div class="hs-box"><div class="hs-l">Jensen's α / β</div><div class="hs-v ${clsPn(ts.alphaPct)}">${fmtPct(ts.alphaPct,1)} / ${ts.beta}</div></div>
-              <div class="hs-box"><div class="hs-l">Max Drawdown</div><div class="hs-v neg-txt">${ts.maxDdPct}%</div></div>
+              <div class="hs-box"><div class="hs-l">Total 5-Yr Gain</div><div class="hs-v pos-txt">${fmtPct(cs.cumPct,1)}</div></div>
+              <div class="hs-box"><div class="hs-l">After 5% Inflation</div><div class="hs-v pos-txt">${fmtPct(cs.realInrPct,1)}/yr</div></div>
+              <div class="hs-box"><div class="hs-l">Extra vs Nifty 50</div><div class="hs-v pos-txt">${extraVal >= 0 ? "+" : ""}${fmtINR(extraVal,0)}</div></div>
+              <div class="hs-box"><div class="hs-l">Drop vs Market</div><div class="hs-v pos-txt">Fell ${cs.dnCapPct}% as much</div></div>
             </div>
           </div>
 
           <div class="h-card muted-top">
-            <div class="h-head"><div><div class="h-title">Nifty 50 &amp; Nifty 500</div><div class="h-sub">Passive Market Benchmarks ('21→'26)</div></div><span class="h-cov">Index</span></div>
+            <div class="h-head"><div><div class="h-title">Nifty 50 Market Index</div><div class="h-sub">What the average market earned</div></div><span class="h-cov">Benchmark</span></div>
             <div class="h-val-row"><div class="h-amount">${fmtINR(cs.niftyEndVal1L,0)}</div><span class="h-cum">${fmtPct(cs.niftyCagrPct,2)}/yr</span></div>
             <div class="h-stats">
-              <div class="hs-box"><div class="hs-l">Nifty 50 Cum</div><div class="hs-v">${fmtPct(cs.niftyCumPct,1)}</div></div>
-              <div class="hs-box"><div class="hs-l">Nifty 500 CAGR</div><div class="hs-v">+${wf.nifty500CagrPct}%/yr</div></div>
-              <div class="hs-box"><div class="hs-l">Nifty Real INR</div><div class="hs-v ${clsPn(cs.niftyRealInrPct)}">${fmtPct(cs.niftyRealInrPct,2)}/yr</div></div>
-              <div class="hs-box"><div class="hs-l">Engine Outperf.</div><div class="hs-v pos-txt">+${(cs.cagrPct - cs.niftyCagrPct).toFixed(2)}%/yr</div></div>
+              <div class="hs-box"><div class="hs-l">Total 5-Yr Gain</div><div class="hs-v">${fmtPct(cs.niftyCumPct,1)}</div></div>
+              <div class="hs-box"><div class="hs-l">After 5% Inflation</div><div class="hs-v ${clsPn(cs.niftyRealInrPct)}">${fmtPct(cs.niftyRealInrPct,1)}/yr</div></div>
+              <div class="hs-box"><div class="hs-l">Nifty 500 Annual</div><div class="hs-v">+${wf.nifty500CagrPct}%/yr</div></div>
+              <div class="hs-box"><div class="hs-l">Fund Beat By</div><div class="hs-v pos-txt">+${(cs.cagrPct - cs.niftyCagrPct).toFixed(2)}%/yr</div></div>
+            </div>
+          </div>
+
+          <div class="h-card red-top">
+            <div class="h-head"><div><div class="h-title">Overpriced / High-Debt Stocks We Skipped</div><div class="h-sub">Popular stocks refused by our rules in 2021</div></div><span class="h-cov">Avoided</span></div>
+            <div class="h-val-row"><div class="h-amount">${fmtINR(ts.endVal1L,0)}</div><span class="h-cum ${ts.cagrPct < cs.niftyCagrPct ? "neg" : ""}">${fmtPct(ts.cagrPct,2)}/yr</span></div>
+            <div class="h-stats">
+              <div class="hs-box"><div class="hs-l">Total 5-Yr Gain</div><div class="hs-v">${fmtPct(ts.cumPct,1)}</div></div>
+              <div class="hs-box"><div class="hs-l">After 5% Inflation</div><div class="hs-v ${clsPn(ts.realInrPct)}">${fmtPct(ts.realInrPct,1)}/yr</div></div>
+              <div class="hs-box"><div class="hs-l">Worst Drop</div><div class="hs-v neg-txt">${ts.maxDdPct}%</div></div>
+              <div class="hs-box"><div class="hs-l">Gap vs Our Fund</div><div class="hs-v pos-txt">+${(cs.cagrPct - ts.cagrPct).toFixed(1)}%/yr</div></div>
             </div>
           </div>
         </div>
 
+        <div class="card" style="padding:12px 16px;">
+          <p style="font-size:12.5px;color:var(--ink-2);"><strong>Comparison with top Indian Mutual Fund:</strong> Over the same 5-year period, <strong>HDFC Flexi Cap Fund (Direct)</strong> returned <strong>+18.87%/yr</strong> (with a 0.74% annual fee), compared to <strong>+19.69%/yr</strong> for <strong>Danny Growth Fund</strong> and <strong>+17.17%/yr</strong> (with a 4.28% cash dividend yield today) for <strong>Danny Dividend Growth Fund</strong>.</p>
+        </div>
+
         <div class="two-col">
           <div class="card">
-            <h3>Dec 2021 Engine Picks → Untouched 2022–2026 Forward Returns</h3>
+            <h3>Dec 2021 Picks → 5-Year Actual Results</h3>
             <div class="no-scroll-wrap" style="border:none;">
               <table class="clean-tbl">
-                <thead><tr><th class="nosort">Ticker</th><th class="nosort num">P/E '21</th><th class="nosort num">${yld ? "Div '21" : "ROCE '21"}</th><th class="nosort num">CFO/PAT</th><th class="nosort num">Fwd 5Y CAGR</th></tr></thead>
+                <thead><tr><th class="nosort">Company</th><th class="nosort num">2021 P/E</th><th class="nosort num">${yld ? "2021 Dividend" : "2021 Profit Return"}</th><th class="nosort num">5-Yr Annual Result</th></tr></thead>
                 <tbody>
                   ${wf.picks.map(r => `
                     <tr>
-                      <td><strong>${r.ticker}</strong><span class="sub-txt">${r.sleeve}</span></td>
-                      <td class="num">${r.peDec21}x${r.rerate21 ? `<span class="sub-num">${r.rerate21}x 9Y</span>` : ""}</td>
-                      <td class="num">${yld ? `${fmtNum(r.dy21,1,"%")}` : (r.roic21 != null ? r.roic21+"%" : "Lender")}</td>
-                      <td class="num">${r.cfoEbitda21 != null ? r.cfoEbitda21+"%" : "—"}</td>
-                      <td class="num ${clsPn(r.fwd5yCagrPct)}"><strong>${fmtPct(r.fwd5yCagrPct,1)}/yr</strong><span class="sub-num">${fmtPct(r.fwd5yCumPct,0)} cum</span></td>
+                      <td><strong>${dispName(r)}</strong><span class="sub-txt">${r.ticker} · ${r.sleeve}</span></td>
+                      <td class="num">${r.peDec21}x</td>
+                      <td class="num">${yld ? `${fmtNum(r.dy21,1,"%")}` : (r.roic21 != null ? r.roic21+"%" : "Bank")}</td>
+                      <td class="num ${clsPn(r.fwd5yCagrPct)}"><strong>${fmtPct(r.fwd5yCagrPct,1)}/yr</strong><span class="sub-num">${fmtPct(r.fwd5yCumPct,0)} total</span></td>
                     </tr>`).join("")}
                 </tbody>
               </table>
@@ -845,15 +857,15 @@
           </div>
 
           <div class="card">
-            <h3>2021 Traps Killed Out-of-Sample Before 2022–26 Lag</h3>
+            <h3>Popular Stocks We Skipped in 2021</h3>
             <div class="no-scroll-wrap" style="border:none;">
               <table class="clean-tbl">
-                <thead><tr><th class="nosort">2021 Stock</th><th class="nosort num">P/E · DY '21</th><th class="nosort">Why Engine Killed It in '21</th><th class="nosort num">Fwd '22–'26</th></tr></thead>
+                <thead><tr><th class="nosort">Skipped Company</th><th class="nosort num">2021 P/E</th><th class="nosort">Why We Skipped It in 2021</th><th class="nosort num">5-Yr Annual Result</th></tr></thead>
                 <tbody>
                   ${wf.rejectedBaap.map(r => `
                     <tr>
-                      <td><strong>${r.ticker}</strong><span class="sub-txt">ROE '21: ${fmtNum(r.roe21,1,"%")}</span></td>
-                      <td class="num">${r.peDec21 ? r.peDec21+"x" : "—"}<span class="sub-num">DY ${fmtNum(r.dy21,1,"%")}</span></td>
+                      <td><strong>${dispName(r)}</strong><span class="sub-txt">${r.ticker}</span></td>
+                      <td class="num">${r.peDec21 ? r.peDec21+"x" : "—"}</td>
                       <td style="font-size:11px;color:var(--muted);">${r.killReason}</td>
                       <td class="num ${clsPn(r.fwd5yCagrPct)}">${fmtPct(r.fwd5yCagrPct,1)}/yr</td>
                     </tr>`).join("")}
@@ -867,33 +879,35 @@
     function renderEngines() {
       const d = curPort();
       return renderHero(
-        `${d.shortName} — 9-Skill Qualification Gates & Killed Traps`,
-        `Dynamic Hurdle-Driven Count (Currently N = ${d.count}) · Zero Fixed Quota`,
-        `Every stock is evaluated across 9 specialized investing skills (Buffett, Graham, Peter Lynch PEGY, Damodaran FCFE, Dividend-Analysis Chowder, Credit-Check Debt Sustainability, Forensic Cash, Jhunjhunwala Growth, and Taleb/MF Flow).`
+        `${d.shortName} — How Stocks Are Picked`,
+        `6 Simple Rules · Currently ${d.count} Stocks Pass`,
+        `We check 228 Indian companies using the same strict checklist. If a company fails even one rule — too much debt, skipped dividends, weak cash flow, or too expensive — it is skipped automatically.`
       ) + `
         <div class="two-col">
           <div class="card">
-            <h3>${d.shortName} Qualification Gates</h3>
+            <h3>6 Simple Rules Every Stock Must Pass</h3>
             <ul class="rule-list">
-              ${d.rulesUi.map(r => `<li><span>${r.label}</span><span class="rule-val">${r.val}</span></li>`).join("")}
+              ${d.rulesUi.map(r => `<li><strong>${r.label}</strong><span class="rule-val">${r.val}</span></li>`).join("")}
             </ul>
             <div class="formula-box">
+              <strong>3 Core Principles</strong><br/>
               ${d.formulaLines.join("<br/>")}
             </div>
           </div>
 
           <div class="card">
-            <h3>Notable Stocks Rejected by ${d.shortName} Gates Today (FY26)</h3>
+            <h3>Popular Companies Skipped Today — And Why</h3>
             <div class="no-scroll-wrap" style="border:none;">
               <table class="clean-tbl">
-                <thead><tr><th class="nosort">Rejected Stock</th><th class="nosort num">P/E · DY</th><th class="nosort num">3Y Rev/Prf</th><th class="nosort">Exact Rejection Reason(s)</th></tr></thead>
+                <colgroup><col style="width:26%"/><col style="width:14%"/><col style="width:14%"/><col style="width:46%"/></colgroup>
+                <thead><tr><th class="nosort">Company</th><th class="nosort num">Current P/E</th><th class="nosort num">Dividend</th><th class="nosort">Why Skipped</th></tr></thead>
                 <tbody>
                   ${d.killedTraps26.map(k => `
                     <tr>
-                      <td><strong>${k.ticker}</strong></td>
-                      <td class="num">${k.pe ? k.pe+"x" : "—"}<span class="sub-num">${k.dy ? `DY ${k.dy}%` : (k.rerate ? `${k.rerate}x 9Y` : "")}</span></td>
-                      <td class="num">${fmtNum(k.rev3Y,0,"%")} / ${fmtNum(k.prof3Y,0,"%")}</td>
-                      <td style="font-size:11px;color:var(--red);">${k.reasons.join(" · ")}</td>
+                      <td><strong>${dispName(k)}</strong><span class="sub-txt">${k.ticker}</span></td>
+                      <td class="num">${k.pe ? k.pe+"x" : "—"}</td>
+                      <td class="num">${k.dy ? `${k.dy}%` : "—"}</td>
+                      <td style="font-size:11.5px;color:var(--red);">${k.reasons.join(" · ")}</td>
                     </tr>`).join("")}
                 </tbody>
               </table>
@@ -905,26 +919,24 @@
     function renderRisk() {
       const d = curPort(), s1 = d.horizons["1y"], s3 = d.horizons["3y"], s5 = d.horizons["5y"];
       return renderHero(
-        `${d.shortName} — Risk, Debt Sustainability & Crash Replays`,
-        `5Y Down-Market Capture ${s5.dnCapPct}% · Financials ${d.summary.finClusterPct.toFixed(1)}%`,
-        `Dividends and growth only compound wealth if the balance sheet never blows up. Below are the 1Y/3Y/5Y risk ratios, 4 historical Nifty peak-to-trough crash replays, and strict debt-sustainability exit rules.`
+        `${d.shortName} — Safety & Market Crashes`,
+        `Checked Across 4 Real Market Drops`,
+        `Making money matters, but not losing it during bad years matters even more. Below is how these companies performed after inflation and during real Indian stock market crashes.`
       ) + `
         <div class="card">
-          <h3>1Y / 3Y / 5Y Risk-Adjusted Matrix vs Nifty 50 (R<sub>f</sub> = 6.5%)</h3>
+          <h3>Returns Before &amp; After Inflation</h3>
           <div class="no-scroll-wrap" style="border:none;">
             <table class="clean-tbl">
-              <thead><tr><th class="nosort">Window</th><th class="nosort num">CAGR</th><th class="nosort num">Real INR / USD</th><th class="nosort num">Alpha (α)</th><th class="nosort num">Beta</th><th class="nosort num">Sharpe / Sort.</th><th class="nosort num">Max DD</th><th class="nosort num">Up / Down Cap</th></tr></thead>
+              <thead><tr><th class="nosort">Time Period</th><th class="nosort num">This Fund</th><th class="nosort num">Nifty 50 Market</th><th class="nosort num">After 5% Inflation (Real Gain)</th><th class="nosort num">Biggest Temporary Drop</th><th class="nosort num">Drop Protection vs Market</th></tr></thead>
               <tbody>
-                ${[["1Y", s1], ["3Y", s3], ["5Y", s5]].map(([lbl, s]) => `
+                ${[["Last 1 Year", s1], ["Last 3 Years (per yr)", s3], ["Last 5 Years (per yr)", s5]].map(([lbl, s]) => `
                   <tr>
-                    <td><strong>${lbl} (${s.coverage})</strong></td>
+                    <td><strong>${lbl}</strong></td>
                     <td class="num ${clsPn(s.cagrPct)}"><strong>${fmtPct(s.cagrPct,2)}</strong></td>
-                    <td class="num ${clsPn(s.realInrPct)}">${fmtPct(s.realInrPct,1)} / ${fmtPct(s.realUsdPct,1)}</td>
-                    <td class="num ${clsPn(s.alphaPct)}">${fmtPct(s.alphaPct,1)}</td>
-                    <td class="num">${s.beta}</td>
-                    <td class="num">${s.sharpe} / ${s.sortino}</td>
+                    <td class="num">${fmtPct(s.niftyCagrPct,2)}</td>
+                    <td class="num ${clsPn(s.realInrPct)}">${fmtPct(s.realInrPct,1)}</td>
                     <td class="num neg-txt">${s.maxDdPct}%</td>
-                    <td class="num pos-txt">${s.upCapPct}% / ${s.dnCapPct}%</td>
+                    <td class="num pos-txt">Fell ${s.dnCapPct}% as much as market</td>
                   </tr>`).join("")}
               </tbody>
             </table>
@@ -933,32 +945,33 @@
 
         <div class="two-col">
           <div class="card">
-            <h3>Historical Nifty Peak-to-Trough Crash Replays</h3>
+            <h3>How These Stocks Held Up in 4 Real Market Crashes</h3>
             <div class="no-scroll-wrap" style="border:none;">
               <table class="clean-tbl">
-                <thead><tr><th class="nosort">Crisis Window</th><th class="nosort num">${d.code}</th><th class="nosort num">Nifty 50</th><th class="nosort num">Cushion</th><th class="nosort num">Real Wt</th></tr></thead>
+                <thead><tr><th class="nosort">Market Crash</th><th class="nosort num">This Fund</th><th class="nosort num">Nifty 50 Market</th><th class="nosort num">Difference vs Market</th></tr></thead>
                 <tbody>
-                  ${d.replays.map(r => `
+                  ${d.replays.map(r => {
+                    const diffPct = r.portPct - r.niftyPct;
+                    return `
                     <tr>
                       <td><strong>${r.label}</strong><span class="sub-txt">${r.window}</span></td>
-                      <td class="num ${clsPn(r.portPct)}">${fmtPct(r.portPct,2)}</td>
-                      <td class="num ${clsPn(r.niftyPct)}">${fmtPct(r.niftyPct,2)}</td>
-                      <td class="num ${r.diffBps >= 0 ? "pos-txt" : "neg-txt"}">${r.diffBps >= 0 ? "+" : ""}${r.diffBps} bps</td>
-                      <td class="num">${r.realWtPct}%</td>
-                    </tr>`).join("")}
+                      <td class="num ${clsPn(r.portPct)}">${fmtPct(r.portPct,1)}</td>
+                      <td class="num ${clsPn(r.niftyPct)}">${fmtPct(r.niftyPct,1)}</td>
+                      <td class="num ${diffPct >= 0 ? "pos-txt" : "neg-txt"}"><strong>${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(1)}%${diffPct >= 0 ? " better" : ""}</strong></td>
+                    </tr>`;
+                  }).join("")}
                 </tbody>
               </table>
             </div>
-            <p style="font-size:11px;color:var(--muted);margin-top:9px;">1M 99% VaR / CVaR: <strong>-${s1.var99_1mPct}% / -${s1.cvar99_1mPct}%</strong> · Crisis Corr Spike (0.85/0.95): <strong>${d.summary.crisisVolPct}% (${d.summary.crisisRatio}x)</strong>.</p>
           </div>
 
           <div class="card">
-            <h3>Debt-Sustainability &amp; Exit Operating Loop</h3>
+            <h3>When We Sell a Stock (4 Simple Safety Rules)</h3>
             <ul class="caveat-list">
-              <li><strong>Zero Borrowed Dividends (<code>credit-check</code>):</strong> Immediate exit if 5Y Free Cash Flow / Dividends Paid drops below 0.85x while D/E rises, or if non-utility Debt/EBITDA exceeds 1.8x (utilities: ICR &lt; 2.1x or rising D/E).</li>
-              <li><strong>9-Year Cycle Self-Valuation Trim:</strong> Trim/exit if a holding re-rates past 50x P/E (Compounders) or 25x P/E (Value &amp; Yield Growth), or &gt; 1.35x its own 9-year historical median P/E without accelerating earnings.</li>
-              <li><strong>Dynamic Hurdle Count (Never Pad):</strong> Never add filler stocks to hit 12, 15, or 20. Hold only what clears every gate, letting cash dividends &amp; fresh savings compound into top-ranked qualifiers.</li>
-              <li><strong>Smart-Money &amp; Tax Discipline:</strong> Run <code>india-thesis-audit-exit</code> on ≥3 pure-equity MF exits; rebalance via fresh cash + incoming dividends first to minimize 20% STCG / 12.5% LTCG tax drag.</li>
+              <li><strong>No Borrowed Dividends:</strong> We review or sell if a company stops generating enough free cash flow to cover its yearly dividend or starts piling on debt.</li>
+              <li><strong>Don't Overpay for Hype:</strong> We trim or sell if a stock becomes far too expensive compared to its profits and its own 9-year history (P/E above 50x for Growth, 25x for Dividend Growth).</li>
+              <li><strong>Never Add Weak Filler Stocks:</strong> We never force the fund to hold 12, 15, or 20 stocks. If fewer companies pass every check, we simply hold fewer stronger ones.</li>
+              <li><strong>Keep Taxes Low:</strong> Reinvest yearly dividends and new savings into top-ranked companies first, instead of frequently buying and selling.</li>
             </ul>
           </div>
         </div>`;
@@ -995,6 +1008,7 @@
         if (h) openModal(h);
       }));
       document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => selectView(el.dataset.go)));
+      document.querySelectorAll("[data-switch-p]").forEach(el => el.addEventListener("click", () => selectPortfolio(el.dataset.switchP)));
     }
 
     function renderMain() {
@@ -1063,15 +1077,17 @@
       try {
         const r = await fetch(`./compounder_data.json?t=${Date.now()}`, { cache: "no-store" });
         state.bundle = await r.json();
-        const rawH = (window.location.hash || "").replace("#", "");
+        const rawH = (window.location.hash || "").replace("#", "").toLowerCase();
         if (rawH.includes("/")) {
           const [hp, hv] = rawH.split("/");
-          if (state.bundle.portfolios && state.bundle.portfolios[hp]) state.pid = hp;
-          if (["overview", "holdings", "walkforward", "engines", "risk"].includes(hv)) state.view = hv;
-        } else if (state.bundle.portfolios && state.bundle.portfolios[rawH]) {
-          state.pid = rawH;
-        } else if (["overview", "holdings", "walkforward", "engines", "risk"].includes(rawH)) {
-          state.view = rawH;
+          const mp = PORT_ALIASES[hp];
+          const mv = VIEW_ALIASES[hv];
+          if (mp && state.bundle.portfolios && state.bundle.portfolios[mp]) state.pid = mp;
+          if (mv) state.view = mv;
+        } else if (PORT_ALIASES[rawH] && state.bundle.portfolios && state.bundle.portfolios[PORT_ALIASES[rawH]]) {
+          state.pid = PORT_ALIASES[rawH];
+        } else if (VIEW_ALIASES[rawH]) {
+          state.view = VIEW_ALIASES[rawH];
         }
         renderNav();
         renderMain();
