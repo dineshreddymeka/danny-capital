@@ -1,4 +1,4 @@
-// Unified live feed for Danny Investment Funds (DGRW + DDGF = 19 unique NSE tickers + FX + Nifty 50).
+// Unified live feed for Danny Investment Funds (DGF + DDG = 19 unique NSE tickers + FX + Nifty 50).
 const NSE_TICKERS = [
   "ABBOTINDIA", "AJANTPHARM", "BAJAJ-AUTO", "BAJFINANCE", "CAMS",
   "COALINDIA", "EICHERMOT", "HCLTECH", "HDFCAMC", "HEROMOTOCO",
