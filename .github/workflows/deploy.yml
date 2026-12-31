@@ -27,7 +27,8 @@ jobs:
       - name: Verify site build
         run: |
           test -f index.html
-          grep -q "Danny Capital" index.html
+          grep -q "Danny Growth Fund" index.html
+          grep -q "Danny Dividend Growth Fund" index.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
