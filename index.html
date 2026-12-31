@@ -542,6 +542,7 @@
       document.getElementById("mName").textContent = `${h.company} · ${h.sleeve} (${h.industry})`;
       document.getElementById("mWhy").innerHTML =
         `<strong>9-Skill Investment Thesis:</strong> ${h.thesis}<br/>` +
+        (h.dpsHistory && Object.keys(h.dpsHistory).length ? `<strong>Audited DPS Progression (₹/sh):</strong> ${Object.entries(h.dpsHistory).map(([y,v]) => `FY${y.slice(2)} ₹${Number(v).toFixed(1)}`).join(" → ")}<br/>` : "") +
         `<strong style="color:var(--brand);">Thesis Kill / Trim Trigger:</strong> ${h.killTrigger}`;
 
       const debtLine = h.isLender
@@ -554,7 +555,7 @@
       const items = [
         ["Live Price · Alloc", `${fmtINR(h.price, 2)} (${h.qty} sh · ${h.actualWt.toFixed(1)}%)`],
         ["P/E · vs Own 9Y Med", `${fmtNum(h.pe,1,"x")} · ${h.ownMedPE ? `${h.rerate}x of ${h.ownMedPE}x` : "—"}`],
-        ["Div Yld · Shareholder Yld", `${fmtNum(h.dy,2,"%")} · ${fmtNum(h.tsy,2,"%")} (${fmtINR(h.amt * (h.dy || 0) / 100, 0)}/yr)`],
+        ["Div Yld · 5Y Div CAGR", `${fmtNum(h.dy,2,"%")}${h.regDy && (h.dy - h.regDy) > 0.6 ? ` (${h.regDy}% base)` : ""} · ${h.dgr5Y != null ? fmtPct(h.dgr5Y,1)+"/yr" : "—"} (${h.paid5||0}/5 · ${h.paid10||0}/10y)`],
         ["Chowder · Lynch PEGY", `${fmtNum(h.chowder,1,"%")} · ${fmtNum(h.pegy,2,"x")}`],
         ["Debt Sustainability", debtLine],
         ["FCF / Div & Cash Conv", fcfDivLine],
@@ -592,7 +593,7 @@
           <div class="m-card accent"><div class="m-lbl">Dynamic Count (No Quota)</div><div class="m-val">${d.count} Qualified</div><div class="m-sub">ENP ${s.enp} · Fin ${s.finClusterPct.toFixed(0)}%</div></div>
           <div class="m-card accent"><div class="m-lbl">Out-of-Sample '21→'26</div><div class="m-val pos">${fmtPct(wf.compounderStats.cagrPct)}/yr</div><div class="m-sub">α ${fmtPct(wf.compounderStats.alphaPct)} · Hit ${wf.hitRate}</div></div>
           ${yld
-            ? `<div class="m-card accent"><div class="m-lbl">Cash Div · Shareholder Yld</div><div class="m-val pos">${s.wtdDivYieldPct}% · ${s.wtdTsyPct}%</div><div class="m-sub">Chowder (Yld+Grw) ${s.wtdChowderPct}%</div></div>`
+            ? `<div class="m-card accent"><div class="m-lbl">Cash Div · Shareholder Yld</div><div class="m-val pos">${s.wtdDivYieldPct}% · ${s.wtdTsyPct}%</div><div class="m-sub">5Y Div Growth +${s.wtdDgr5yPct}%/yr · 5/5 Paid Streak</div></div>`
             : `<div class="m-card accent"><div class="m-lbl">ROIC / Incr. ROIIC</div><div class="m-val pos">${s.wtdROIC}% / ${s.wtdROIIC}%</div><div class="m-sub">Wtd ROE ${s.wtdROE}% · DY ${s.wtdDivYieldPct}%</div></div>`}
           <div class="m-card"><div class="m-lbl">5Y Cash Conv (CFO/PAT)</div><div class="m-val pos">${s.wtdCfoEbitda}%</div><div class="m-sub">0 Debt-Funded Dividends</div></div>
           <div class="m-card"><div class="m-lbl">Harmonic P/E · Lynch PEGY</div><div class="m-val">${s.harmPE}x</div><div class="m-sub">Med ${s.medPE}x · PEGY ${s.wtdPegy}x</div></div>
@@ -757,7 +758,7 @@
                 <th class="num" data-sk="score">9-Skill</th>
                 <th class="num" data-sk="actualWt">Alloc · Wt</th>
                 <th class="num" data-sk="pe">P/E · 9Y Med</th>
-                <th class="hide-sm num" data-sk="${yld ? "dy" : "roiic"}">${yld ? "Div · Chowder" : "ROIC · ROIIC"}</th>
+                <th class="hide-sm num" data-sk="${yld ? "dy" : "roiic"}">${yld ? "Div · 5Y DGR" : "ROIC · ROIIC"}</th>
                 <th class="hide-sm num" data-sk="${yld ? "fcfDivCov" : "cfoPat"}">${yld ? "Debt · FCF/Div" : "CFO/PAT · Dil"}</th>
                 <th class="num" data-sk="prof3Y">3Y/5Y Prf</th>
                 <th class="num" data-sk="cagr5Y">1Y · 5Y</th>
@@ -771,7 +772,7 @@
                   <td class="num pos-txt"><strong>${h.score}</strong><span class="sub-num">PEGY ${h.pegy}x</span></td>
                   <td class="num">${fmtINR(h.amt,0)}<span class="sub-num">${h.qty} sh · ${h.actualWt.toFixed(1)}%</span></td>
                   <td class="num">${h.pe}x<span class="sub-num">${h.ownMedPE ? `${h.rerate}x (${h.ownMedPE}x)` : "—"}</span></td>
-                  <td class="num hide-sm">${yld ? `<span class="pos-txt">${h.dy}%</span><span class="sub-num">Chow ${h.chowder}%</span>` : (h.isLender ? `ROA ${h.roa}%<span class="sub-num">ROE ${h.roe}%</span>` : `${h.roic}%<span class="sub-num">Incr ${h.roiic}%</span>`)}</td>
+                  <td class="num hide-sm">${yld ? `<span class="pos-txt">${h.dy}%</span><span class="sub-num">${h.dgr5Y != null ? `5Y ${fmtPct(h.dgr5Y,0)}` : "—"} (${h.paid10}/10y)</span>` : (h.isLender ? `ROA ${h.roa}%<span class="sub-num">ROE ${h.roe}%</span>` : `${h.roic}%<span class="sub-num">Incr ${h.roiic}%</span>`)}</td>
                   <td class="num hide-sm">${yld ? debtCellText(h) : `${h.rawTicker === "BAJAJ_AUTO" ? "Captive" : (h.cfoPat != null ? `${h.cfoPat}%` : "Fin")}<span class="sub-num">Dil ${h.dilution5Y != null ? (h.dilution5Y>=0?"+":"")+h.dilution5Y+"%" : "—"}</span>`}</td>
                   <td class="num">${fmtNum(h.prof3Y,0,"%")}<span class="sub-num">5Y ${fmtNum(h.prof5Y,0,"%")}</span></td>
                   <td class="num"><span class="${clsPn(h.tot1Y)}">${fmtPct(h.tot1Y,0)}</span><span class="sub-num">5Y ${fmtNum(h.cagr5Y,0,"%")}</span></td>
